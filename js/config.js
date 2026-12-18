@@ -1,6 +1,6 @@
 // Prototype configuration. Empty APPS_SCRIPT_URL = demo mode (logs stay in this browser).
 export const APP_VERSION = '0.1.0';
-export const APPS_SCRIPT_URL = '';            // empty = demo mode
+export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVuico49uXW3wV5-O30LlVrjVd3waWHmEp-0CT6zyQqh5qVaOi4qD_YCbIAPkEr_4m/exec';   // live backend; '' = demo mode
 export const DEMO = { phone: '9999999999', otp: '1234', user_id: 'u_demo', farm_id: 'demo01' };
 export const REPLY_PROMISE = {
   en: 'Kamal will reply within 24 hours',

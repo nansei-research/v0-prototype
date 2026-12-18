@@ -16,7 +16,9 @@ Needs internet for the CDN libraries, fonts, satellite tiles and (optionally) Op
 
 ## Demo login
 
-Demo mode is on while `APPS_SCRIPT_URL` in `js/config.js` is empty. Phone `9999999999`, OTP `1234`, any name, tick the consent box. Logs stay in the browser (`localStorage` key `nansei_local_log`); nothing is sent anywhere.
+**Live backend is on:** `APPS_SCRIPT_URL` in `js/config.js` points at the Google Apps Script web app, so logins are checked against the `Users` tab of the logs Sheet and every action and photo is sent there. To log in, the phone number must be in `Users` (columns `phone, user_id, farm_id, name, role, active`). For a test login add a row such as `9999999999, u_demo, demo01, Demo, tester, TRUE`. OTP is always `1234` (no SMS in the prototype).
+
+**Demo mode** (no backend, logs stay in the browser under `localStorage` key `nansei_local_log`): set `APPS_SCRIPT_URL` to `''`. Then phone `9999999999`, OTP `1234`, any name.
 
 ## Tests
 
