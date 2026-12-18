@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF9F7">
+<title>Nansei</title>
+<link rel="icon" type="image/png" sizes="32x32" href="design-system/logo/nansei-mark-32.png">
+<link rel="apple-touch-icon" href="design-system/logo/nansei-mark-192.png">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@turf/turf@7.1.0/turf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/water-crop.css">
+</head>
+<body class="ns-app">
+<div class="ns-screen app-shell">
+  <header class="ns-header" id="app-header">
+    <img class="ns-logo" src="design-system/logo/nansei-logo-horizontal.svg" alt="Nansei">
+    <span class="app-spacer"></span>
+    <button type="button" class="ns-btn ns-btn--quiet app-lang" id="langBtn"></button>
+    <button type="button" class="ns-btn ns-btn--quiet app-logout" id="logoutBtn" hidden></button>
+  </header>
+  <main id="view" class="app-main"></main>
+  <nav id="nav" class="ns-nav" hidden></nav>
+</div>
+<script type="module">
+  import './js/i18n/core.js';
+  try { await import('./js/i18n/water-crop.js'); } catch (e) { console.warn('water-crop strings not loaded', e); }
+  await import('./js/app.js');
+</script>
+</body>
+</html>

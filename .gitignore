@@ -1,0 +1,6 @@
+tools/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+backend/.mock_store/
+node_modules/

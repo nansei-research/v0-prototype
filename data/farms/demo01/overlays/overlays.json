@@ -1,0 +1,456 @@
+{
+ "S2": {
+  "bounds": [
+   [
+    79.72724577624737,
+    11.912713115198871
+   ],
+   [
+    79.73275422375264,
+    11.912713115198871
+   ],
+   [
+    79.73275422375264,
+    11.90728688480113
+   ],
+   [
+    79.72724577624737,
+    11.90728688480113
+   ]
+  ],
+  "width": 60,
+  "height": 60
+ },
+ "S1": {
+  "bounds": [
+   [
+    79.72724577624737,
+    11.912713115198871
+   ],
+   [
+    79.73275422375264,
+    11.912713115198871
+   ],
+   [
+    79.73275422375264,
+    11.90728688480113
+   ],
+   [
+    79.72724577624737,
+    11.90728688480113
+   ]
+  ],
+  "width": 30,
+  "height": 30
+ },
+ "layers": {
+  "SOIL_MOISTURE": {
+   "source": "S1",
+   "units": "m\u00b3/m\u00b3",
+   "palette": "moisture",
+   "dates": {
+    "2026-10-04": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-10-04.png",
+     "vmin": 0.2007,
+     "vmax": 0.2714
+    },
+    "2026-10-16": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-10-16.png",
+     "vmin": 0.262,
+     "vmax": 0.3227
+    },
+    "2026-10-28": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-10-28.png",
+     "vmin": 0.2309,
+     "vmax": 0.2894
+    },
+    "2026-11-09": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-11-09.png",
+     "vmin": 0.2496,
+     "vmax": 0.3144
+    },
+    "2026-11-21": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-11-21.png",
+     "vmin": 0.1731,
+     "vmax": 0.2261
+    },
+    "2026-12-03": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-12-03.png",
+     "vmin": 0.1089,
+     "vmax": 0.3361
+    },
+    "2026-12-15": {
+     "file": "overlays/S1_SOIL_MOISTURE_2026-12-15.png",
+     "vmin": 0.1223,
+     "vmax": 0.2773
+    }
+   }
+  },
+  "VH_dB": {
+   "source": "S1",
+   "units": "dB",
+   "palette": "vh",
+   "dates": {
+    "2026-10-04": {
+     "file": "overlays/S1_VH_dB_2026-10-04.png",
+     "vmin": -22.7231,
+     "vmax": -18.6906
+    },
+    "2026-10-16": {
+     "file": "overlays/S1_VH_dB_2026-10-16.png",
+     "vmin": -20.3691,
+     "vmax": -16.6026
+    },
+    "2026-10-28": {
+     "file": "overlays/S1_VH_dB_2026-10-28.png",
+     "vmin": -18.7559,
+     "vmax": -15.0723
+    },
+    "2026-11-09": {
+     "file": "overlays/S1_VH_dB_2026-11-09.png",
+     "vmin": -15.802,
+     "vmax": -12.7927
+    },
+    "2026-11-21": {
+     "file": "overlays/S1_VH_dB_2026-11-21.png",
+     "vmin": -16.549,
+     "vmax": -13.6021
+    },
+    "2026-12-03": {
+     "file": "overlays/S1_VH_dB_2026-12-03.png",
+     "vmin": -18.5343,
+     "vmax": -12.5674
+    },
+    "2026-12-15": {
+     "file": "overlays/S1_VH_dB_2026-12-15.png",
+     "vmin": -18.0296,
+     "vmax": -12.4253
+    }
+   }
+  },
+  "STANDING_WATER": {
+   "source": "S1",
+   "units": "",
+   "palette": "mask_blue",
+   "dates": {
+    "2026-10-04": {
+     "file": "overlays/S1_STANDING_WATER_2026-10-04.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-10-16": {
+     "file": "overlays/S1_STANDING_WATER_2026-10-16.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-10-28": {
+     "file": "overlays/S1_STANDING_WATER_2026-10-28.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-09": {
+     "file": "overlays/S1_STANDING_WATER_2026-11-09.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-21": {
+     "file": "overlays/S1_STANDING_WATER_2026-11-21.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-03": {
+     "file": "overlays/S1_STANDING_WATER_2026-12-03.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-15": {
+     "file": "overlays/S1_STANDING_WATER_2026-12-15.png",
+     "vmin": 0,
+     "vmax": 1
+    }
+   }
+  },
+  "NDVI": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-10-08": {
+     "file": "overlays/S2_NDVI_2026-10-08.png",
+     "vmin": 0.1854,
+     "vmax": 0.2503
+    },
+    "2026-10-18": {
+     "file": "overlays/S2_NDVI_2026-10-18.png",
+     "vmin": 0.2665,
+     "vmax": 0.3341
+    },
+    "2026-10-28": {
+     "file": "overlays/S2_NDVI_2026-10-28.png",
+     "vmin": 0.4338,
+     "vmax": 0.5049
+    },
+    "2026-11-07": {
+     "file": "overlays/S2_NDVI_2026-11-07.png",
+     "vmin": 0.5914,
+     "vmax": 0.6589
+    },
+    "2026-11-17": {
+     "file": "overlays/S2_NDVI_2026-11-17.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-11-27": {
+     "file": "overlays/S2_NDVI_2026-11-27.png",
+     "vmin": 0.5919,
+     "vmax": 0.751
+    },
+    "2026-12-07": {
+     "file": "overlays/S2_NDVI_2026-12-07.png",
+     "vmin": 0.5384,
+     "vmax": 0.7576
+    },
+    "2026-12-17": {
+     "file": "overlays/S2_NDVI_2026-12-17.png",
+     "vmin": 0.5385,
+     "vmax": 0.7568
+    }
+   }
+  },
+  "NDMI_LSWI": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-10-08": {
+     "file": "overlays/S2_NDMI_LSWI_2026-10-08.png",
+     "vmin": -0.0949,
+     "vmax": -0.0414
+    },
+    "2026-10-18": {
+     "file": "overlays/S2_NDMI_LSWI_2026-10-18.png",
+     "vmin": -0.0485,
+     "vmax": 0.0036
+    },
+    "2026-10-28": {
+     "file": "overlays/S2_NDMI_LSWI_2026-10-28.png",
+     "vmin": 0.051,
+     "vmax": 0.1087
+    },
+    "2026-11-07": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-07.png",
+     "vmin": 0.1506,
+     "vmax": 0.2073
+    },
+    "2026-11-17": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-17.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-11-27": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-27.png",
+     "vmin": 0.1483,
+     "vmax": 0.2578
+    },
+    "2026-12-07": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-07.png",
+     "vmin": 0.1184,
+     "vmax": 0.2609
+    },
+    "2026-12-17": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-17.png",
+     "vmin": 0.1092,
+     "vmax": 0.2672
+    }
+   }
+  },
+  "NDRE": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-10-08": {
+     "file": "overlays/S2_NDRE_2026-10-08.png",
+     "vmin": 0.1014,
+     "vmax": 0.1419
+    },
+    "2026-10-18": {
+     "file": "overlays/S2_NDRE_2026-10-18.png",
+     "vmin": 0.1394,
+     "vmax": 0.1928
+    },
+    "2026-10-28": {
+     "file": "overlays/S2_NDRE_2026-10-28.png",
+     "vmin": 0.2323,
+     "vmax": 0.2823
+    },
+    "2026-11-07": {
+     "file": "overlays/S2_NDRE_2026-11-07.png",
+     "vmin": 0.3225,
+     "vmax": 0.3678
+    },
+    "2026-11-17": {
+     "file": "overlays/S2_NDRE_2026-11-17.png",
+     "vmin": 0.05,
+     "vmax": 0.45
+    },
+    "2026-11-27": {
+     "file": "overlays/S2_NDRE_2026-11-27.png",
+     "vmin": 0.3222,
+     "vmax": 0.419
+    },
+    "2026-12-07": {
+     "file": "overlays/S2_NDRE_2026-12-07.png",
+     "vmin": 0.2939,
+     "vmax": 0.4243
+    },
+    "2026-12-17": {
+     "file": "overlays/S2_NDRE_2026-12-17.png",
+     "vmin": 0.2826,
+     "vmax": 0.4256
+    }
+   }
+  },
+  "EVI": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-10-08": {
+     "file": "overlays/S2_EVI_2026-10-08.png",
+     "vmin": 0.1291,
+     "vmax": 0.1977
+    },
+    "2026-10-18": {
+     "file": "overlays/S2_EVI_2026-10-18.png",
+     "vmin": 0.1968,
+     "vmax": 0.268
+    },
+    "2026-10-28": {
+     "file": "overlays/S2_EVI_2026-10-28.png",
+     "vmin": 0.3423,
+     "vmax": 0.4165
+    },
+    "2026-11-07": {
+     "file": "overlays/S2_EVI_2026-11-07.png",
+     "vmin": 0.4805,
+     "vmax": 0.5449
+    },
+    "2026-11-17": {
+     "file": "overlays/S2_EVI_2026-11-17.png",
+     "vmin": 0.1,
+     "vmax": 0.7
+    },
+    "2026-11-27": {
+     "file": "overlays/S2_EVI_2026-11-27.png",
+     "vmin": 0.4766,
+     "vmax": 0.62
+    },
+    "2026-12-07": {
+     "file": "overlays/S2_EVI_2026-12-07.png",
+     "vmin": 0.437,
+     "vmax": 0.6253
+    },
+    "2026-12-17": {
+     "file": "overlays/S2_EVI_2026-12-17.png",
+     "vmin": 0.4362,
+     "vmax": 0.6348
+    }
+   }
+  },
+  "SAVI": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-10-08": {
+     "file": "overlays/S2_SAVI_2026-10-08.png",
+     "vmin": 0.1708,
+     "vmax": 0.2341
+    },
+    "2026-10-18": {
+     "file": "overlays/S2_SAVI_2026-10-18.png",
+     "vmin": 0.2425,
+     "vmax": 0.3091
+    },
+    "2026-10-28": {
+     "file": "overlays/S2_SAVI_2026-10-28.png",
+     "vmin": 0.3982,
+     "vmax": 0.4775
+    },
+    "2026-11-07": {
+     "file": "overlays/S2_SAVI_2026-11-07.png",
+     "vmin": 0.5491,
+     "vmax": 0.6235
+    },
+    "2026-11-17": {
+     "file": "overlays/S2_SAVI_2026-11-17.png",
+     "vmin": 0.1,
+     "vmax": 0.75
+    },
+    "2026-11-27": {
+     "file": "overlays/S2_SAVI_2026-11-27.png",
+     "vmin": 0.5533,
+     "vmax": 0.6993
+    },
+    "2026-12-07": {
+     "file": "overlays/S2_SAVI_2026-12-07.png",
+     "vmin": 0.5007,
+     "vmax": 0.703
+    },
+    "2026-12-17": {
+     "file": "overlays/S2_SAVI_2026-12-17.png",
+     "vmin": 0.5033,
+     "vmax": 0.7081
+    }
+   }
+  },
+  "CLOUD_MASK": {
+   "source": "S2",
+   "units": "",
+   "palette": "mask_white",
+   "dates": {
+    "2026-10-08": {
+     "file": "overlays/S2_CLOUD_MASK_2026-10-08.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-10-18": {
+     "file": "overlays/S2_CLOUD_MASK_2026-10-18.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-10-28": {
+     "file": "overlays/S2_CLOUD_MASK_2026-10-28.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-07": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-07.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-17": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-17.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-27": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-27.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-07": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-07.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-17": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-17.png",
+     "vmin": 0,
+     "vmax": 1
+    }
+   }
+  }
+ }
+}

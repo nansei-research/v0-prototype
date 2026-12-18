@@ -1,0 +1,52 @@
+// Validation logic: farmer answers vs value shown, with field-check lookup. Pure functions.
+export const TARGET = 0.7;
+export const ANSWER_ACTIONS = ['moisture_answer', 'claim_answer', 'watered_prompt_answer'];
+
+export function verdict(r) {
+  if (r.action === 'moisture_answer') return r.answer === 'right' ? 'match' : (r.answer === 'wetter' || r.answer === 'drier') ? 'miss' : null;
+  if (r.action === 'claim_answer') return r.answer === 'true' ? 'match' : r.answer === 'not_true' ? 'miss' : null;
+  // yes / watered / rained = the radar saw real wetting (match); no = it didn't happen (miss); not_sure = not scored.
+  if (r.action === 'watered_prompt_answer') return ['yes', 'watered', 'rained'].includes(r.answer) ? 'match' : r.answer === 'no' ? 'miss' : null;
+  return null;
+}
+const day = s => Date.parse(String(s || '').slice(0, 10) + 'T00:00:00Z');
+export function parseNote(n) { try { const o = JSON.parse(n); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+
+// all field_checks for the same farm + zone within +-1 day of the answer's reading_date (fallback: answer date)
+export function findChecks(row, checks) {
+  const ref = day(row.reading_date || row.ts);
+  if (isNaN(ref)) return [];
+  return checks.filter(c => c.farm_id === row.farm_id && c.zone === row.zone && Math.abs(day(c.reading_date || c.ts) - ref) <= 86400000);
+}
+export function checkText(c) {
+  if (!c) return '';
+  const n = parseNote(c.note) || {};
+  const m = { meter: 'meter', sensor: 'sensor', feel: 'feel test' }[n.method] || n.method || '';
+  return [m, n.reading, n.checked_by ? '(' + n.checked_by + ')' : ''].filter(Boolean).join(' ') || String(c.note || '');
+}
+
+// Builds validation rows (chronological, with running rate per layer) and summary stats.
+export function buildValidation(rows, allRows) {
+  const checks = (allRows || rows).filter(r => r.action === 'field_check');
+  const ans = rows.filter(r => ANSWER_ACTIONS.includes(r.action)).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  const tally = {};
+  const out = ans.map(r => {
+    const v = verdict(r), L = r.layer || '(none)';
+    const t = tally[L] || (tally[L] = { n: 0, match: 0 });
+    if (v) { t.n++; if (v === 'match') t.match++; }
+    return { row: r, verdict: v, checks: findChecks(r, checks), running: v && t.n ? t.match / t.n : null, runN: t.n };
+  });
+  return out;
+}
+export function summarise(items) {
+  const by = {};
+  let all = { n: 0, match: 0 };
+  items.forEach(i => {
+    if (!i.verdict) return;
+    const L = i.row.layer || '(none)';
+    const t = by[L] || (by[L] = { layer: L, n: 0, match: 0 });
+    t.n++; all.n++;
+    if (i.verdict === 'match') { t.match++; all.match++; }
+  });
+  return { all, layers: Object.values(by).sort((a, b) => b.n - a.n) };
+}

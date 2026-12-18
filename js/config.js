@@ -1,0 +1,17 @@
+// Prototype configuration. Empty APPS_SCRIPT_URL = demo mode (logs stay in this browser).
+export const APP_VERSION = '0.1.0';
+export const APPS_SCRIPT_URL = '';            // empty = demo mode
+export const DEMO = { phone: '9999999999', otp: '1234', user_id: 'u_demo', farm_id: 'demo01' };
+export const REPLY_PROMISE = {
+  en: 'Kamal will reply within 24 hours',
+  ta: 'கமல் 24 மணி நேரத்துக்குள் பதில் சொல்வார்'   // machine-drafted, needs native review
+};
+export const MOISTURE_BANDS = { dry_below: 0.18, wet_above: 0.32 };   // PLACEHOLDER until Kamal sets them
+export const CLAIMS = { cloud_max_farm: 0.5, compare_days: 21, greener_delta: 0.05,
+  weaker_zone_margin: 0.08, water_short_ndmi_drop: 0.05, water_short_ndvi_band: 0.03,
+  watered_jump: 0.05, watered_max_rain_mm: 2 };
+// Home headline: a zone counts as "drier/wetter than the rest" when it differs from the mean of the other zones by at least this (m3/m3).
+export const HEADLINE_DELTA = 0.04;
+// Weather: provider for daily rain where the farm has no weather_daily.csv rows. Open-Meteo free tier = non-commercial only
+// (check terms before any paid use). File rows always win over provider rows. pastDays max 92.
+export const WEATHER = { provider: 'open-meteo', pastDays: 92, forecastDays: 7, cacheMinutes: 180, timeoutMs: 8000, retries: 1, coordDecimals: 2 };

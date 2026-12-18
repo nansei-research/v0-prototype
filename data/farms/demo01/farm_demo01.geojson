@@ -1,0 +1,224 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "farm",
+    "farm_id": "demo01",
+    "name": "Demo Farm 1",
+    "crop": "groundnut",
+    "sown_date": "2026-10-01",
+    "acres": 4.0,
+    "is_sample_data": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.729408,
+       11.9094013
+      ],
+      [
+       79.7307642,
+       11.9096368
+      ],
+      [
+       79.730592,
+       11.9105987
+      ],
+      [
+       79.7292358,
+       11.9103632
+      ],
+      [
+       79.729408,
+       11.9094013
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "zone",
+    "farm_id": "demo01",
+    "zone_id": "Z1",
+    "zone_name": "North-East"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.729774,
+       11.9099607
+      ],
+      [
+       79.7306781,
+       11.9101178
+      ],
+      [
+       79.730592,
+       11.9105987
+      ],
+      [
+       79.7296879,
+       11.9104417
+      ],
+      [
+       79.729774,
+       11.9099607
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "zone",
+    "farm_id": "demo01",
+    "zone_id": "Z2",
+    "zone_name": "South"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.7298601,
+       11.9094798
+      ],
+      [
+       79.7307642,
+       11.9096368
+      ],
+      [
+       79.7306781,
+       11.9101178
+      ],
+      [
+       79.729774,
+       11.9099607
+      ],
+      [
+       79.7298601,
+       11.9094798
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "zone",
+    "farm_id": "demo01",
+    "zone_id": "Z3",
+    "zone_name": "West"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.729408,
+       11.9094013
+      ],
+      [
+       79.7298601,
+       11.9094798
+      ],
+      [
+       79.7296879,
+       11.9104417
+      ],
+      [
+       79.7292358,
+       11.9103632
+      ],
+      [
+       79.729408,
+       11.9094013
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "neighbour",
+    "neighbour_id": "N_PADDY",
+    "name": "Paddy field (neighbour)",
+    "land_use": "paddy"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.730861,
+       11.9094608
+      ],
+      [
+       79.7321991,
+       11.9096932
+      ],
+      [
+       79.731944,
+       11.9111182
+      ],
+      [
+       79.7306059,
+       11.9108858
+      ],
+      [
+       79.730861,
+       11.9094608
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "neighbour",
+    "neighbour_id": "N_FALLOW",
+    "name": "Fallow plot (neighbour)",
+    "land_use": "fallow"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       79.728997,
+       11.9103951
+      ],
+      [
+       79.730308,
+       11.9106229
+      ],
+      [
+       79.7301677,
+       11.9114066
+      ],
+      [
+       79.7288567,
+       11.9111789
+      ],
+      [
+       79.728997,
+       11.9103951
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

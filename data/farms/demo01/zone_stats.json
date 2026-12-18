@@ -1,0 +1,2677 @@
+{
+ "farm_id": "demo01",
+ "zones": [
+  {
+   "zone_id": "Z1",
+   "zone_name": "North-East"
+  },
+  {
+   "zone_id": "Z2",
+   "zone_name": "South"
+  },
+  {
+   "zone_id": "Z3",
+   "zone_name": "West"
+  }
+ ],
+ "areas": [
+  "FARM",
+  "Z1",
+  "Z2",
+  "Z3",
+  "N_PADDY",
+  "N_FALLOW"
+ ],
+ "stats": {
+  "2026-10-04": {
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2344,
+     "min": 0.1832,
+     "max": 0.2839,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2342,
+     "min": 0.2013,
+     "max": 0.2714,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2285,
+     "min": 0.1832,
+     "max": 0.272,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2404,
+     "min": 0.2113,
+     "max": 0.2839,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.3887,
+     "min": 0.3442,
+     "max": 0.4,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1771,
+     "min": 0.1199,
+     "max": 0.2185,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -20.262,
+     "min": -23.4795,
+     "max": -17.6096,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -20.1747,
+     "min": -22.7199,
+     "max": -18.2474,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -20.2221,
+     "min": -22.0414,
+     "max": -18.714,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -20.3958,
+     "min": -23.4795,
+     "max": -17.6096,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -25.5072,
+     "min": -28.197,
+     "max": -23.177,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -21.3749,
+     "min": -23.4143,
+     "max": -19.8477,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-10-08": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.2173,
+     "min": 0.1376,
+     "max": 0.2702,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2183,
+     "min": 0.1697,
+     "max": 0.2702,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2233,
+     "min": 0.1843,
+     "max": 0.2662,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2103,
+     "min": 0.1376,
+     "max": 0.265,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1145,
+     "min": 0.0482,
+     "max": 0.171,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1396,
+     "min": 0.0935,
+     "max": 0.1928,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": -0.0684,
+     "min": -0.1265,
+     "max": -0.0147,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -0.0654,
+     "min": -0.1092,
+     "max": -0.0361,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -0.0658,
+     "min": -0.0948,
+     "max": -0.0147,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -0.0741,
+     "min": -0.1265,
+     "max": -0.0251,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2941,
+     "min": 0.2234,
+     "max": 0.3518,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -0.1151,
+     "min": -0.1626,
+     "max": -0.0741,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.1213,
+     "min": 0.0824,
+     "max": 0.1634,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1237,
+     "min": 0.0824,
+     "max": 0.1591,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.1241,
+     "min": 0.0983,
+     "max": 0.1634,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.1162,
+     "min": 0.0825,
+     "max": 0.1554,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0629,
+     "min": 0.0222,
+     "max": 0.1045,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0764,
+     "min": 0.0419,
+     "max": 0.112,
+     "valid_fraction": 1.0
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.1657,
+     "min": 0.0965,
+     "max": 0.2184,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1703,
+     "min": 0.1106,
+     "max": 0.2184,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.1668,
+     "min": 0.1135,
+     "max": 0.2095,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.16,
+     "min": 0.0965,
+     "max": 0.2118,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0769,
+     "min": 0.0205,
+     "max": 0.1272,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0986,
+     "min": 0.0524,
+     "max": 0.168,
+     "valid_fraction": 1.0
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.2027,
+     "min": 0.1248,
+     "max": 0.2563,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2038,
+     "min": 0.1653,
+     "max": 0.2563,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2092,
+     "min": 0.1695,
+     "max": 0.2479,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.195,
+     "min": 0.1248,
+     "max": 0.2508,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1073,
+     "min": 0.0447,
+     "max": 0.1597,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1294,
+     "min": 0.0852,
+     "max": 0.1865,
+     "valid_fraction": 1.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-10-16": {
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2937,
+     "min": 0.2511,
+     "max": 0.3263,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2945,
+     "min": 0.2623,
+     "max": 0.3183,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2955,
+     "min": 0.2749,
+     "max": 0.3263,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2911,
+     "min": 0.2511,
+     "max": 0.3261,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.3922,
+     "min": 0.354,
+     "max": 0.4,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.2394,
+     "min": 0.1937,
+     "max": 0.2939,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -18.3919,
+     "min": -21.1866,
+     "max": -15.3068,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -18.4097,
+     "min": -20.3554,
+     "max": -15.3068,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -17.9741,
+     "min": -20.1599,
+     "max": -16.0183,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -18.7906,
+     "min": -21.1866,
+     "max": -16.9691,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -25.62,
+     "min": -28.1974,
+     "max": -23.2886,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -20.9007,
+     "min": -22.7982,
+     "max": -18.6412,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-10-18": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.3002,
+     "min": 0.2489,
+     "max": 0.3507,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2976,
+     "min": 0.2489,
+     "max": 0.3336,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.3119,
+     "min": 0.2525,
+     "max": 0.3507,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2907,
+     "min": 0.2533,
+     "max": 0.3335,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1312,
+     "min": 0.08,
+     "max": 0.193,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1407,
+     "min": 0.095,
+     "max": 0.1983,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": -0.0209,
+     "min": -0.0655,
+     "max": 0.0282,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -0.0226,
+     "min": -0.0655,
+     "max": 0.0102,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -0.0157,
+     "min": -0.0538,
+     "max": 0.0143,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -0.0246,
+     "min": -0.0647,
+     "max": 0.0282,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.3111,
+     "min": 0.2497,
+     "max": 0.3683,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -0.116,
+     "min": -0.1538,
+     "max": -0.0668,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.1659,
+     "min": 0.1229,
+     "max": 0.2109,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1649,
+     "min": 0.129,
+     "max": 0.2109,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.1708,
+     "min": 0.1291,
+     "max": 0.1944,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.1619,
+     "min": 0.1229,
+     "max": 0.1977,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0723,
+     "min": 0.0166,
+     "max": 0.1071,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0776,
+     "min": 0.0456,
+     "max": 0.1147,
+     "valid_fraction": 1.0
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.2338,
+     "min": 0.1715,
+     "max": 0.2975,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2317,
+     "min": 0.1881,
+     "max": 0.2894,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2453,
+     "min": 0.1943,
+     "max": 0.2975,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2243,
+     "min": 0.1715,
+     "max": 0.2746,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0905,
+     "min": 0.0226,
+     "max": 0.1398,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0994,
+     "min": 0.0483,
+     "max": 0.1649,
+     "valid_fraction": 1.0
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.2778,
+     "min": 0.224,
+     "max": 0.331,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2753,
+     "min": 0.224,
+     "max": 0.3073,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2875,
+     "min": 0.2292,
+     "max": 0.331,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2705,
+     "min": 0.2345,
+     "max": 0.3087,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1226,
+     "min": 0.0698,
+     "max": 0.1951,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1318,
+     "min": 0.0758,
+     "max": 0.1808,
+     "valid_fraction": 1.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-10-28": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.4675,
+     "min": 0.3974,
+     "max": 0.5252,
+     "valid_fraction": 0.7778
+    },
+    "Z1": {
+     "mean": 0.4682,
+     "min": 0.4111,
+     "max": 0.5203,
+     "valid_fraction": 0.9811
+    },
+    "Z2": {
+     "mean": 0.491,
+     "min": 0.4647,
+     "max": 0.5252,
+     "valid_fraction": 0.3636
+    },
+    "Z3": {
+     "mean": 0.4582,
+     "min": 0.3974,
+     "max": 0.5052,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1719,
+     "min": 0.1125,
+     "max": 0.2343,
+     "valid_fraction": 0.9916
+    },
+    "N_FALLOW": {
+     "mean": 0.1508,
+     "min": 0.0886,
+     "max": 0.202,
+     "valid_fraction": 0.808
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.08,
+     "min": 0.0278,
+     "max": 0.1235,
+     "valid_fraction": 0.7778
+    },
+    "Z1": {
+     "mean": 0.0809,
+     "min": 0.0478,
+     "max": 0.1163,
+     "valid_fraction": 0.9811
+    },
+    "Z2": {
+     "mean": 0.0925,
+     "min": 0.0599,
+     "max": 0.1235,
+     "valid_fraction": 0.3636
+    },
+    "Z3": {
+     "mean": 0.0745,
+     "min": 0.0278,
+     "max": 0.1112,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.353,
+     "min": 0.2859,
+     "max": 0.4279,
+     "valid_fraction": 0.9916
+    },
+    "N_FALLOW": {
+     "mean": -0.1087,
+     "min": -0.1568,
+     "max": -0.0761,
+     "valid_fraction": 0.808
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.2578,
+     "min": 0.2233,
+     "max": 0.3116,
+     "valid_fraction": 0.7778
+    },
+    "Z1": {
+     "mean": 0.2585,
+     "min": 0.2259,
+     "max": 0.3021,
+     "valid_fraction": 0.9811
+    },
+    "Z2": {
+     "mean": 0.2688,
+     "min": 0.2373,
+     "max": 0.3116,
+     "valid_fraction": 0.3636
+    },
+    "Z3": {
+     "mean": 0.253,
+     "min": 0.2233,
+     "max": 0.2946,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0948,
+     "min": 0.0574,
+     "max": 0.1375,
+     "valid_fraction": 0.9916
+    },
+    "N_FALLOW": {
+     "mean": 0.0834,
+     "min": 0.0435,
+     "max": 0.1149,
+     "valid_fraction": 0.808
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.3787,
+     "min": 0.3135,
+     "max": 0.4389,
+     "valid_fraction": 0.7778
+    },
+    "Z1": {
+     "mean": 0.3794,
+     "min": 0.3399,
+     "max": 0.4319,
+     "valid_fraction": 0.9811
+    },
+    "Z2": {
+     "mean": 0.3978,
+     "min": 0.3617,
+     "max": 0.4308,
+     "valid_fraction": 0.3636
+    },
+    "Z3": {
+     "mean": 0.3709,
+     "min": 0.3135,
+     "max": 0.4389,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1248,
+     "min": 0.059,
+     "max": 0.1909,
+     "valid_fraction": 0.9916
+    },
+    "N_FALLOW": {
+     "mean": 0.1084,
+     "min": 0.0489,
+     "max": 0.161,
+     "valid_fraction": 0.808
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.4338,
+     "min": 0.3632,
+     "max": 0.4911,
+     "valid_fraction": 0.7778
+    },
+    "Z1": {
+     "mean": 0.434,
+     "min": 0.3758,
+     "max": 0.4911,
+     "valid_fraction": 0.9811
+    },
+    "Z2": {
+     "mean": 0.4585,
+     "min": 0.4339,
+     "max": 0.4869,
+     "valid_fraction": 0.3636
+    },
+    "Z3": {
+     "mean": 0.4245,
+     "min": 0.3632,
+     "max": 0.4697,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1588,
+     "min": 0.0937,
+     "max": 0.2295,
+     "valid_fraction": 0.9916
+    },
+    "N_FALLOW": {
+     "mean": 0.1401,
+     "min": 0.0822,
+     "max": 0.1965,
+     "valid_fraction": 0.808
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.2222,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0189,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.6364,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0084,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.192,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    }
+   },
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2582,
+     "min": 0.2211,
+     "max": 0.302,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2607,
+     "min": 0.2381,
+     "max": 0.2889,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2558,
+     "min": 0.2211,
+     "max": 0.2829,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.258,
+     "min": 0.2309,
+     "max": 0.302,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.3907,
+     "min": 0.3364,
+     "max": 0.4,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1972,
+     "min": 0.1546,
+     "max": 0.2254,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -17.1146,
+     "min": -19.8189,
+     "max": -14.3871,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -17.1436,
+     "min": -19.8189,
+     "max": -15.0965,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -16.9194,
+     "min": -18.73,
+     "max": -14.3871,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -17.2786,
+     "min": -19.2477,
+     "max": -15.8281,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -25.4611,
+     "min": -27.6068,
+     "max": -22.915,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -21.0373,
+     "min": -23.306,
+     "max": -19.3277,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-11-07": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6276,
+     "min": 0.5795,
+     "max": 0.6866,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.6223,
+     "min": 0.5799,
+     "max": 0.6598,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.6404,
+     "min": 0.5989,
+     "max": 0.6866,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.6199,
+     "min": 0.5795,
+     "max": 0.6717,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2382,
+     "min": 0.177,
+     "max": 0.2947,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1747,
+     "min": 0.1313,
+     "max": 0.234,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.1773,
+     "min": 0.1308,
+     "max": 0.237,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1729,
+     "min": 0.1464,
+     "max": 0.2245,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.1867,
+     "min": 0.1537,
+     "max": 0.237,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.172,
+     "min": 0.1308,
+     "max": 0.2124,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.197,
+     "min": 0.1401,
+     "max": 0.2583,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -0.0967,
+     "min": -0.1319,
+     "max": -0.0536,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.3455,
+     "min": 0.2999,
+     "max": 0.3772,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.3433,
+     "min": 0.2999,
+     "max": 0.3704,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.3511,
+     "min": 0.3243,
+     "max": 0.3772,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.3418,
+     "min": 0.3091,
+     "max": 0.3771,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1297,
+     "min": 0.0902,
+     "max": 0.1671,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.098,
+     "min": 0.0675,
+     "max": 0.1302,
+     "valid_fraction": 1.0
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.5149,
+     "min": 0.4702,
+     "max": 0.5788,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.5111,
+     "min": 0.4704,
+     "max": 0.5509,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.5245,
+     "min": 0.4815,
+     "max": 0.5788,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.5088,
+     "min": 0.4702,
+     "max": 0.5565,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1822,
+     "min": 0.1261,
+     "max": 0.2262,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1285,
+     "min": 0.0869,
+     "max": 0.2007,
+     "valid_fraction": 1.0
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.5831,
+     "min": 0.5291,
+     "max": 0.6374,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.5797,
+     "min": 0.5378,
+     "max": 0.6261,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.5944,
+     "min": 0.553,
+     "max": 0.6374,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.5749,
+     "min": 0.5291,
+     "max": 0.6369,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2223,
+     "min": 0.1528,
+     "max": 0.274,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1629,
+     "min": 0.115,
+     "max": 0.2153,
+     "valid_fraction": 1.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-11-09": {
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2832,
+     "min": 0.2303,
+     "max": 0.3379,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2904,
+     "min": 0.2627,
+     "max": 0.3145,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2778,
+     "min": 0.2408,
+     "max": 0.3126,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2809,
+     "min": 0.2303,
+     "max": 0.3379,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.3329,
+     "min": 0.2873,
+     "max": 0.3859,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.223,
+     "min": 0.1748,
+     "max": 0.2637,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -14.5442,
+     "min": -17.1043,
+     "max": -12.5988,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -14.4683,
+     "min": -16.4952,
+     "max": -12.7441,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -14.4275,
+     "min": -15.6495,
+     "max": -12.5988,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -14.7425,
+     "min": -17.1043,
+     "max": -13.1975,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -21.1869,
+     "min": -23.4752,
+     "max": -18.9799,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -20.3342,
+     "min": -23.3136,
+     "max": -18.5557,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2373,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-11-17": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_PADDY": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_FALLOW": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_PADDY": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_FALLOW": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_PADDY": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_FALLOW": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_PADDY": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_FALLOW": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "Z3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_PADDY": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "N_FALLOW": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-11-21": {
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2064,
+     "min": 0.1324,
+     "max": 0.2457,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.2,
+     "min": 0.1324,
+     "max": 0.226,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2111,
+     "min": 0.1672,
+     "max": 0.2457,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2085,
+     "min": 0.1734,
+     "max": 0.2272,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.212,
+     "min": 0.1507,
+     "max": 0.2648,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1317,
+     "min": 0.1,
+     "max": 0.1785,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -15.1174,
+     "min": -17.8376,
+     "max": -12.681,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -15.4599,
+     "min": -17.8376,
+     "max": -13.0701,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -14.7718,
+     "min": -16.0478,
+     "max": -12.681,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -15.0941,
+     "min": -16.5483,
+     "max": -13.6301,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -18.3583,
+     "min": -20.3083,
+     "max": -16.0108,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -21.0038,
+     "min": -23.4798,
+     "max": -18.7587,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-11-27": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6815,
+     "min": 0.5665,
+     "max": 0.7772,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.6112,
+     "min": 0.5665,
+     "max": 0.6701,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.7269,
+     "min": 0.6736,
+     "max": 0.7772,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.7044,
+     "min": 0.6436,
+     "max": 0.7533,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.4513,
+     "min": 0.3895,
+     "max": 0.5138,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.2207,
+     "min": 0.1665,
+     "max": 0.2879,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.2086,
+     "min": 0.1281,
+     "max": 0.2903,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1662,
+     "min": 0.1281,
+     "max": 0.2186,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2376,
+     "min": 0.1924,
+     "max": 0.2903,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2206,
+     "min": 0.1835,
+     "max": 0.2572,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0713,
+     "min": 0.0255,
+     "max": 0.1213,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -0.0678,
+     "min": -0.1147,
+     "max": -0.0193,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.3745,
+     "min": 0.3046,
+     "max": 0.4306,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.3368,
+     "min": 0.3046,
+     "max": 0.3747,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.4001,
+     "min": 0.3715,
+     "max": 0.4306,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.3854,
+     "min": 0.3441,
+     "max": 0.4217,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2485,
+     "min": 0.1957,
+     "max": 0.284,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1223,
+     "min": 0.0806,
+     "max": 0.1768,
+     "valid_fraction": 1.0
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.5598,
+     "min": 0.4611,
+     "max": 0.6619,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.4994,
+     "min": 0.4611,
+     "max": 0.553,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.5983,
+     "min": 0.5209,
+     "max": 0.6619,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.5797,
+     "min": 0.5332,
+     "max": 0.6255,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.3639,
+     "min": 0.2996,
+     "max": 0.428,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1687,
+     "min": 0.108,
+     "max": 0.2374,
+     "valid_fraction": 1.0
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.6337,
+     "min": 0.5252,
+     "max": 0.7171,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.5695,
+     "min": 0.5252,
+     "max": 0.627,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.6739,
+     "min": 0.6216,
+     "max": 0.7171,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.6557,
+     "min": 0.5967,
+     "max": 0.7027,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.4192,
+     "min": 0.3641,
+     "max": 0.4747,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.205,
+     "min": 0.1568,
+     "max": 0.2738,
+     "valid_fraction": 1.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-12-03": {
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2165,
+     "min": 0.1,
+     "max": 0.3581,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1331,
+     "min": 0.1,
+     "max": 0.1849,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2062,
+     "min": 0.1617,
+     "max": 0.2425,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.3167,
+     "min": 0.2608,
+     "max": 0.3581,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.201,
+     "min": 0.1441,
+     "max": 0.2398,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1198,
+     "min": 0.1,
+     "max": 0.1548,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -15.2468,
+     "min": -18.6033,
+     "max": -12.4999,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -17.7114,
+     "min": -18.6033,
+     "max": -16.3387,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -14.4496,
+     "min": -17.011,
+     "max": -12.5414,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -13.3899,
+     "min": -14.485,
+     "max": -12.4999,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -16.8768,
+     "min": -20.2477,
+     "max": -14.5811,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -21.1523,
+     "min": -22.7758,
+     "max": -19.4433,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-12-07": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6677,
+     "min": 0.5205,
+     "max": 0.798,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.5588,
+     "min": 0.5205,
+     "max": 0.5914,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.7335,
+     "min": 0.6673,
+     "max": 0.798,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.7076,
+     "min": 0.6723,
+     "max": 0.7455,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.5418,
+     "min": 0.4833,
+     "max": 0.6009,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.2281,
+     "min": 0.1722,
+     "max": 0.2858,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.2007,
+     "min": 0.0993,
+     "max": 0.2801,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1353,
+     "min": 0.0993,
+     "max": 0.1715,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.242,
+     "min": 0.2058,
+     "max": 0.2801,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2228,
+     "min": 0.1838,
+     "max": 0.2609,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.1251,
+     "min": 0.0784,
+     "max": 0.1724,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -0.0642,
+     "min": -0.0978,
+     "max": -0.0202,
+     "valid_fraction": 1.0
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.3662,
+     "min": 0.2745,
+     "max": 0.4534,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.3054,
+     "min": 0.2745,
+     "max": 0.33,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.4019,
+     "min": 0.3668,
+     "max": 0.4534,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.3894,
+     "min": 0.3476,
+     "max": 0.4286,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2976,
+     "min": 0.2586,
+     "max": 0.3516,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1257,
+     "min": 0.0844,
+     "max": 0.1641,
+     "valid_fraction": 1.0
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.5481,
+     "min": 0.4206,
+     "max": 0.6573,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.456,
+     "min": 0.4206,
+     "max": 0.5002,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.6041,
+     "min": 0.5312,
+     "max": 0.6573,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.5812,
+     "min": 0.5291,
+     "max": 0.6122,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.4407,
+     "min": 0.3757,
+     "max": 0.5104,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.1759,
+     "min": 0.1094,
+     "max": 0.2281,
+     "valid_fraction": 1.0
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.6202,
+     "min": 0.4769,
+     "max": 0.7428,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.518,
+     "min": 0.4769,
+     "max": 0.5565,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.682,
+     "min": 0.6189,
+     "max": 0.7428,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.6576,
+     "min": 0.6097,
+     "max": 0.6948,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.5027,
+     "min": 0.4528,
+     "max": 0.5647,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.2121,
+     "min": 0.1341,
+     "max": 0.266,
+     "valid_fraction": 1.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-12-15": {
+   "SOIL_MOISTURE": {
+    "FARM": {
+     "mean": 0.2147,
+     "min": 0.1,
+     "max": 0.305,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.1443,
+     "min": 0.1,
+     "max": 0.1821,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.2529,
+     "min": 0.2128,
+     "max": 0.2795,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.2522,
+     "min": 0.2306,
+     "max": 0.305,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.2528,
+     "min": 0.184,
+     "max": 0.3012,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.174,
+     "min": 0.133,
+     "max": 0.2327,
+     "valid_fraction": 1.0
+    }
+   },
+   "VH_dB": {
+    "FARM": {
+     "mean": -15.1969,
+     "min": -18.5438,
+     "max": -11.9321,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": -17.4125,
+     "min": -18.5438,
+     "max": -16.173,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": -13.5783,
+     "min": -15.0745,
+     "max": -11.9321,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": -14.4295,
+     "min": -15.8305,
+     "max": -13.1172,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": -15.7436,
+     "min": -17.9126,
+     "max": -12.7955,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": -20.447,
+     "min": -22.2038,
+     "max": -18.9518,
+     "valid_fraction": 1.0
+    }
+   },
+   "STANDING_WATER": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  },
+  "2026-12-17": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6692,
+     "min": 0.51,
+     "max": 0.8055,
+     "valid_fraction": 0.3519
+    },
+    "Z1": {
+     "mean": 0.5597,
+     "min": 0.51,
+     "max": 0.6017,
+     "valid_fraction": 0.3774
+    },
+    "Z2": {
+     "mean": 0.7425,
+     "min": 0.7177,
+     "max": 0.8055,
+     "valid_fraction": 0.4182
+    },
+    "Z3": {
+     "mean": 0.705,
+     "min": 0.673,
+     "max": 0.7552,
+     "valid_fraction": 0.2593
+    },
+    "N_PADDY": {
+     "mean": 0.6026,
+     "min": 0.5547,
+     "max": 0.6518,
+     "valid_fraction": 0.3629
+    },
+    "N_FALLOW": {
+     "mean": 0.23,
+     "min": 0.1634,
+     "max": 0.2843,
+     "valid_fraction": 0.976
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.201,
+     "min": 0.0867,
+     "max": 0.2816,
+     "valid_fraction": 0.3519
+    },
+    "Z1": {
+     "mean": 0.1312,
+     "min": 0.0867,
+     "max": 0.169,
+     "valid_fraction": 0.3774
+    },
+    "Z2": {
+     "mean": 0.2479,
+     "min": 0.2248,
+     "max": 0.2816,
+     "valid_fraction": 0.4182
+    },
+    "Z3": {
+     "mean": 0.2237,
+     "min": 0.1875,
+     "max": 0.2541,
+     "valid_fraction": 0.2593
+    },
+    "N_PADDY": {
+     "mean": 0.1624,
+     "min": 0.127,
+     "max": 0.1997,
+     "valid_fraction": 0.3629
+    },
+    "N_FALLOW": {
+     "mean": -0.062,
+     "min": -0.107,
+     "max": -0.0177,
+     "valid_fraction": 0.976
+    }
+   },
+   "NDRE": {
+    "FARM": {
+     "mean": 0.3664,
+     "min": 0.2741,
+     "max": 0.444,
+     "valid_fraction": 0.3519
+    },
+    "Z1": {
+     "mean": 0.3066,
+     "min": 0.2741,
+     "max": 0.3417,
+     "valid_fraction": 0.3774
+    },
+    "Z2": {
+     "mean": 0.4076,
+     "min": 0.3888,
+     "max": 0.444,
+     "valid_fraction": 0.4182
+    },
+    "Z3": {
+     "mean": 0.3841,
+     "min": 0.3572,
+     "max": 0.4279,
+     "valid_fraction": 0.2593
+    },
+    "N_PADDY": {
+     "mean": 0.3305,
+     "min": 0.2983,
+     "max": 0.3708,
+     "valid_fraction": 0.3629
+    },
+    "N_FALLOW": {
+     "mean": 0.1278,
+     "min": 0.076,
+     "max": 0.1646,
+     "valid_fraction": 0.976
+    }
+   },
+   "EVI": {
+    "FARM": {
+     "mean": 0.5483,
+     "min": 0.4172,
+     "max": 0.6535,
+     "valid_fraction": 0.3519
+    },
+    "Z1": {
+     "mean": 0.4535,
+     "min": 0.4172,
+     "max": 0.4881,
+     "valid_fraction": 0.3774
+    },
+    "Z2": {
+     "mean": 0.6136,
+     "min": 0.587,
+     "max": 0.6535,
+     "valid_fraction": 0.4182
+    },
+    "Z3": {
+     "mean": 0.5764,
+     "min": 0.5603,
+     "max": 0.6231,
+     "valid_fraction": 0.2593
+    },
+    "N_PADDY": {
+     "mean": 0.4918,
+     "min": 0.4463,
+     "max": 0.5405,
+     "valid_fraction": 0.3629
+    },
+    "N_FALLOW": {
+     "mean": 0.1756,
+     "min": 0.1198,
+     "max": 0.2321,
+     "valid_fraction": 0.976
+    }
+   },
+   "SAVI": {
+    "FARM": {
+     "mean": 0.6234,
+     "min": 0.4815,
+     "max": 0.744,
+     "valid_fraction": 0.3519
+    },
+    "Z1": {
+     "mean": 0.5212,
+     "min": 0.4815,
+     "max": 0.5594,
+     "valid_fraction": 0.3774
+    },
+    "Z2": {
+     "mean": 0.691,
+     "min": 0.662,
+     "max": 0.744,
+     "valid_fraction": 0.4182
+    },
+    "Z3": {
+     "mean": 0.6584,
+     "min": 0.6286,
+     "max": 0.7003,
+     "valid_fraction": 0.2593
+    },
+    "N_PADDY": {
+     "mean": 0.5594,
+     "min": 0.5171,
+     "max": 0.6062,
+     "valid_fraction": 0.3629
+    },
+    "N_FALLOW": {
+     "mean": 0.2138,
+     "min": 0.1528,
+     "max": 0.2679,
+     "valid_fraction": 0.976
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.6481,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z1": {
+     "mean": 0.6226,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z2": {
+     "mean": 0.5818,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "Z3": {
+     "mean": 0.7407,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_PADDY": {
+     "mean": 0.6371,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "N_FALLOW": {
+     "mean": 0.024,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<title>Nansei Team view</title>
+<link rel="icon" type="image/png" sizes="32x32" href="design-system/logo/nansei-mark-32.png">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/components.css">
+<link rel="stylesheet" href="css/team.css">
+</head>
+<body class="ns-app tv">
+<header class="ns-header tv-header">
+  <img class="ns-logo" src="design-system/logo/nansei-logo-horizontal.svg" alt="Nansei">
+  <span class="tv-title">Team view</span>
+  <span id="modeBadge" class="ns-badge" hidden></span>
+  <span class="tv-spacer"></span>
+  <button id="refreshBtn" type="button" class="ns-btn ns-btn--quiet" hidden></button>
+  <button id="logoutBtn" type="button" class="ns-btn ns-btn--quiet" hidden></button>
+</header>
+
+<main id="login" class="tv-login">
+  <form id="loginForm" class="ns-card ns-card--raised" autocomplete="off">
+    <h1 class="ns-h1">Team login</h1>
+    <p id="loginHint" class="ns-caption"></p>
+    <label class="ns-field"><span class="ns-label">Team key</span>
+      <input id="keyIn" class="ns-input" type="password" autocomplete="off" spellcheck="false" required></label>
+    <div id="loginErr" aria-live="assertive"></div>
+    <button class="ns-btn ns-btn--primary" type="submit">Open team view</button>
+  </form>
+</main>
+
+<div id="app" class="tv-main" hidden>
+  <div id="banner"></div>
+  <nav class="tv-tabs" role="tablist" aria-label="Team view sections">
+    <button class="tv-tab" role="tab" id="t-explore" data-tab="explore" aria-selected="true" aria-controls="tab-explore">Explore</button>
+    <button class="tv-tab" role="tab" id="t-validation" data-tab="validation" aria-selected="false" aria-controls="tab-validation">Validation</button>
+    <button class="tv-tab" role="tab" id="t-actions" data-tab="actions" aria-selected="false" aria-controls="tab-actions">Actions</button>
+  </nav>
+
+  <section id="tab-explore" class="tv-pane" role="tabpanel" aria-labelledby="t-explore">
+    <div class="ns-card tv-controls">
+      <label class="ns-field"><span class="ns-label">Farm</span><select id="farmSel" class="ns-input"></select></label>
+      <label class="ns-field"><span class="ns-label">Layer</span><select id="layerSel" class="ns-input"></select></label>
+      <div class="ns-field"><label class="ns-label" for="dateSel">Date</label>
+        <div class="tv-datebox">
+          <button id="prevDate" type="button" class="ns-btn ns-btn--secondary tv-step" aria-label="Previous date"></button>
+          <select id="dateSel" class="ns-input"></select>
+          <button id="nextDate" type="button" class="ns-btn ns-btn--secondary tv-step" aria-label="Next date"></button>
+        </div></div>
+      <div class="ns-field"><label class="ns-label" for="opac">Pixel opacity <span id="opacV" class="ns-num">80%</span></label>
+        <input id="opac" class="tv-range" type="range" min="0" max="100" value="80"></div>
+    </div>
+
+    <div class="tv-grid">
+      <div class="ns-card tv-mapcard">
+        <div class="tv-cardhead">
+          <div><h2 id="mapTitle" class="ns-h2"></h2><div id="mapSub" class="ns-caption"></div></div>
+          <span id="cloudBadge" class="ns-badge" hidden></span>
+        </div>
+        <div id="map" class="ns-map tv-map"></div>
+        <div id="legend"></div>
+        <div id="mapNote"></div>
+      </div>
+      <div class="tv-side">
+        <div class="ns-card">
+          <h2 class="ns-h2">Stats by area</h2>
+          <div class="tv-scroll"><table id="statsTbl" class="tv-table"></table></div>
+          <p id="statsNote" class="ns-caption"></p>
+        </div>
+        <div class="ns-card ns-card--sand">
+          <h2 class="ns-h2">What the farmer app says now</h2>
+          <p id="claimBox" class="tv-claim"></p>
+          <p class="ns-caption">Computed by the same rules the farmer app uses, on the latest clear optical image. Not checked against a field visit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ns-card">
+      <div class="tv-cardhead"><h2 id="chartTitle" class="ns-h2">Time series</h2></div>
+      <div id="seriesPick" class="tv-pick"></div>
+      <div id="chart"></div>
+      <p id="chartNote" class="ns-caption"></p>
+    </div>
+  </section>
+
+  <section id="tab-validation" class="tv-pane" role="tabpanel" aria-labelledby="t-validation" hidden>
+    <div class="ns-card tv-controls">
+      <label class="ns-field"><span class="ns-label">Farm</span><select id="vFarm" class="ns-input"></select></label>
+      <label class="ns-field"><span class="ns-label">Layer</span><select id="vLayer" class="ns-input"></select></label>
+      <label class="ns-field"><span class="ns-label">Answer type</span><select id="vType" class="ns-input"></select></label>
+      <label class="ns-field"><span class="ns-label">Result</span><select id="vResult" class="ns-input">
+        <option value="">All results</option><option value="match">Match</option><option value="miss">Miss</option></select></label>
+    </div>
+    <div id="vSummary" class="ns-card"></div>
+    <div class="ns-card">
+      <div class="tv-cardhead"><h2 class="ns-h2">Farmer answers beside what we showed</h2><span id="vCount" class="ns-caption"></span></div>
+      <div class="tv-scroll"><table id="vTbl" class="tv-table tv-table--wide"></table></div>
+      <p class="ns-caption">Field check = same farm and zone, within 1 day of the reading date. Running rate = match rate in that layer up to and including that row. "Spot" rows are taps on a single square of the map; their zone is the zone containing it.</p>
+    </div>
+  </section>
+
+  <section id="tab-actions" class="tv-pane" role="tabpanel" aria-labelledby="t-actions" hidden>
+    <div class="tv-grid tv-grid--even">
+      <form id="fcForm" class="ns-card" autocomplete="off">
+        <h2 class="ns-h2">Field check</h2>
+        <p class="ns-caption">What the team measured on the ground. Saved as a <code>field_check</code> row and matched to farmer answers within 1 day.</p>
+        <div class="tv-two">
+          <label class="ns-field"><span class="ns-label">Farm</span><select id="fcFarm" class="ns-input"></select></label>
+          <label class="ns-field"><span class="ns-label">Zone</span><select id="fcZone" class="ns-input"></select></label>
+          <label class="ns-field"><span class="ns-label">Date of check</span><input id="fcDate" class="ns-input" type="date" required></label>
+          <label class="ns-field"><span class="ns-label">Method</span><select id="fcMethod" class="ns-input"><option value="meter">Meter</option><option value="sensor">Sensor</option><option value="feel">Feel test</option></select></label>
+        </div>
+        <label class="ns-field"><span class="ns-label">Reading</span><input id="fcReading" class="ns-input" type="text" maxlength="120" placeholder="e.g. 11% or dry, crumbles" required></label>
+        <label class="ns-field"><span class="ns-label">Checked by</span><input id="fcBy" class="ns-input" type="text" maxlength="60" placeholder="initials or first name" required></label>
+        <div id="fcMsg"></div>
+        <button class="ns-btn ns-btn--primary" type="submit">Save field check</button>
+      </form>
+      <form id="rpForm" class="ns-card" autocomplete="off">
+        <h2 class="ns-h2">Reply to a farmer</h2>
+        <p class="ns-caption">Shows on that farmer's Updates screen. Saved as a <code>team_reply</code> row.</p>
+        <label class="ns-field"><span class="ns-label">Farmer (user id seen in the logs)</span><select id="rpUser" class="ns-input"></select></label>
+        <label class="ns-field"><span class="ns-label">Message</span><textarea id="rpText" class="ns-input tv-textarea" rows="4" maxlength="500" required></textarea></label>
+        <div id="rpMsg"></div>
+        <button class="ns-btn ns-btn--primary" type="submit">Send reply</button>
+      </form>
+    </div>
+    <div class="ns-card">
+      <h2 class="ns-h2">Export</h2>
+      <p id="exportInfo" class="ns-caption"></p>
+      <button id="exportBtn" type="button" class="ns-btn ns-btn--secondary tv-fit"></button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/team/main.js"></script>
+</body>
+</html>

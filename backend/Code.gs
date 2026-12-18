@@ -1,0 +1,277 @@
+/**
+ * Nansei farmer app prototype: Google Apps Script web app (V8 runtime).
+ * Spec: prototype/CONTRACT.md section 4.  UNTESTED against real Google services
+ * when written; test with the curl commands in SETUP.md.
+ *
+ * Script Properties (Project Settings -> Script properties):
+ *   TEAM_KEY            secret for type=rows (team view)
+ *   PHOTO_FOLDER_ID     Drive folder id for photos
+ *   PHOTO_LINK_SHARING  "true" = anyone-with-link can view photos (default off)
+ *
+ * LIMITS TO KNOW
+ *  - Quotas: consumer accounts get ~20,000 URL-fetch/trigger-type calls and a
+ *    limited number of web-app executions per day; Drive writes and Sheet
+ *    appends are also quota-limited. Fine for a pilot of a few farmers, not for scale.
+ *  - A single execution may run ~6 minutes; this script finishes in seconds.
+ *  - The web-app URL is public (access: Anyone). Anyone who knows it can POST
+ *    rows. Only type=rows and the POST actions team_reply / field_check are protected (TEAM_KEY).
+ *  - Login is only a light gate: it checks the phone number is in the Users tab.
+ *    No OTP is sent; the app shows a demo OTP. Do not treat it as real security.
+ *  - type=updates trusts the user_id in the query string (anyone who knows an id
+ *    can read that user's rows). Acceptable for a pilot, not for sensitive data.
+ */
+
+var LOG_COLUMNS = ['event_id', 'ts', 'user_id', 'farm_id', 'screen', 'action', 'zone',
+  'layer', 'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version'];
+var TEAM_ACTIONS = ['team_reply', 'field_check'];   // POST needs the team key
+var USER_COLUMNS = ['phone', 'user_id', 'farm_id', 'name', 'role', 'active'];
+var MAX_NOTE = 2000;               // characters
+var MAX_FIELD = 300;               // characters for other fields
+var MAX_PHOTO_BYTES = 8 * 1024 * 1024;
+var DEDUPE_SCAN_ROWS = 500;
+var CACHE_KEY = 'recent_event_ids';
+var CACHE_MAX_IDS = 300;
+
+/** Run once from the editor: creates the sheets with headers if missing. */
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ensureSheet_(ss, 'Logs', LOG_COLUMNS);
+  ensureSheet_(ss, 'Users', USER_COLUMNS);
+  // Store every Logs cell as plain text so dates like 2026-12-15 are not converted.
+  ss.getSheetByName('Logs').getRange('A:N').setNumberFormat('@');
+  // Keep phone numbers as text so leading digits/+ are not mangled.
+  var users = ss.getSheetByName('Users');
+  users.getRange('A:A').setNumberFormat('@');
+  Logger.log('Setup done. Add pilot users in the Users tab.');
+}
+
+function ensureSheet_(ss, name, headers) {
+  var sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function prop_(name) {
+  return PropertiesService.getScriptProperties().getProperty(name) || '';
+}
+
+function last10_(s) {
+  var d = String(s == null ? '' : s).replace(/\D/g, '');
+  return d.slice(-10);
+}
+
+/** Clean one value: string, trimmed to max length. Strips leading = + - @ to avoid sheet formula injection. */
+function clean_(v, max) {
+  var s = (v == null) ? '' : String(v);
+  if (s.length > max) s = s.slice(0, max);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
+}
+
+function validateRow_(row) {
+  if (!row || typeof row !== 'object') return 'row missing';
+  if (!row.event_id || String(row.event_id).length > 100) return 'event_id missing or too long';
+  if (!row.user_id) return 'user_id missing';
+  if (!row.action) return 'action missing';
+  if (!row.ts || isNaN(new Date(row.ts).getTime())) return 'ts missing or invalid';
+  return '';
+}
+
+function rowToArray_(row, photoUrl) {
+  var vals = LOG_COLUMNS.map(function (c) {
+    var max = (c === 'note') ? MAX_NOTE : MAX_FIELD;
+    return clean_(row[c], max);
+  });
+  if (photoUrl != null) vals[LOG_COLUMNS.indexOf('photo_url')] = photoUrl;
+  return vals;
+}
+
+// ---------- de-duplication ----------
+function cachedIds_() {
+  try {
+    var raw = CacheService.getScriptCache().get(CACHE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (err) { return []; }
+}
+
+function rememberId_(id) {
+  try {
+    var ids = cachedIds_();
+    ids.push(id);
+    if (ids.length > CACHE_MAX_IDS) ids = ids.slice(-CACHE_MAX_IDS);
+    CacheService.getScriptCache().put(CACHE_KEY, JSON.stringify(ids), 21600);
+  } catch (err) { /* cache is best effort */ }
+}
+
+/** Called inside the lock. */
+function isDuplicate_(sheet, id) {
+  if (cachedIds_().indexOf(id) !== -1) return true;
+  var last = sheet.getLastRow();
+  if (last < 2) return false;
+  var n = Math.min(DEDUPE_SCAN_ROWS, last - 1);
+  var ids = sheet.getRange(last - n + 1, 1, n, 1).getValues();
+  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return true;
+  return false;
+}
+
+// ---------- POST ----------
+function doPost(e) {
+  try {
+    var body;
+    try {
+      body = JSON.parse((e && e.postData && e.postData.contents) || '');
+    } catch (err) {
+      return json_({ ok: false, error: 'bad json' });
+    }
+    if (!body || (body.type !== 'log' && body.type !== 'photo')) {
+      return json_({ ok: false, error: 'unknown type' });
+    }
+    var row = body.row;
+    var bad = validateRow_(row);
+    if (bad) return json_({ ok: false, error: bad });
+    // Team-only actions must carry the team key (top-level "key", not stored in the row).
+    if (TEAM_ACTIONS.indexOf(String(row.action)) !== -1) {
+      var tk = prop_('TEAM_KEY');
+      if (!tk || body.key !== tk) return json_({ ok: false, error: 'forbidden' });
+    }
+    row.event_id = String(row.event_id);
+
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Logs');
+    if (!sheet) return json_({ ok: false, error: 'Logs sheet missing: run setup()' });
+
+    var photoUrl = null;
+    if (body.type === 'photo') {
+      // Quick duplicate check before doing the expensive Drive write.
+      var existing = findExistingPhotoUrl_(sheet, row.event_id);
+      if (existing !== null) return json_({ ok: true, duplicate: true, photo_url: existing });
+      var res = savePhoto_(row, body);
+      if (res.error) return json_({ ok: false, error: res.error });
+      photoUrl = res.url;
+    }
+
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      if (isDuplicate_(sheet, row.event_id)) {
+        return json_({ ok: true, duplicate: true, photo_url: photoUrl || String(row.photo_url || '') });
+      }
+      sheet.appendRow(rowToArray_(row, photoUrl));
+      rememberId_(row.event_id);
+    } finally {
+      lock.releaseLock();
+    }
+    return json_({ ok: true, photo_url: photoUrl || '' });
+  } catch (err) {
+    return json_({ ok: false, error: 'server error: ' + err });
+  }
+}
+
+/** Returns the stored photo_url if this event_id is already in recent rows, else null. */
+function findExistingPhotoUrl_(sheet, id) {
+  var last = sheet.getLastRow();
+  if (last < 2) return null;
+  var n = Math.min(DEDUPE_SCAN_ROWS, last - 1);
+  var vals = sheet.getRange(last - n + 1, 1, n, LOG_COLUMNS.length).getValues();
+  var pi = LOG_COLUMNS.indexOf('photo_url');
+  for (var i = vals.length - 1; i >= 0; i--) {
+    if (String(vals[i][0]) === id) return String(vals[i][pi] || '');
+  }
+  return null;
+}
+
+function savePhoto_(row, body) {
+  var folderId = prop_('PHOTO_FOLDER_ID');
+  if (!folderId) return { error: 'PHOTO_FOLDER_ID not set' };
+  var b64 = body.base64;
+  if (!b64 || typeof b64 !== 'string') return { error: 'base64 missing' };
+  if (b64.length * 0.75 > MAX_PHOTO_BYTES) return { error: 'photo too large (max 8 MB)' };
+  var mime = String(body.mime || 'image/jpeg');
+  if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(mime)) return { error: 'unsupported mime' };
+  var bytes;
+  try { bytes = Utilities.base64Decode(b64); } catch (err) { return { error: 'bad base64' }; }
+  if (bytes.length > MAX_PHOTO_BYTES) return { error: 'photo too large (max 8 MB)' };
+
+  var safeName = String(body.filename || 'photo.jpg').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 60);
+  var ts = String(row.ts).replace(/[^0-9TZ]/g, '');
+  var name = [row.farm_id || 'nofarm', row.user_id, ts, safeName]
+    .map(function (p) { return String(p).replace(/[^A-Za-z0-9._-]/g, '_'); }).join('_');
+  var folder = DriveApp.getFolderById(folderId);
+  var file = folder.createFile(Utilities.newBlob(bytes, mime, name));
+  if (prop_('PHOTO_LINK_SHARING') === 'true') {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  }
+  return { url: file.getUrl() };
+}
+
+// ---------- GET ----------
+function doGet(e) {
+  try {
+    var p = (e && e.parameter) || {};
+    if (p.type === 'login') return json_(login_(p));
+    if (p.type === 'rows') return json_(rows_(p));
+    if (p.type === 'updates') return json_(updates_(p));
+    return json_({ ok: false, error: 'unknown type' });
+  } catch (err) {
+    return json_({ ok: false, error: 'server error: ' + err });
+  }
+}
+
+function login_(p) {
+  var phone = last10_(p.phone);
+  if (phone.length !== 10) return { ok: false };
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Users');
+  if (!sh || sh.getLastRow() < 2) return { ok: false };
+  var vals = sh.getRange(2, 1, sh.getLastRow() - 1, USER_COLUMNS.length).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    if (last10_(vals[i][0]) === phone) {
+      var active = String(vals[i][5]).toLowerCase();
+      if (active === 'false' || active === 'no' || active === '0' || active === 'n') return { ok: false };
+      return { ok: true, user_id: String(vals[i][1]), farm_id: String(vals[i][2]), name: String(vals[i][3]) };
+    }
+  }
+  return { ok: false };
+}
+
+function allRows_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Logs');
+  if (!sh || sh.getLastRow() < 2) return [];
+  var vals = sh.getRange(2, 1, sh.getLastRow() - 1, LOG_COLUMNS.length).getValues();
+  return vals.map(function (r) {
+    var o = {};
+    LOG_COLUMNS.forEach(function (c, i) {
+      var v = r[i];
+      if (v instanceof Date) v = v.toISOString();
+      o[c] = (v == null) ? '' : String(v);
+    });
+    return o;
+  });
+}
+
+function rows_(p) {
+  var key = prop_('TEAM_KEY');
+  if (!key || p.key !== key) return { ok: false, error: 'forbidden' };
+  var rows = allRows_();
+  if (p.farm_id) rows = rows.filter(function (r) { return r.farm_id === p.farm_id; });
+  return { ok: true, rows: rows };
+}
+
+function updates_(p) {
+  if (!p.user_id) return { ok: false, error: 'user_id missing' };
+  // Own rows, plus team_reply rows addressed to them (team_reply rows carry the
+  // farmer's user_id). Team-only field_check rows are not returned to farmers.
+  var rows = allRows_().filter(function (r) {
+    return r.user_id === p.user_id && r.action !== 'field_check' &&
+      (!p.farm_id || r.farm_id === p.farm_id);
+  });
+  rows.sort(function (a, b) { return a.ts < b.ts ? 1 : (a.ts > b.ts ? -1 : 0); });
+  return { ok: true, rows: rows.slice(0, 100) };
+}

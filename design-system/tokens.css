@@ -1,0 +1,122 @@
+/* Nansei design tokens, v1.0 (18 Dec 2026)
+   Source of truth for colour, type, spacing and shape in Nansei apps. Read DESIGN_SYSTEM.md before using.
+
+   How the palette was made: every UI colour is MIXED from the logo's pigments (leaf, lime, forest, water, indigo,
+   ochre, soil, soil-dark, ink) plus white, in the OKLab colour space, so it harmonises with the logo without copying it. Each family is mixed only from its own
+   pigments (greens from leaf + lime, browns from ochre + soil): mixing greens with browns turns both to olive mud.
+   Recipes sit next to each value; tools/mix_palette.py regenerates them. The logo's own saturated colours are reserved
+   for the logo itself (see --ns-logo-*), never for UI surfaces or text.
+
+   Components use the ROLE tokens (section 2). Palette tokens (section 1) are only for defining roles and data colours.
+   Light theme only: the farmer app is used outdoors in bright light. */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap');
+
+:root {
+  /* ---------- 1. Palette (mixed from logo pigments) ---------- */
+  --ns-paper: #FBF9F7;       /* white 96.5 + ochre 3 + ink 0.5 */
+  --ns-linen: #F6F2ED;       /* white 92 + ochre 6.5 + ink 1.5 */
+  --ns-stone-200: #E6DED6;   /* white 82 + ochre 12 + ink 6 */
+  --ns-stone-300: #CCC1B5;   /* white 68 + ochre 18 + ink 14 */
+  --ns-loam: #221F1B;        /* ink 82 + soil-dark 12 + forest 6 */
+  --ns-loam-2: #33261D;      /* ink 70 + soil-dark 20 + ochre 10 */
+  --ns-loam-muted: #74665C;  /* ink 45 + soil 25 + white 30 */
+  --ns-sage-50: #F3F9F2;     /* white 93 + leaf 4 + lime 3 */
+  --ns-sage-100: #E8F3E5;    /* white 86 + leaf 7 + lime 7 */
+  --ns-sage-200: #D1E8CB;    /* white 72 + leaf 14 + lime 14 */
+  --ns-sage-300: #B4D9A9;    /* white 54 + leaf 23 + lime 23 */
+  --ns-sage-600: #1E7B3B;    /* leaf 50 + forest 50 */
+  --ns-sage-800: #255430;    /* forest 85 + ink 15 */
+  --ns-sand-50: #FAF6F2;     /* white 94 + ochre 6 */
+  --ns-sand-100: #F4ECE3;    /* white 87 + ochre 11 + soil 2 */
+  --ns-sand-200: #E9D8C8;    /* white 74 + ochre 21 + soil 5 */
+  --ns-sand-300: #D8BDA2;    /* white 56 + ochre 34 + soil 10 */
+  --ns-clay-600: #9A6428;    /* ochre 55 + soil 35 + soil-dark 10 */
+  --ns-clay-800: #5B3B22;    /* soil-dark 70 + ink 15 + soil 15 */
+  --ns-mist-100: #E4EEF3;    /* white 86 + water 8 + indigo 2 + earth 4 */
+  --ns-mist-300: #A8C9DB;    /* white 55 + water 30 + indigo 5 + earth 10 */
+  --ns-denim-600: #3673A1;   /* water-deep 70 + indigo 15 + earth 15 */
+  --ns-denim-800: #325B88;   /* water-deep 55 + indigo 25 + ink 20 */
+  --ns-honey-100: #EDE1D1;   /* white 78 + ochre 20 + lime 2 */
+  --ns-honey-300: #DBC7A9;   /* white 58 + ochre 36 + lime 6 */
+  --ns-honey-800: #724A25;   /* soil-dark 55 + ochre 35 + ink 10 */
+
+  /* Logo pigments: for the logo artwork and brand illustrations only */
+  --ns-logo-leaf: #009841; --ns-logo-lime: #89BC3B; --ns-logo-forest: #256034;
+  --ns-logo-water: #1890C6; --ns-logo-water-deep: #2472AC; --ns-logo-indigo: #50639F;
+  --ns-logo-ochre: #AC7128; --ns-logo-soil: #8E5C28; --ns-logo-soil-dark: #603C22; --ns-logo-ink: #181617;
+
+  /* ---------- 2. Roles ---------- */
+  /* Surfaces */
+  --ns-bg: var(--ns-paper);                 /* page */
+  --ns-surface: #FFFFFF;                    /* cards, inputs, sheets */
+  --ns-surface-sunken: var(--ns-linen);     /* grouped areas, header band, nav background */
+  --ns-surface-sage: var(--ns-sage-100);    /* highlighted card, selected item, active nav item */
+  --ns-surface-sand: var(--ns-sand-100);    /* secondary card, soil / crop context */
+  --ns-surface-mist: var(--ns-mist-100);    /* questions about water */
+  --ns-line: var(--ns-stone-200);
+  --ns-line-strong: var(--ns-stone-300);
+
+  /* Text (contrast on --ns-bg) */
+  --ns-text: var(--ns-loam);                /* 15.6:1 */
+  --ns-text-2: var(--ns-loam-2);            /* 13.9:1 secondary */
+  --ns-text-muted: var(--ns-loam-muted);    /* 5.3:1 captions, dates; never use a lighter colour for text */
+  --ns-text-inverse: #FFFFFF;
+
+  /* Actions */
+  --ns-primary: var(--ns-sage-600);         /* main button, white text 5.3:1 */
+  --ns-primary-pressed: var(--ns-sage-800);
+  --ns-on-primary: #FFFFFF;
+  --ns-secondary: var(--ns-sage-100);       /* secondary button fill */
+  --ns-on-secondary: var(--ns-sage-800);    /* 7.7:1 */
+  --ns-link: var(--ns-denim-600);           /* 4.8:1 */
+  --ns-focus-ring: var(--ns-denim-600);
+
+  /* Status: soil moisture. Always colour + word + icon, never colour alone */
+  --ns-dry: var(--ns-clay-600);  --ns-dry-bg: var(--ns-sand-100);  --ns-dry-text: var(--ns-clay-800);   /* 8.6:1 */
+  --ns-ok:  var(--ns-sage-600);  --ns-ok-bg:  var(--ns-sage-100);  --ns-ok-text:  var(--ns-sage-800);   /* 7.7:1 */
+  --ns-wet: var(--ns-denim-600); --ns-wet-bg: var(--ns-mist-100);  --ns-wet-text: var(--ns-denim-800);  /* 6.0:1 */
+  --ns-dry-line: var(--ns-sand-300); --ns-ok-line: var(--ns-sage-300); --ns-wet-line: var(--ns-mist-300);   /* chip borders */
+
+  /* Feedback */
+  --ns-notice-bg: var(--ns-honey-100); --ns-notice-line: var(--ns-honey-300); --ns-notice-text: var(--ns-honey-800); /* clouds, missing data */
+  --ns-error-bg: #F6E4DF; --ns-error-line: #E2B4A8; --ns-error-text: #9C2F1E;   /* clay pushed toward red; 6.0:1 */
+
+  /* ---------- 3. Data colours (maps and charts) ---------- */
+  /* Moisture pixels: class colour, darker = further into the class (echoes the logo's gradients) */
+  --ns-data-dry-1: var(--ns-sand-300);  --ns-data-dry-2: var(--ns-clay-600);  --ns-data-dry-3: var(--ns-clay-800);
+  --ns-data-ok-1:  var(--ns-sage-200);  --ns-data-ok-2:  var(--ns-sage-300);  --ns-data-ok-3:  var(--ns-sage-600);
+  --ns-data-wet-1: var(--ns-mist-300);  --ns-data-wet-2: var(--ns-denim-600); --ns-data-wet-3: var(--ns-denim-800);
+  /* Crop greenness (relative within a farm): less green -> greener */
+  --ns-data-green-1: var(--ns-honey-100); --ns-data-green-2: var(--ns-sage-300); --ns-data-green-3: var(--ns-sage-800);
+  /* Chart series, in order; rain bars always --ns-data-rain */
+  --ns-chart-1: var(--ns-denim-600); --ns-chart-2: var(--ns-clay-600); --ns-chart-3: var(--ns-sage-600);
+  --ns-chart-4: var(--ns-loam-muted); --ns-chart-5: var(--ns-honey-800);
+  --ns-data-rain: var(--ns-mist-300);
+  --ns-map-outline: #FFFFFF;            /* farm boundary on satellite imagery */
+  --ns-map-highlight: var(--ns-honey-300);  /* selected zone / tapped square */
+
+  /* ---------- 4. Type ---------- */
+  --ns-font-display: 'Poppins', 'Noto Sans Tamil', system-ui, sans-serif;   /* headings; geometric like the wordmark */
+  --ns-font-body: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ns-text-xs: 13px;   /* map credits, legal only */
+  --ns-text-sm: 15px;   /* captions, dates */
+  --ns-text-md: 17px;   /* body: minimum for reading text in the farmer app */
+  --ns-text-lg: 20px;   /* card titles */
+  --ns-text-xl: 24px;   /* screen titles */
+  --ns-text-2xl: 28px;  /* home headline */
+  --ns-weight-regular: 400; --ns-weight-medium: 500; --ns-weight-bold: 600;
+  --ns-leading-tight: 1.2; --ns-leading: 1.45;
+
+  /* ---------- 5. Space, shape, size ---------- */
+  --ns-space-1: 4px; --ns-space-2: 8px; --ns-space-3: 12px; --ns-space-4: 16px;
+  --ns-space-5: 20px; --ns-space-6: 24px; --ns-space-8: 32px; --ns-space-10: 40px;
+  --ns-radius-sm: 8px;    /* chips, inputs */
+  --ns-radius-md: 14px;   /* cards, buttons */
+  --ns-radius-lg: 20px;   /* maps, hero cards */
+  --ns-radius-pill: 999px;
+  --ns-tap: 48px;          /* minimum tap target */
+  --ns-tap-primary: 56px;  /* main button height */
+  --ns-shadow: 0 1px 2px rgba(34, 31, 27, .05), 0 4px 14px rgba(34, 31, 27, .07);  /* one level only */
+  --ns-content-max: 480px; /* farmer app column */
+}

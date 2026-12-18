@@ -1,0 +1,98 @@
+/* Nansei components, v1.0. Requires tokens.css. Plain CSS classes, no framework.
+   Each component uses role tokens only. Copy the markup patterns from DESIGN_SYSTEM.md section 6. */
+
+/* ---------- Base ---------- */
+.ns-app { background: var(--ns-bg); color: var(--ns-text); font-family: var(--ns-font-body);
+  font-size: var(--ns-text-md); line-height: var(--ns-leading); -webkit-font-smoothing: antialiased; }
+.ns-app *, .ns-app *::before, .ns-app *::after { box-sizing: border-box; }
+.ns-app h1, .ns-app h2, .ns-app h3 { font-family: var(--ns-font-display); font-weight: var(--ns-weight-bold);
+  line-height: var(--ns-leading-tight); color: var(--ns-text); margin: 0; text-wrap: balance; }
+.ns-h1 { font-size: var(--ns-text-xl); }
+.ns-headline { font-size: var(--ns-text-2xl); }
+.ns-h2 { font-size: var(--ns-text-lg); }
+.ns-caption { font-size: var(--ns-text-sm); color: var(--ns-text-muted); }
+.ns-num { font-variant-numeric: tabular-nums; }
+.ns-app :focus-visible { outline: 3px solid var(--ns-focus-ring); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- Screen anatomy: header / body / fixed action / bottom nav ---------- */
+.ns-screen { max-width: var(--ns-content-max); margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+.ns-header { display: flex; align-items: center; gap: var(--ns-space-3); padding: var(--ns-space-3) var(--ns-space-4);
+  background: var(--ns-surface); border-bottom: 1px solid var(--ns-line); }
+.ns-header .ns-logo { height: 32px; width: auto; }
+.ns-body { flex: 1; display: flex; flex-direction: column; gap: var(--ns-space-4); padding: var(--ns-space-5) var(--ns-space-4) var(--ns-space-8); }
+.ns-action-bar { position: sticky; bottom: 0; padding: var(--ns-space-3) var(--ns-space-4) calc(var(--ns-space-3) + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--ns-bg) 70%, transparent); }
+
+/* ---------- Buttons ---------- */
+.ns-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--ns-space-2);
+  min-height: var(--ns-tap); padding: 0 var(--ns-space-5); border-radius: var(--ns-radius-md); border: 1px solid transparent;
+  font: var(--ns-weight-bold) var(--ns-text-md)/1 var(--ns-font-body); cursor: pointer; text-decoration: none; }
+.ns-btn--primary { background: var(--ns-primary); color: var(--ns-on-primary); min-height: var(--ns-tap-primary); width: 100%; }
+.ns-btn--primary:active { background: var(--ns-primary-pressed); }
+.ns-btn--secondary { background: var(--ns-secondary); color: var(--ns-on-secondary); border-color: var(--ns-stone-300); }
+.ns-btn--quiet { background: transparent; color: var(--ns-link); padding: 0 var(--ns-space-2); }
+.ns-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Answer choices: big pictured buttons side by side (Right / Wetter / Drier, Yes / No) */
+.ns-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: var(--ns-space-2); }
+.ns-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ns-space-1);
+  min-height: 72px; padding: var(--ns-space-2); background: var(--ns-surface); color: var(--ns-text);
+  border: 1.5px solid var(--ns-line-strong); border-radius: var(--ns-radius-md); font: var(--ns-weight-bold) var(--ns-text-md) var(--ns-font-body); cursor: pointer; }
+.ns-choice svg { width: 28px; height: 28px; }
+.ns-choice[aria-pressed="true"] { background: var(--ns-surface-sage); border-color: var(--ns-ok-line); box-shadow: inset 0 0 0 1px var(--ns-ok-line); color: var(--ns-on-secondary); }
+
+/* ---------- Cards ---------- */
+.ns-card { background: var(--ns-surface); border: 1px solid var(--ns-line); border-radius: var(--ns-radius-md);
+  padding: var(--ns-space-4); display: flex; flex-direction: column; gap: var(--ns-space-3); }
+.ns-card--sage { background: var(--ns-surface-sage); border-color: transparent; }
+.ns-card--sand { background: var(--ns-surface-sand); border-color: transparent; }
+.ns-card--mist { background: var(--ns-surface-mist); border-color: transparent; }
+.ns-card--raised { box-shadow: var(--ns-shadow); }
+/* Tile: Home screen entry with icon, title, subtitle, optional chip */
+.ns-tile { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: var(--ns-space-4);
+  min-height: 112px; color: inherit; text-decoration: none; }
+.ns-tile__icon { width: 64px; height: 64px; border-radius: var(--ns-radius-md); display: grid; place-items: center; }
+
+/* ---------- Status chips (soil moisture). Colour + icon + word, always ---------- */
+.ns-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 var(--ns-space-3);
+  border-radius: var(--ns-radius-pill); font: var(--ns-weight-bold) var(--ns-text-sm)/1 var(--ns-font-body); border: 1px solid; }
+.ns-chip svg { width: 18px; height: 18px; }
+.ns-chip--dry { background: var(--ns-dry-bg); color: var(--ns-dry-text); border-color: var(--ns-dry-line); }
+.ns-chip--dry svg { color: var(--ns-dry); }
+.ns-chip--ok  { background: var(--ns-ok-bg);  color: var(--ns-ok-text);  border-color: var(--ns-ok-line); }
+.ns-chip--ok svg { color: var(--ns-ok); }
+.ns-chip--wet { background: var(--ns-wet-bg); color: var(--ns-wet-text); border-color: var(--ns-wet-line); }
+.ns-chip--wet svg { color: var(--ns-wet); }
+.ns-badge { display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--ns-space-3); border-radius: var(--ns-radius-pill);
+  background: var(--ns-notice-bg); color: var(--ns-notice-text); border: 1px solid var(--ns-notice-line); font: var(--ns-weight-bold) var(--ns-text-sm)/1 var(--ns-font-body); }
+
+/* ---------- Notices ---------- */
+.ns-notice { display: flex; gap: var(--ns-space-3); align-items: flex-start; padding: var(--ns-space-3) var(--ns-space-4);
+  border-radius: var(--ns-radius-md); background: var(--ns-notice-bg); color: var(--ns-notice-text); border: 1px solid var(--ns-notice-line); font-weight: var(--ns-weight-medium); }
+.ns-notice--error { background: var(--ns-error-bg); color: var(--ns-error-text); border-color: var(--ns-error-line); }
+.ns-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  background: var(--ns-text); color: var(--ns-text-inverse); padding: var(--ns-space-3) var(--ns-space-5); border-radius: var(--ns-radius-pill); font-weight: var(--ns-weight-bold); }
+
+/* ---------- Forms ---------- */
+.ns-field { display: flex; flex-direction: column; gap: var(--ns-space-2); }
+.ns-label { font-weight: var(--ns-weight-bold); }
+.ns-input { min-height: var(--ns-tap); padding: 0 var(--ns-space-4); border-radius: var(--ns-radius-sm); border: 1.5px solid var(--ns-line-strong);
+  background: var(--ns-surface); color: var(--ns-text); font: var(--ns-text-md) var(--ns-font-body); }
+.ns-input:focus { border-color: var(--ns-focus-ring); outline: none; }
+
+/* ---------- Bottom navigation: 5 items, icon + label ---------- */
+.ns-nav { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--ns-surface); border-top: 1px solid var(--ns-line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.ns-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px;
+  color: var(--ns-text-muted); text-decoration: none; font-size: var(--ns-text-sm); font-weight: var(--ns-weight-medium); }
+.ns-nav a[aria-current="page"] { color: var(--ns-on-secondary); background: var(--ns-surface-sage); box-shadow: inset 0 3px 0 var(--ns-primary); }
+
+/* ---------- Map card and legend ---------- */
+.ns-map { position: relative; height: 56vh; min-height: 280px; border-radius: var(--ns-radius-lg); overflow: hidden; background: var(--ns-linen); }
+.ns-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ns-space-2) var(--ns-space-4); font-size: var(--ns-text-sm); color: var(--ns-text-2); }
+.ns-legend__swatch { width: 18px; height: 18px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.ns-legend__ramp { height: 12px; flex: 1; min-width: 120px; border-radius: var(--ns-radius-pill); }
+.ns-nav svg { width: 24px; height: 24px; }
+.ns-notice svg { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.ns-btn svg { width: 22px; height: 22px; }
