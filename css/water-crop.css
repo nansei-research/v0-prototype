@@ -80,3 +80,15 @@
 /* Crop claim: True and Not true side by side, Send photo as a full-width row below */
 .wc-claim .ns-choice:nth-child(3) { grid-column: 1 / -1; flex-direction: row; min-height: var(--ns-tap); gap: var(--ns-space-2); }
 .wc-claim .ns-choice:nth-child(3) svg { width: 24px; height: 24px; }
+
+/* Moisture heat map (19 Dec): m3/m3 values on a drier -> wetter ramp */
+.wc-sumblock { display: flex; flex-direction: column; gap: var(--ns-space-1); }
+.wc-range { margin: 0; color: var(--ns-text-2); font-size: var(--ns-text-sm); }
+.wc-heatlegend { display: flex; flex-direction: column; gap: var(--ns-space-1); }
+.wc-heatlegend__bar { height: 14px; border-radius: var(--ns-radius-pill); border: 1px solid var(--ns-line-strong); }
+.wc-heatlegend__nums, .wc-heatlegend__words { display: flex; justify-content: space-between; gap: var(--ns-space-2); font-size: var(--ns-text-sm); }
+.wc-heatlegend__nums { font-weight: var(--ns-weight-bold); color: var(--ns-text); }
+.wc-heatlegend__words { color: var(--ns-text-muted); }
+.wc-heatlegend .wc-sw { width: 14px; height: 14px; margin: 0 4px 0 0; }
+.wc-rel { margin: 0; color: var(--ns-text-2); }
+.wc-zone__val { display: inline-flex; align-items: center; gap: var(--ns-space-2); font-weight: var(--ns-weight-bold); }

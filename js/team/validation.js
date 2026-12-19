@@ -5,7 +5,7 @@ import { esc, chip, moistChip, icon } from './ui.js';
 
 const $ = id => document.getElementById(id);
 const TYPE = { moisture_answer: 'Moisture', claim_answer: 'Crop claim', watered_prompt_answer: 'Watered?' };
-const ANSWER = { right: 'Right', wetter: 'Wetter', drier: 'Drier', true: 'True', not_true: 'Not true', yes: 'Yes', no: 'No', watered: 'I watered', rained: 'It rained', not_sure: 'Not sure' };
+const ANSWER = { right: 'Right', wetter: 'Wetter', drier: 'Drier', same: 'About the same', true: 'True', not_true: 'Not true', yes: 'Yes', no: 'No', watered: 'I watered', rained: 'It rained', not_sure: 'Not sure' };
 const SMALL_N = 10, FIRST_LOOK_N = 30;
 let getRows = () => [];
 

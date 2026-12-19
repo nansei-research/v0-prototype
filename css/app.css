@@ -75,3 +75,6 @@ html, body { height: 100%; margin: 0; }
 .ns-field .ns-input { width: 100%; }
 
 .app-tile-text .ns-badge { white-space: normal; padding-block: var(--ns-space-1); border-radius: var(--ns-radius-md); line-height: var(--ns-leading-tight); }
+/* Home: farm's soil-water range under the headline (19 Dec) */
+.app-range { display: flex; align-items: center; gap: var(--ns-space-2); margin: 0; color: var(--ns-text-2); font-weight: var(--ns-weight-medium); }
+.app-range svg { flex: none; width: 18px; height: 18px; color: var(--ns-wet); }

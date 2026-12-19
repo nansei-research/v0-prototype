@@ -3,7 +3,13 @@ export const TARGET = 0.7;
 export const ANSWER_ACTIONS = ['moisture_answer', 'claim_answer', 'watered_prompt_answer'];
 
 export function verdict(r) {
-  if (r.action === 'moisture_answer') return r.answer === 'right' ? 'match' : (r.answer === 'wetter' || r.answer === 'drier') ? 'miss' : null;
+  if (r.action === 'moisture_answer') {
+    // since 19 Dec the farmer app asks "drier / about the same / wetter than the rest of your farm?" and logs
+    // value_shown = "rel=<what the map showed>|<m3/m3>": a match when the farmer's answer equals what the map showed.
+    const m = /^rel=(drier|same|wetter)\b/.exec(String(r.value_shown || ''));
+    if (m) return ['drier', 'same', 'wetter'].includes(r.answer) ? (r.answer === m[1] ? 'match' : 'miss') : null;
+    return r.answer === 'right' ? 'match' : (r.answer === 'wetter' || r.answer === 'drier') ? 'miss' : null;   // older rows
+  }
   if (r.action === 'claim_answer') return r.answer === 'true' ? 'match' : r.answer === 'not_true' ? 'miss' : null;
   // yes / watered / rained = the radar saw real wetting (match); no = it didn't happen (miss); not_sure = not scored.
   if (r.action === 'watered_prompt_answer') return ['yes', 'watered', 'rained'].includes(r.answer) ? 'match' : r.answer === 'no' ? 'miss' : null;

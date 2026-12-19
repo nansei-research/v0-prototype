@@ -1,13 +1,13 @@
-// F2 Home: greeting, farm + crop, short headline with status chip, non-interactive mini map (tap -> Water),
+// F2 Home: greeting, farm + crop, short contrast headline with the farm's m3/m3 range (no Dry / OK / Wet, 19 Dec), non-interactive mini map (tap -> Water),
 // tiles Water / Crop / My logs with badges for open questions, and a strip with the last readings.
-import { HEADLINE_DELTA, CLAIMS, MOISTURE_BANDS } from '../config.js';
+import { CLAIMS } from '../config.js';
 import { weeklyClaim, wateredPrompts, summary } from '../lib/claims.js';
 import { latestDate, seriesFor, statsFor, rainBetween, fmtDate } from '../core/data.js';
-import { classify } from '../core/moisture.js';
 import { getLocalLogs } from '../core/logger.js';
-import { icon, chip, esc, zoneLabel } from '../core/ui.js';
+import { icon, esc, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay } from '../lib/map.js';
-import { moistureLayer } from '../lib/pixels.js';
+import { heatLayer, fmtM3, HEAT_EVEN } from '../lib/pixels.js';
+const UNIT = 'm³/m³';
 
 let liveMap = null;
 const addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -23,27 +23,19 @@ function moistureDate(farm) {
   const s = seriesFor(farm.zoneStats, 'SOIL_MOISTURE', 'FARM').filter(x => x.mean != null);
   return s.length ? s[s.length - 1].date : null;
 }
-// Fallback headline from zone means (used when the pixel picture is unavailable): {text(t), status}.
-function zoneHeadline(farm, date) {
+// Fallback headline from zone means when the pixel picture is unavailable.
+function zoneHeadline(farm, date, t) {
   const zs = date ? farm.zoneStats.zones.map(z => ({ zone_name: z.zone_name, mean: (statsFor(farm.zoneStats, date, 'SOIL_MOISTURE', z.zone_id) || {}).mean })).filter(z => z.mean != null) : [];
-  if (!zs.length) return { text: t => t('hl_none'), status: null };
-  if (zs.length > 1) {
-    const avg = a => a.reduce((s, z) => s + z.mean, 0) / a.length;
-    const sorted = zs.slice().sort((a, b) => a.mean - b.mean), lo = sorted[0], hi = sorted[sorted.length - 1];
-    const dLo = avg(zs.filter(z => z !== lo)) - lo.mean, dHi = hi.mean - avg(zs.filter(z => z !== hi));
-    if (dLo >= HEADLINE_DELTA && dLo >= dHi) return { text: t => t('headline_drier', { zone: zoneLabel(lo.zone_name) }), status: classify(lo.mean) };
-    if (dHi >= HEADLINE_DELTA) return { text: t => t('headline_wetter', { zone: zoneLabel(hi.zone_name) }), status: classify(hi.mean) };
-  }
-  const cls = new Set(zs.map(z => classify(z.mean)));
-  if (cls.size === 1 && cls.has('dry')) return { text: t => t('headline_alldry'), status: 'dry' };
-  if (cls.size === 1 && cls.has('wet')) return { text: t => t('headline_allwet'), status: 'wet' };
-  return { text: t => t('headline_ok'), status: 'ok' };
+  if (!zs.length) return { text: t('hl_none'), min: null, max: null };
+  const sorted = zs.slice().sort((a, b) => a.mean - b.mean), lo = sorted[0], hi = sorted[sorted.length - 1];
+  const text = zs.length < 2 || hi.mean - lo.mean < HEAT_EVEN ? t('hl_even') : t('hl_driest', { where: zoneLabel(lo.zone_name) });
+  return { text, min: lo.mean, max: hi.mean };
 }
-// Short headline from the pixel summary: "North-east corner looks dry" / "All of your farm looks OK".
-function pixelHeadline(sum, t) {
-  if (sum.main === 'ok') return t('hl_ok');
-  if (sum.dir) return t('hl_' + sum.main + '_where', { where: t('area_' + sum.dir) });
-  return t('hl_' + sum.main + '_part', { frac: t('frac_' + sum.frac) });
+// Short contrast headline from the heat map: "Driest part: North-east corner" / "Soil water is about even across your farm".
+function heatHeadline(heat, t) {
+  if (heat.even) return t('hl_even');
+  if (heat.dryDir) return t('hl_driest', { where: t('area_' + heat.dryDir) });
+  return t('hl_driest_patchy');
 }
 
 export async function render(el, ctx) {
@@ -53,14 +45,14 @@ export async function render(el, ctx) {
   const next = [m.sources.S1.next_expected, m.sources.S2.next_expected].filter(Boolean).sort()[0];
   const mdate = moistureDate(farm);
 
-  let pix = null, headText = null, status = null;
+  let pix = null, headText = null, rMin = null, rMax = null;
   if (mdate) {
-    try { pix = await moistureLayer(farm, mdate, MOISTURE_BANDS); }
+    try { pix = await heatLayer(farm, mdate); }
     catch (e) { console.warn('pixels: GeoTIFF path unavailable, home map uses the overlay PNG', e); }
   }
   const ovE = mdate && farm.overlays && farm.overlays.layers && farm.overlays.layers.SOIL_MOISTURE && farm.overlays.layers.SOIL_MOISTURE.dates[mdate];
-  if (pix && pix.summary) { headText = pixelHeadline(pix.summary, t); status = pix.summary.main; }
-  else { const z = zoneHeadline(farm, mdate); headText = z.text(t); status = z.status; }
+  if (pix && pix.heat.stats.count) { headText = heatHeadline(pix.heat, t); rMin = pix.heat.stats.min; rMax = pix.heat.stats.max; }
+  else { const z = zoneHeadline(farm, mdate, t); headText = z.text; rMin = z.min; rMax = z.max; }
 
   // rain, last 7 days of the weather record; "–" when any of those days has no value
   const wlast = farm.weather.length ? farm.weather[farm.weather.length - 1].date : null;
@@ -102,7 +94,7 @@ export async function render(el, ctx) {
         <p class="app-greet">${esc(user.name ? t('greet', { name: user.name }) : t('greet_noname'))}</p>
         <p class="app-farmline">${icon('pin', 20)}<span>${esc(farmName)}${cropTxt ? ' · ' + esc(cropTxt) : ''}</span></p>
         <h1 class="ns-headline">${esc(headText)}</h1>
-        ${chip(status)}
+        ${rMin != null ? `<p class="app-range ns-num">${icon('drop', 18)}<span>${esc(t('hl_range', { min: fmtM3(rMin), max: fmtM3(rMax), unit: UNIT, date: fmtDate(mdate) }))}</span></p>` : ''}
       </div>
 
       ${hasMap ? `<a class="ns-card ns-card--raised app-tile--map" href="#/water" id="tile-water" aria-label="${esc(t('map_open_water'))}">
