@@ -190,7 +190,7 @@ function markerRows() {
     const date = String(r.action === 'watering_log' ? (n.when || r.reading_date || r.ts) : (r.reading_date || r.ts)).slice(0, 10);
     const z = zoneName(r.farm_id, r.zone) || r.zone || 'farm';
     return r.action === 'watering_log'
-      ? { date, label: `${z} watered${n.hours ? ' ' + n.hours.replace('4plus', '4+').replace('lt1', '<1') + ' h' : ''}`, color: cssVar('--ns-text') }
+      ? { date, label: `${z} watered${n.hours ? ' ' + ({ lt2: '<2', '2to4': '2–4', gt4: '4+', lt1: '<1', '4plus': '4+' }[n.hours] || n.hours) + ' h' : ''}`, color: cssVar('--ns-text') }
       : { date, label: `${z} field check`, color: cssVar('--ns-dry-text') };
   }).filter(m => /^\d{4}-\d{2}-\d{2}$/.test(m.date));
 }

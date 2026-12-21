@@ -12,7 +12,8 @@ import { latestDayRows, dayKey, addDays } from '../lib/fieldcards.js';
 import { plotPicture } from '../lib/plotpic.js';
 import { ensureCss, cssTok } from './water.js';
 
-const HOURS = ['none', 'lt1', '1', '2', '3', '4plus'];
+const HOURS = ['none', 'lt2', '2to4', 'gt4'];   // walkthrough 21 Dec: three hour options + No + Not sure
+const OLD = { lt1: 'lt2', 1: 'lt2', 2: '2to4', 3: '2to4', '4plus': 'gt4' };   // rows saved with the earlier 5 options
 const localDay = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
 export async function render(el, ctx) {
@@ -26,7 +27,7 @@ export async function render(el, ctx) {
   const mine = () => getLocalLogs().filter(r => r.farm_id === user.farm_id);   // owner and caretaker share the farm's log on a shared phone
   const key = (zid, d) => dayKey(user.farm_id, zid, d);
   const saved = () => latestDayRows(mine());
-  const valueOf = r => !r ? null : r.answer === 'not_sure' ? 'not_sure' : r.answer === 'not_watered' ? 'none' : r.answer === 'watered' ? (HOURS.includes(r.hours) ? r.hours : 'lt1') : null;
+  const valueOf = r => !r ? null : r.answer === 'not_sure' ? 'not_sure' : r.answer === 'not_watered' ? 'none' : r.answer === 'watered' ? (HOURS.includes(r.hours) ? r.hours : OLD[r.hours] || 'lt2') : null;
   const doneFor = zid => days.every(d => saved().has(key(zid, d)));
   let cur = (zones.find(z => !doneFor(z.zone_id)) || zones[0]).zone_id;
   let pick = {};

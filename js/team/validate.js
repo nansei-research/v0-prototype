@@ -1,6 +1,6 @@
 // Validation logic: farmer answers vs value shown, with field-check lookup. Pure functions.
 export const TARGET = 0.7;
-export const ANSWER_ACTIONS = ['moisture_answer', 'claim_answer', 'watered_prompt_answer', 'patch_answer', 'emergence_answer'];
+export const ANSWER_ACTIONS = ['moisture_answer', 'claim_answer', 'watered_prompt_answer', 'patch_answer', 'emergence_answer', 'crop_check_answer'];
 
 export function verdict(r) {
   if (r.action === 'moisture_answer') {
@@ -14,6 +14,8 @@ export function verdict(r) {
     return r.answer === 'right' ? 'match' : (r.answer === 'wetter' || r.answer === 'drier') ? 'miss' : null;   // older rows
   }
   // 21 Dec crop maps: we showed a weaker patch. Card answers weaker / same / stronger, map taps yes / no.
+  // walkthrough 21 Dec: each plot's lowest 10% outlined -> about right (match) / somewhat wrong / very wrong (miss)
+  if (r.action === 'crop_check_answer') return r.answer === 'about_right' ? 'match' : ['somewhat_wrong', 'very_wrong'].includes(r.answer) ? 'miss' : null;
   if (r.action === 'patch_answer') return ['weaker', 'yes'].includes(r.answer) ? 'match' : ['same', 'stronger', 'no'].includes(r.answer) ? 'miss' : null;
   // We asked because greenness had not risen: "Patchy" or "Not yet" agrees, "Yes, evenly" does not.
   if (r.action === 'emergence_answer') return ['patchy', 'not_yet'].includes(r.answer) ? 'match' : r.answer === 'even' ? 'miss' : null;

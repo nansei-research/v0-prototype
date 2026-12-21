@@ -3,7 +3,6 @@
 import { CLAIMS } from '../config.js';
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
-import { wateredPrompts } from '../lib/claims.js';
 import { waterCards } from './water.js';
 import { cropState, openCropCards } from '../lib/cropmaps.js';
 import { latestDate, seriesFor, statsFor, rainBetween, fmtDate, upcoming } from '../core/data.js';
@@ -66,12 +65,9 @@ export async function render(el, ctx) {
   }
 
   const mine = getLocalLogs().filter(r => r.user_id === user.user_id);
-  // Water badge: the two plot cards not yet answered for this reading + open "looks watered" prompts (21 Dec)
+  // Soil moisture badge: plot cards not yet answered for this reading (walkthrough 21 Dec: one card per plot)
   const cardDone = z => mine.some(r => r.action === 'moisture_answer' && r.reading_date === mdate && r.zone === z && !/"tap"|"spot"/.test(r.note || ''));
-  const wl = mine.filter(r => r.action === 'watering_log');
-  const openPrompts = mdate ? wateredPrompts(farm, wl, CLAIMS).filter(p => p.to_date >= addD(mdate, -30) &&
-    !mine.some(r => r.action === 'watered_prompt_answer' && r.zone === p.zone && r.reading_date === p.to_date)).length : 0;
-  const open = (mdate ? waterCards(farm, mdate).filter(z => !cardDone(z.zone_id)).length : 0) + openPrompts;
+  const open = mdate ? waterCards(farm, mdate).filter(z => z.mean != null && !cardDone(z.zone_id)).length : 0;
   let cropSt = null;
   try { cropSt = await cropState(farm); } catch (e) { console.warn('crop maps unavailable', e); }
   const cropOpen = cropSt ? openCropCards(cropSt, mine) : 0;

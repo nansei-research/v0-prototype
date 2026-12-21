@@ -107,4 +107,18 @@ ok('team scoring of the new answers', () => {
   assert.ok(V.ANSWER_ACTIONS.includes('patch_answer') && V.ANSWER_ACTIONS.includes('emergence_answer'));
 });
 
+ok('crop: each plot\'s lowest 10% of squares, scattered or not; an even plot gets none', () => {
+  const W = 10, H = 2, values = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) values[i] = 0.5 + (i % 7) * 0.01;
+  values[3] = 0.1; values[17] = 0.12; values[19] = -9999;                       // two low squares far apart, one nodata
+  const inPlot = new Uint8Array(W * H).fill(1);
+  const r = F.lowestSquares({ width: W, height: H, values, nodata: -9999 }, inPlot, 0.10);
+  assert.deepEqual(r.squares, [3, 17]); assert.equal(r.count, 19);
+  inPlot.fill(0); for (let i = 0; i < 10; i++) inPlot[i] = 1;                    // only the first row belongs to this plot
+  assert.deepEqual(F.lowestSquares({ width: W, height: H, values, nodata: -9999 }, inPlot, 0.10).squares, [3]);
+  assert.deepEqual(F.lowestSquares({ width: W, height: H, values: new Float32Array(W * H).fill(0.4), nodata: -9999 }, null, 0.10).squares, []);
+  assert.equal(V.verdict({ action: 'crop_check_answer', answer: 'about_right' }), 'match');
+  assert.equal(V.verdict({ action: 'crop_check_answer', answer: 'somewhat_wrong' }), 'miss');
+});
+
 console.log(`cards: ${n} groups passed`);

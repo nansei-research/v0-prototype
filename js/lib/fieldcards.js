@@ -108,6 +108,21 @@ export function findPatches(layer, allowed, zoneOf, cfg) {
   patches.sort((a, b) => b.size * b.depth - a.size * a.depth);
   return { stats, patches };
 }
+// Walkthrough 21 Dec (later): per plot, the plot's lowest `share` of squares, scattered or not (no patch shape needed).
+// layer = {width, height, values, nodata}; inPlot = Uint8Array (1 = square belongs to this plot and may be counted).
+// Returns {squares, cut, median, count}: squares at or below the plot's `share` percentile, and strictly below its median,
+// so an even plot (all values equal) gets none. At least 1 square when the plot has any spread.
+export function lowestSquares(layer, inPlot, share) {
+  const { width: W, height: H, values, nodata } = layer, idx = [];
+  for (let i = 0; i < W * H; i++) if ((!inPlot || inPlot[i] === 1) && valid(values[i], nodata)) idx.push(i);
+  const vals = idx.map(i => values[i]).sort((a, b) => a - b);
+  const median = pct(vals, 0.5), cut = pct(vals, share);
+  if (!vals.length) return { squares: [], cut: null, median: null, count: 0 };
+  let squares = idx.filter(i => values[i] <= cut && values[i] < median);
+  if (!squares.length && vals[0] < median) squares = idx.filter(i => values[i] === vals[0]);
+  return { squares, cut, median, count: vals.length };
+}
+
 // Short id for a patch, stable for the same squares on the same date: "<first square>+<size>".
 export const patchKey = p => p ? p.squares[0] + '+' + p.size : '';
 

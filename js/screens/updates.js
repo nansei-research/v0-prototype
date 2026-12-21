@@ -6,7 +6,7 @@ import { icon, esc, zoneLabel } from '../core/ui.js';
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
 
-const SHOW = ['moisture_answer', 'watered_prompt_answer', 'claim_answer', 'watering_log', 'photo', 'patch_answer', 'emergence_answer'];
+const SHOW = ['moisture_answer', 'watered_prompt_answer', 'claim_answer', 'watering_log', 'photo', 'patch_answer', 'emergence_answer', 'crop_check_answer'];
 
 export async function render(el, ctx) {
   const { farm, user, t, navigate } = ctx;
@@ -37,12 +37,14 @@ export async function render(el, ctx) {
       }
       case 'patch_answer': { const m = (/map=(\w+)/.exec(r.value_shown || '') || [])[1] || 'green';
         return t('fc_upd_patch', { map: t('fc_map_' + m), answer: ['yes', 'no'].includes(r.answer) ? t('wc_' + r.answer) : r.answer === 'same' ? t('wc_same') : t('fc_' + m + '_' + r.answer) }); }
+      case 'crop_check_answer': { const m = (/map=(\w+)/.exec(r.value_shown || '') || [])[1] || 'green';
+        return t('fc_upd_patch', { map: z + ', ' + t('fc_map_' + m), answer: t('fc_ans_' + r.answer).toLowerCase() }); }
       case 'emergence_answer': return t('fc_upd_emerge', { zone: z, answer: t('fc_emerge_' + r.answer) });
       case 'photo': return t('upd_photo', { tag: t('tag_' + r.answer) });
       default: return r.action;
     }
   }
-  const ic = a => ({ moisture_answer: 'drop', watered_prompt_answer: 'drop', claim_answer: 'leaf', patch_answer: 'leaf', emergence_answer: 'leaf', watering_log: 'book', photo: 'camera' }[a] || 'list');
+  const ic = a => ({ moisture_answer: 'drop', watered_prompt_answer: 'drop', claim_answer: 'leaf', patch_answer: 'leaf', emergence_answer: 'leaf', crop_check_answer: 'leaf', watering_log: 'book', photo: 'camera' }[a] || 'list');
   el.innerHTML = `<div class="ns-body">
       <h1 class="ns-h1">${esc(t('upd_title'))}</h1>
       <h2 class="ns-h2">${esc(t('upd_replies'))}</h2>

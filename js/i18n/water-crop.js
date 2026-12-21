@@ -3,12 +3,12 @@ import { register } from './index.js';
 
 register({
   en: {
-    wc_water_title: 'Soil water', wc_reading: 'Reading: {date}', wc_next: 'Next reading: {date}', wc_next_unknown: 'Next reading: not known yet',
+    wc_water_title: 'Soil moisture', wc_reading: 'Reading: {date}', wc_next: 'Next reading: {date}', wc_next_unknown: 'Next reading: not known yet',
     wc_no_reading: 'No soil reading yet.', wc_dry: 'Dry', wc_ok: 'OK', wc_wet: 'Wet',
     wc_tap: 'Tap a square to check that spot.', wc_spot: 'This spot: {value}', wc_close: 'Close',
     wc_q: 'Is this right?', wc_right: 'Right', wc_wetter: 'Wetter', wc_drier: 'Drier', wc_same: 'About the same',
-    wc_q_rel: 'How does it feel vs the rest of the farm?', wc_q_rel_zone: 'How does this plot feel vs the rest of the farm?',
-    wc_rel_drier: 'Drier than most of your farm', wc_rel_same: 'About the same as most of your farm', wc_rel_wetter: 'Wetter than most of your farm',
+    wc_q_rel: 'How does it feel vs the rest of the farm?', wc_q_rel_zone: 'Compared with the rest?',
+    wc_rel_drier: 'Drier than the rest', wc_rel_same: 'Same as the rest', wc_rel_wetter: 'Wetter than the rest',
     wc_ans_same: 'about the same',
     wc_even: 'Soil water is about even across your farm', wc_contrast_both: 'Driest in the {dry}, wettest in the {wet}',
     wc_contrast_dry: 'Driest in the {dry}', wc_contrast_wet: 'Wettest in the {wet}', wc_contrast_patchy: 'Drier and wetter patches are mixed across your farm',
@@ -43,12 +43,12 @@ register({
     claim_no_clear: 'No clear picture yet. We will check again at the next one.'
   },
   ta: {
-    wc_water_title: 'மண் ஈரம்', wc_reading: 'அளவீடு: {date}', wc_next: 'அடுத்த அளவீடு: {date}', wc_next_unknown: 'அடுத்த அளவீடு: இன்னும் தெரியவில்லை',
+    wc_water_title: 'மண் ஈரப்பதம்', wc_reading: 'அளவீடு: {date}', wc_next: 'அடுத்த அளவீடு: {date}', wc_next_unknown: 'அடுத்த அளவீடு: இன்னும் தெரியவில்லை',
     wc_no_reading: 'மண் அளவீடு இன்னும் இல்லை.', wc_dry: 'வறண்டது', wc_ok: 'சரி', wc_wet: 'ஈரம்',
     wc_tap: 'அந்த இடத்தைப் பார்க்க ஒரு சதுரத்தைத் தொடுங்கள்.', wc_spot: 'இந்த இடம்: {value}', wc_close: 'மூடு',
     wc_q: 'இது சரியா?', wc_right: 'சரி', wc_wetter: 'அதிக ஈரம்', wc_drier: 'அதிக வறட்சி', wc_same: 'அதே அளவு',
-    wc_q_rel: 'பண்ணையின் மற்ற இடங்களை விட இது எப்படி உள்ளது?', wc_q_rel_zone: 'பண்ணையின் மற்ற இடங்களை விட இந்த நிலப்பகுதி எப்படி உள்ளது?',
-    wc_rel_drier: 'பண்ணையின் பெரும்பாலான இடங்களை விட வறட்சி', wc_rel_same: 'பண்ணையின் பெரும்பாலான இடங்களைப் போலவே', wc_rel_wetter: 'பண்ணையின் பெரும்பாலான இடங்களை விட ஈரம்',
+    wc_q_rel: 'பண்ணையின் மற்ற இடங்களை விட இது எப்படி உள்ளது?', wc_q_rel_zone: 'மற்ற இடங்களுடன் ஒப்பிட்டால்?',
+    wc_rel_drier: 'மற்றவற்றை விட வறட்சி', wc_rel_same: 'மற்றவற்றைப் போலவே', wc_rel_wetter: 'மற்றவற்றை விட ஈரம்',
     wc_ans_same: 'அதே அளவு',
     wc_even: 'உங்கள் பண்ணை முழுவதும் மண் நீர் சுமாராக ஒரே அளவு', wc_contrast_both: '{dry} அதிக வறட்சி, {wet} அதிக ஈரம்',
     wc_contrast_dry: '{dry} அதிக வறட்சி', wc_contrast_wet: '{wet} அதிக ஈரம்', wc_contrast_patchy: 'வறண்ட, ஈரமான இடங்கள் பண்ணை முழுவதும் கலந்துள்ளன',

@@ -6,9 +6,10 @@ import { notSureByFarm } from '../lib/fieldcards.js';
 import { LOG_CFG } from '../config.js';
 
 const $ = id => document.getElementById(id);
-const TYPE = { moisture_answer: 'Moisture', claim_answer: 'Crop claim (old)', watered_prompt_answer: 'Watered?', patch_answer: 'Crop patch', emergence_answer: 'Crop came up?' };
+const TYPE = { moisture_answer: 'Moisture', claim_answer: 'Crop claim (old)', watered_prompt_answer: 'Watered?', patch_answer: 'Crop patch (old)', emergence_answer: 'Crop came up?', crop_check_answer: 'Crop lowest 10%' };
 const ANSWER = { right: 'Right', wetter: 'Wetter', drier: 'Drier', same: 'About the same', true: 'True', not_true: 'Not true', yes: 'Yes', no: 'No', watered: 'I watered', rained: 'It rained', not_sure: 'Not sure',
-  weaker: 'Weaker (agrees)', stronger: 'Stronger', even: 'Yes, evenly', patchy: 'Patchy', not_yet: 'Not yet' };
+  weaker: 'Weaker (agrees)', stronger: 'Stronger', even: 'Yes, evenly', patchy: 'Patchy', not_yet: 'Not yet',
+  about_right: 'About right', somewhat_wrong: 'Somewhat wrong', very_wrong: 'Very wrong' };
 const SMALL_N = 10, FIRST_LOOK_N = 30;
 let getRows = () => [];
 

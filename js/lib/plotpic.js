@@ -9,10 +9,11 @@ export function plotPolygons(geojson, zoneId) {
   return f ? polysOf(f.geometry) : [];
 }
 
-// opts: {farm, zoneId, layer?, colorOf(v) -> css colour, fill (plot colour when there is no layer), grey, line, label}
+// opts: {farm, zoneId, layer?, colorOf(v) -> css colour, fill (plot colour when there is no layer), grey, line, label,
+//        marked? Set of square indices drawn with an outline (crop: the plot's lowest 10%), mark (outline colour)}
 export function plotPicture({ farm, zoneId, layer = null, colorOf = () => 'transparent', fill = 'transparent',
-  grey = '#E6DED6', line = '#221F1B', label = '' }) {
-  const farmP = farmPolygons(farm.geojson), plotP = plotPolygons(farm.geojson, zoneId);
+  grey = '#E6DED6', line = '#221F1B', label = '', marked = null, mark = '#221F1B' }) {
+  const farmP = farmPolygons(farm.geojson), plotP = zoneId === 'FARM' ? farmPolygons(farm.geojson) : plotPolygons(farm.geojson, zoneId);
   const pts = farmP.flatMap(p => p[0] || []);
   if (!pts.length) return '';
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -24,7 +25,7 @@ export function plotPicture({ farm, zoneId, layer = null, colorOf = () => 'trans
   const path = polys => polys.map(p => p.map(r => 'M' + r.map(c => X(c[0]) + ' ' + Y(c[1])).join('L') + 'Z').join('')).join('');
   const id = 'pp' + (++seq);
 
-  let body = '';
+  let body = '', outl = '';
   if (layer) {
     // every valid square is coloured, then clipped to the plot's outline; the rest of the farm stays grey
     const g = gridGeo(layer), w = (g.dx * kx * s + 0.05).toFixed(2), h = (g.dy * s + 0.05).toFixed(2);
@@ -33,8 +34,9 @@ export function plotPicture({ farm, zoneId, layer = null, colorOf = () => 'trans
       if (!isValid(v, layer.nodata)) continue;
       const [cx, cy] = pixelCenter(layer, c, r);
       body += `<rect x="${X(cx - g.dx / 2)}" y="${Y(cy + g.dy / 2)}" width="${w}" height="${h}" fill="${colorOf(v)}"/>`;
+      if (marked && marked.has(r * layer.width + c)) outl += `<rect x="${X(cx - g.dx / 2)}" y="${Y(cy + g.dy / 2)}" width="${w}" height="${h}" fill="none" stroke="${mark}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`;
     }
-    body = `<path d="${path(farmP)}" fill="${grey}"/><clipPath id="${id}"><path d="${path(plotP)}"/></clipPath><g clip-path="url(#${id})"><path d="${path(plotP)}" fill="${grey}"/>${body}</g>`;
+    body = `<path d="${path(farmP)}" fill="${grey}"/><clipPath id="${id}"><path d="${path(plotP)}"/></clipPath><g clip-path="url(#${id})"><path d="${path(plotP)}" fill="${grey}"/>${body}${outl}</g>`;
   } else {
     body = `<path d="${path(farmP)}" fill="${grey}"/><path d="${path(plotP)}" fill="${fill}"/>`;
   }
