@@ -40,6 +40,7 @@
     <button class="tv-tab" role="tab" id="t-explore" data-tab="explore" aria-selected="true" aria-controls="tab-explore">Explore</button>
     <button class="tv-tab" role="tab" id="t-validation" data-tab="validation" aria-selected="false" aria-controls="tab-validation">Validation</button>
     <button class="tv-tab" role="tab" id="t-actions" data-tab="actions" aria-selected="false" aria-controls="tab-actions">Actions</button>
+    <button class="tv-tab" role="tab" id="t-settings" data-tab="settings" aria-selected="false" aria-controls="tab-settings">Settings</button>
   </nav>
 
   <section id="tab-explore" class="tv-pane" role="tabpanel" aria-labelledby="t-explore">
@@ -135,6 +136,17 @@
       <p id="exportInfo" class="ns-caption"></p>
       <button id="exportBtn" type="button" class="ns-btn ns-btn--secondary tv-fit"></button>
     </div>
+  </section>
+
+  <section id="tab-settings" class="tv-pane" role="tabpanel" aria-labelledby="t-settings" hidden>
+    <form id="setForm" class="ns-card" autocomplete="off">
+      <div class="tv-cardhead"><h2 class="ns-h2">Thresholds</h2><span id="setInfo" class="ns-caption"></span></div>
+      <p class="ns-caption">All numbers below are placeholders until Kamal and the farmers' answers settle them. A change reaches farmers the next time they open the app. Every save is written to the Logs as <code>settings_change</code> with the old and new values, so answers can be matched to the settings they were given under.</p>
+      <div id="setFields"></div>
+      <div id="setMsg" aria-live="polite"></div>
+      <div class="tv-setbtns"><button class="ns-btn ns-btn--primary" type="submit">Save for all farmers</button>
+        <button class="ns-btn ns-btn--quiet" type="button" id="setReset">Fill in the defaults</button></div>
+    </form>
   </section>
 </div>
 <script type="module" src="js/team/main.js"></script>

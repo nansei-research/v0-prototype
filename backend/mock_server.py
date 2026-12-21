@@ -18,6 +18,7 @@ COLS = ['event_id', 'ts', 'user_id', 'farm_id', 'screen', 'action', 'zone', 'lay
         'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version', 'reporter']
 USERS = [{'phone': '9999999999', 'user_id': 'u_demo', 'farm_id': 'demo01', 'name': 'Demo', 'active': True, 'password': 'demo1234'}]
 FAILS = {}   # phone -> wrong passwords (no expiry in the mock)
+SETTINGS = {'settings': {}, 'updated': ''}
 MAX_PHOTO = 8 * 1024 * 1024
 LOCK = threading.Lock()
 TEAM_KEY = os.environ.get('TEAM_KEY', 'dev-key')
@@ -80,6 +81,8 @@ class H(BaseHTTPRequestHandler):
             return self._send({'ok': False, 'error': 'not found'}, 404)
         p = {k: v[0] for k, v in parse_qs(u.query).items()}
         t = p.get('type')
+        if t == 'settings':
+            return self._send({'ok': True, **SETTINGS})
         if t == 'rows':
             if p.get('key') != TEAM_KEY:
                 return self._send({'ok': False, 'error': 'forbidden'})
@@ -103,6 +106,15 @@ class H(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
         except Exception:
             return self._send({'ok': False, 'error': 'bad json'})
+        if isinstance(body, dict) and body.get('type') == 'settings':
+            if body.get('key') != TEAM_KEY:
+                return self._send({'ok': False, 'error': 'forbidden'})
+            s = body.get('settings')
+            if not isinstance(s, dict) or not all(re.match(r'^[a-z_]{1,20}\.[a-z_]{1,40}$', k) for k in s):
+                return self._send({'ok': False, 'error': 'bad settings'})
+            from datetime import datetime, timezone
+            SETTINGS.update(settings={k: float(v) for k, v in s.items()}, updated=datetime.now(timezone.utc).isoformat())
+            return self._send({'ok': True, **SETTINGS})
         if isinstance(body, dict) and body.get('type') == 'login':
             ph = re.sub(r'\D', '', str(body.get('phone', '')))[-10:]
             if FAILS.get(ph, 0) >= 10:

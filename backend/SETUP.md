@@ -71,3 +71,7 @@ After editing the code: Deploy, **Manage deployments**, pencil (edit) icon on th
 2. Type a password for each pilot user in Users column G. Blank = that number cannot log in.
 3. Deploy → Manage deployments → edit → New version (keeps the same URL).
 Until this is done the app shows "The server is being updated" at login.
+
+## 21 Dec: live thresholds
+The same redeploy adds `type=settings`. Team view → Settings tab changes the thresholds for every farmer (team key needed).
+They are stored in the Script Property `APP_SETTINGS` (no new sheet column); each save also adds a `settings_change` row to Logs with the old and new values.

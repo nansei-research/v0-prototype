@@ -20,6 +20,9 @@
  *    replaces this script; agreed with Sindhu. 10 wrong passwords lock that number
  *    for 15 minutes (CacheService). A blank password cell = cannot log in.
  *    Log rows are not yet tied to a login (anyone with the URL can still POST rows).
+ *  - Settings (21 Dec): GET type=settings (public: thresholds only, nothing personal)
+ *    and POST {type:'settings', key, settings} (TEAM_KEY). Stored in the Script
+ *    Property APP_SETTINGS; each change is also written to Logs (settings_change).
  *  - type=updates trusts the user_id in the query string (anyone who knows an id
  *    can read that user's rows). Acceptable for a pilot, not for sensitive data.
  */
@@ -147,6 +150,7 @@ function doPost(e) {
       return json_({ ok: false, error: 'bad json' });
     }
     if (body && body.type === 'login') return json_(login_(body));
+    if (body && body.type === 'settings') return json_(saveSettings_(body));
     if (!body || (body.type !== 'log' && body.type !== 'photo')) {
       return json_({ ok: false, error: 'unknown type' });
     }
@@ -232,6 +236,7 @@ function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
     if (p.type === 'rows') return json_(rows_(p));
+    if (p.type === 'settings') return json_(readSettings_());
     if (p.type === 'updates') return json_(updates_(p));
     return json_({ ok: false, error: 'unknown type' });
   } catch (err) {
@@ -261,6 +266,39 @@ function login_(p) {
   }
   cache.put(key, String(fails + 1), LOGIN_LOCK_SECONDS);   // unknown number, inactive or wrong password: same answer
   return { ok: false, error: fails + 1 >= LOGIN_MAX_FAILS ? 'locked' : 'wrong' };
+}
+
+// ---------- live thresholds (team view Settings tab) ----------
+function readSettings_() {
+  var raw = PropertiesService.getScriptProperties().getProperty('APP_SETTINGS');
+  var o = {};
+  try { o = raw ? JSON.parse(raw) : {}; } catch (err) { o = {}; }
+  return { ok: true, settings: o.settings || {}, updated: o.updated || '' };
+}
+
+/** Flat object of numbers with short dotted keys; the app clamps each value to its own range. */
+function saveSettings_(body) {
+  var tk = prop_('TEAM_KEY');
+  if (!tk || body.key !== tk) return { ok: false, error: 'forbidden' };
+  var s = body.settings, clean = {};
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return { ok: false, error: 'settings missing' };
+  var keys = Object.keys(s);
+  if (keys.length > 50) return { ok: false, error: 'too many settings' };
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i], v = Number(s[k]);
+    if (!/^[a-z_]{1,20}\.[a-z_]{1,40}$/.test(k) || !isFinite(v)) return { ok: false, error: 'bad setting ' + k };
+    clean[k] = v;
+  }
+  var before = readSettings_().settings, updated = new Date().toISOString();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    PropertiesService.getScriptProperties().setProperty('APP_SETTINGS', JSON.stringify({ settings: clean, updated: updated }));
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Logs');
+    if (sheet) sheet.appendRow(rowToArray_({ event_id: Utilities.getUuid(), ts: updated, user_id: 'team', screen: 'team',
+      action: 'settings_change', note: JSON.stringify({ before: before, after: clean }) }));
+  } finally { lock.releaseLock(); }
+  return { ok: true, settings: clean, updated: updated };
 }
 
 function allRows_() {

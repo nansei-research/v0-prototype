@@ -10,7 +10,7 @@ import { seriesFor, statsFor, fmtDate } from '../core/data.js';
 import { logAction, getLocalLogs } from '../core/logger.js';
 import { icon, esc, toast, choiceGroup, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay, removeOverlay, addHatch, pixelsToGeoJSON, tapOnly, setSpot, raiseSpot, highlightZone, clearPlotLines } from '../lib/map.js';
-import { heatLayer, heatStops, heatColor as heatColorRGB, relativeOf, fmtIdx, toIndex, indexScale, HEAT_SAME, pixelAt, pixelRing, zoneAt, farmPolygons, inAnyPolygon } from '../lib/pixels.js';
+import { heatLayer, heatStops, heatColor as heatColorRGB, relativeOf, fmtIdx, toIndex, indexScale, HEAT, pixelAt, pixelRing, zoneAt, farmPolygons, inAnyPolygon } from '../lib/pixels.js';
 import { timeSeriesChart } from '../lib/chart.js';
 import { wateredPrompts } from '../lib/claims.js';
 import { plotPicture } from '../lib/plotpic.js';
@@ -104,7 +104,7 @@ export async function render(el, ctx) {
     if (pix && pix.heat.stats.count) return relativeOf(z.mean, pix.heat.stats);
     const ms = info.filter(x => x.mean != null).map(x => x.mean).sort((a, b) => a - b);
     const med = ms[Math.floor(ms.length / 2)];
-    return z.mean < med - HEAT_SAME ? 'drier' : z.mean > med + HEAT_SAME ? 'wetter' : 'same';
+    return z.mean < med - HEAT.same ? 'drier' : z.mean > med + HEAT.same ? 'wetter' : 'same';
   }
 
   el.innerHTML = `<div class="ns-body">

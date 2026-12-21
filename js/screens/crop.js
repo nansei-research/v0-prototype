@@ -13,6 +13,7 @@ import { createMap, addFarm, setPixelOverlay, removeOverlay, tapOnly, setSpot, r
 import { pixelAt, pixelRing, patchOutline, relativeColor, greenClass } from '../lib/pixels.js';
 import { cropState, MAPS, mapStops } from '../lib/cropmaps.js';
 import { addDays } from '../lib/fieldcards.js';
+import { CLAIMS } from '../config.js';
 import { plotPicture } from '../lib/plotpic.js';
 import { timeSeriesChart } from '../lib/chart.js';
 import { ensureCss, farmBbox, setMap, releaseMap, cssTok } from './water.js';
@@ -154,7 +155,7 @@ export async function render(el, ctx) {
 
   // ---------- greenness over time (whole farm): it should rise in the weeks after sowing
   const series = seriesFor(farm.zoneStats, 'NDVI', 'FARM').filter(p => p.mean != null && p.date <= date && p.date >= addDays(date, -45));
-  const clearDates = new Set((S2.dates || []).filter(d => d.cloud_fraction_farm <= 0.5).map(d => d.date));
+  const clearDates = new Set((S2.dates || []).filter(d => d.cloud_fraction_farm <= CLAIMS.cloud_max_farm).map(d => d.date));
   const pts = series.filter(p => clearDates.has(p.date)).map(p => ({ date: p.date, value: +p.mean.toFixed(3) }));
   const chartEl = el.querySelector('#chart');
   if (pts.length >= 2) timeSeriesChart(chartEl, { series: [{ name: t('wc_chart_farm'), color: cssTok('--ns-chart-3', '#1E7B3B'), points: pts }], yLabel: t('fc_green_y'), height: 200 });

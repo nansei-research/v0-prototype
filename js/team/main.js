@@ -4,6 +4,9 @@ import { esc, icon } from './ui.js';
 import * as explore from './explore.js';
 import * as validation from './validation.js';
 import * as actions from './actions.js';
+import * as settingsTab from './settings.js';
+import { loadSettings } from '../settings.js';
+import { backendUrl } from './api.js';
 
 const $ = id => document.getElementById(id);
 const S = { rows: [], key: '', ready: false };
@@ -33,6 +36,8 @@ async function enter(key) {
   const mb = $('modeBadge'); mb.textContent = source === 'demo' ? 'Demo data' : 'Live data';
   banner(source === 'demo' ? DEMO_BANNER : '');
   if (!S.ready) {
+    const loaded = await loadSettings(backendUrl());           // live thresholds, before anything uses them
+    settingsTab.initSettings(() => S.key, () => renderRows(), loaded);
     const farms = await (await fetch('data/farms.json', { cache: 'no-cache' })).json();
     const getRows = () => S.rows;
     await explore.initExplore(farms, getRows);

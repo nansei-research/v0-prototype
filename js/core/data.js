@@ -1,5 +1,5 @@
 // Loads one farm's derived files (contract section 3) and offers small helpers.
-import { WEATHER } from '../config.js';
+import { WEATHER, CLAIMS } from '../config.js';
 import { createOpenMeteoProvider } from '../weather/openmeteo.js';
 import { mergeDaily, farmPoint } from '../weather/provider.js';
 async function getJSON(url, optional) {
@@ -59,7 +59,7 @@ export function latestDate(manifest, src) {
 export function lastClearS2(manifest) {
   const s = manifest.sources.S2;
   if (s.last_clear_date) return s.last_clear_date;
-  const clear = (s.dates || []).filter(d => d.cloud_fraction_farm <= 0.5);
+  const clear = (s.dates || []).filter(d => d.cloud_fraction_farm <= CLAIMS.cloud_max_farm);
   return clear.length ? clear[clear.length - 1].date : null;
 }
 export function statsFor(zoneStats, date, layer, area) {

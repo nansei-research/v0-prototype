@@ -10,7 +10,7 @@ import { latestDate, seriesFor, statsFor, rainBetween, fmtDate } from '../core/d
 import { getLocalLogs } from '../core/logger.js';
 import { icon, esc, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay } from '../lib/map.js';
-import { heatLayer, indexScale, toIndex, HEAT_EVEN } from '../lib/pixels.js';
+import { heatLayer, indexScale, toIndex, HEAT } from '../lib/pixels.js';
 
 let liveMap = null;
 const addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -32,7 +32,7 @@ function zoneHeadline(farm, date, t) {
   const zs = date ? farm.zoneStats.zones.map(z => ({ zone_name: z.zone_name, mean: toIndex((statsFor(farm.zoneStats, date, 'SOIL_MOISTURE', z.zone_id) || {}).mean, scale) })).filter(z => z.mean != null) : [];
   if (!zs.length) return t('hl_none');
   const sorted = zs.slice().sort((a, b) => a.mean - b.mean), lo = sorted[0], hi = sorted[sorted.length - 1];
-  return zs.length < 2 || hi.mean - lo.mean < HEAT_EVEN ? t('hl_even') : t('hl_driest', { where: zoneLabel(lo.zone_name) });
+  return zs.length < 2 || hi.mean - lo.mean < HEAT.even ? t('hl_even') : t('hl_driest', { where: zoneLabel(lo.zone_name) });
 }
 // Short contrast headline from the heat map: "Driest part: North-east corner" / "Soil water is about even across your farm".
 function heatHeadline(heat, t) {

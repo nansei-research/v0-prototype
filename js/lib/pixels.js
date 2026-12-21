@@ -292,6 +292,8 @@ export function summarise(res) {
 export const INDEX_DAYS = 30;        // window that fixes the 0..1 scale
 export const HEAT_EVEN = 0.10;       // index: p95 - p5 below this = "about even across the farm" (placeholder, tune with Kamal)
 export const HEAT_SAME = 0.07;       // index: a spot within this of the farm median counts as "about the same" (at least)
+// Live values (21 Dec): the team view can change these; js/settings.js writes into this object. Defaults above.
+export const HEAT = { even: HEAT_EVEN, same: HEAT_SAME };
 const HEAT_FALLBACK = ['#9A6428', '#D8BDA2', '#EDE1D1', '#A8C9DB', '#3673A1'];
 const HEAT_TOKENS = ['--ns-data-dry-2', '--ns-data-dry-1', '--ns-data-green-1', '--ns-data-wet-1', '--ns-data-wet-2'];
 export function heatStops() { return HEAT_TOKENS.map((n, i) => token(n) || HEAT_FALLBACK[i]); }
@@ -340,7 +342,7 @@ export function heatStats(layer) {
 // A spot compared with the rest of the farm: 'drier' | 'same' | 'wetter'.
 export function relativeOf(v, stats) {
   if (!stats || !stats.count || !Number.isFinite(v)) return null;
-  const d = Math.max(HEAT_SAME, (stats.p75 - stats.p25) / 2);
+  const d = Math.max(HEAT.same, (stats.p75 - stats.p25) / 2);
   if (v < stats.median - d) return 'drier';
   if (v > stats.median + d) return 'wetter';
   return 'same';
@@ -368,7 +370,7 @@ export function buildMoistureHeat(layer, alpha = PIXEL_ALPHA) {
   }
   const center = { lon: (x0 + x1) / 2, lat: (y0 + y1) / 2 }, half = { x: Math.max((x1 - x0) / 2, 1e-12), y: Math.max((y1 - y0) / 2, 1e-12) };
   const cen = a => (a[2] ? { lon: a[0] / a[2], lat: a[1] / a[2] } : null);
-  const even = stats.p95 - stats.p5 < HEAT_EVEN;
+  const even = stats.p95 - stats.p5 < HEAT.even;
   return { rgba, stats, even,
     dryDir: even ? null : directionOf(cen(acc.dry), center, half),
     wetDir: even ? null : directionOf(cen(acc.wet), center, half) };
