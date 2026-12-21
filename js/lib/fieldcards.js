@@ -66,7 +66,9 @@ export function sownOf(geojson, zoneId) {
 // ---------------------------------------------------------------- Crop: weak patches on one map
 // layer = {width, height, values, nodata}; allowed = Uint8Array (1 = this square may be part of a patch: inside the farm and
 // in a plot old enough for this map). zoneOf = Array of zone ids per square (or null).
-// A square is "weak" when it is below the median of the allowed squares by more than max(cfg.patch_margin, half the IQR).
+// A square is "weak" when it is among the lowest cfg.patch_share of the allowed squares on this map AND strictly below the
+// farm's lower quarter (p25), so a perfectly even field has no weak squares. Farm-relative on purpose (21 Dec): no fixed
+// gap in index units, which would mean different things on NDVI (about -1..1) and CI_RE (about 0..4).
 // Weak squares that touch (side by side) form a patch; patches smaller than cfg.patch_min squares are dropped.
 // Returns {stats:{count, median, p25, p75}, patches:[{squares:[i...], size, mean, depth, zone}]} strongest first.
 export function findPatches(layer, allowed, zoneOf, cfg) {
@@ -75,11 +77,10 @@ export function findPatches(layer, allowed, zoneOf, cfg) {
   const vals = [];
   for (let i = 0; i < W * H; i++) if (ok(i)) vals.push(values[i]);
   vals.sort((a, b) => a - b);
-  const stats = { count: vals.length, median: pct(vals, 0.5), p25: pct(vals, 0.25), p75: pct(vals, 0.75) };
+  const stats = { count: vals.length, median: pct(vals, 0.5), p25: pct(vals, 0.25), p75: pct(vals, 0.75), cut: pct(vals, cfg.patch_share) };
   if (vals.length < Math.max(4, cfg.patch_min * 2)) return { stats, patches: [] };
-  const cut = stats.median - Math.max(cfg.patch_margin, (stats.p75 - stats.p25) / 2);
   const weak = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) if (ok(i) && values[i] < cut) weak[i] = 1;
+  for (let i = 0; i < W * H; i++) if (ok(i) && values[i] <= stats.cut && values[i] < stats.p25) weak[i] = 1;
   const seen = new Uint8Array(W * H), patches = [];
   for (let i = 0; i < W * H; i++) {
     if (!weak[i] || seen[i]) continue;

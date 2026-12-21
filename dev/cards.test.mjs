@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const load = f => import('data:text/javascript;base64,' + fs.readFileSync(new URL('../js/' + f, import.meta.url)).toString('base64'));
 const F = await load('lib/fieldcards.js');
 const V = await load('team/validate.js');
-const CFG = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_margin: 0.05 };
+const CFG = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_share: 0.10 };
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
 
 ok('water: driest and wettest plot, skipping plots without a reading', () => {
@@ -46,21 +46,24 @@ ok('sowing date: plot property, else the farm', () => {
   assert.equal(F.sownOf(gj, null), '2026-10-01');
 });
 
-ok('patches: neighbouring weak squares, at least 2, strongest first, not in blocked squares', () => {
+ok('patches: lowest 10% of the farm, neighbouring, at least 2 squares, not in blocked squares', () => {
   const W = 6, H = 6, values = new Float32Array(W * H).fill(0.6);
   [[1, 1], [1, 2], [2, 1]].forEach(([r, c]) => { values[r * W + c] = 0.3; });          // 3-square patch
   values[4 * W + 4] = 0.2;                                                                 // single square: too small
-  [[0, 5], [1, 5]].forEach(([r, c]) => { values[r * W + c] = 0.45; });                    // weaker 2-square patch
+  [[0, 5], [1, 5]].forEach(([r, c]) => { values[r * W + c] = 0.45; });                    // mild dip: not in the lowest 10%
   values[5 * W + 0] = -9999;                                                               // nodata
   const zoneOf = Array.from({ length: W * H }, (_, i) => (i % W < 3 ? 'west' : 'east'));
   const res = F.findPatches({ width: W, height: H, values, nodata: -9999 }, null, zoneOf, CFG);
-  assert.equal(res.patches.length, 2);
+  assert.equal(res.patches.length, 1);
   assert.deepEqual(res.patches[0].squares, [7, 8, 13]);
   assert.equal(res.patches[0].zone, 'west');
-  assert.equal(res.patches[1].size, 2);
   assert.equal(F.patchKey(res.patches[0]), '7+3');
   const allowed = new Uint8Array(W * H).fill(1); [7, 8, 13].forEach(i => { allowed[i] = 0; });   // young plot: blocked
-  assert.equal(F.findPatches({ width: W, height: H, values, nodata: -9999 }, allowed, zoneOf, CFG).patches.length, 1);
+  const rest = F.findPatches({ width: W, height: H, values, nodata: -9999 }, allowed, zoneOf, CFG);   // the mild dip is now the weakest part
+  assert.equal(rest.patches.length, 1); assert.deepEqual(rest.patches[0].squares, [5, 11]);
+  // same shape on a different scale (CI_RE-like, x5) gives the same patch: the rule has no units
+  const big = F.findPatches({ width: W, height: H, values: values.map(v => v === -9999 ? v : v * 5), nodata: -9999 }, null, zoneOf, CFG);
+  assert.deepEqual(big.patches[0].squares, [7, 8, 13]);
   // an even field has no patches
   assert.equal(F.findPatches({ width: W, height: H, values: new Float32Array(W * H).fill(0.5), nodata: -9999 }, null, null, CFG).patches.length, 0);
 });

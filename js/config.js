@@ -18,7 +18,8 @@ export const WEATHER = { provider: 'open-meteo', pastDays: 92, forecastDays: 7, 
 // Crop checks (21 Dec interview). PLACEHOLDERS until Kamal sets them per crop. Greenness = NDVI plot average.
 //  green_rise: NDVI rise over the plot's own first reading after sowing that counts as "greened up";
 //  not_up_days: ask "Has the crop come up?" when not risen by then; canopy_days: yellowing and leaf-water maps start;
-//  patch_min: squares (10 m greenness, 20 m red-edge / leaf water) a patch needs; patch_margin: index units below the median.
-export const CROP_CHECKS = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_margin: 0.05 };
+//  patch_min: squares (10 m greenness, 20 m red-edge / leaf water) a patch needs; patch_share: a square is weak when it is among this
+//  share of the farm's lowest squares on that map (farm-relative, so the same rule works on every index's scale; 21 Dec).
+export const CROP_CHECKS = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_share: 0.10 };
 // Watering log: days shown, and the team-view flag when more than this share of plot-days are "Not sure" (placeholder).
 export const LOG_CFG = { days_shown: 4, not_sure_window_days: 14, not_sure_flag_above: 0.5 };
