@@ -6,7 +6,7 @@ register({
   en: {
     // walkthrough 21 Dec: shortest possible wording
     fc_plot_n: 'Plot {n}', fc_soil_dry: 'Dry', fc_soil_somewhat_dry: 'Somewhat dry', fc_soil_moist: 'Moist', fc_soil_wet: 'Wet', fc_soil_very_wet: 'Very wet',
-    fc_soil_q: '{band}?', fc_soil_pick: 'What is it?',
+    fc_soil_q: '{band}?', fc_soil_pick: 'What is it instead?',
     fc_trend: 'Last 30 days', fc_ans_about_right: 'About right', fc_ans_somewhat_wrong: 'Somewhat wrong <30%', fc_ans_very_wrong: 'Very wrong 30%+',
     fc_phrase_green: 'Least green part outlined', fc_phrase_yellow: 'Most yellow part outlined', fc_phrase_leaf: 'Most stressed part outlined',
     fc_outlined_green: 'Outlined: least green in each plot', fc_outlined_yellow: 'Outlined: most yellow in each plot', fc_outlined_leaf: 'Outlined: most stressed in each plot',
@@ -60,7 +60,7 @@ register({
   },
   ta: {
     fc_plot_n: 'நிலம் {n}', fc_soil_dry: 'வறண்டது', fc_soil_somewhat_dry: 'சற்று வறண்டது', fc_soil_moist: 'ஈரப்பதம்', fc_soil_wet: 'ஈரம்', fc_soil_very_wet: 'மிக ஈரம்',
-    fc_soil_q: '{band}?', fc_soil_pick: 'எப்படி உள்ளது?',
+    fc_soil_q: '{band}?', fc_soil_pick: 'பதிலாக எப்படி உள்ளது?',
     fc_trend: 'கடந்த 30 நாட்கள்', fc_ans_about_right: 'சரி', fc_ans_somewhat_wrong: 'சற்று தவறு <30%', fc_ans_very_wrong: 'மிகத் தவறு 30%+',
     fc_phrase_green: 'பசுமை குறைந்த பகுதி கோடிட்டது', fc_phrase_yellow: 'அதிக மஞ்சள் பகுதி கோடிட்டது', fc_phrase_leaf: 'அதிக அழுத்தப் பகுதி கோடிட்டது',
     fc_outlined_green: 'கோடிட்டது: ஒவ்வொரு நிலத்திலும் பசுமை குறைந்தது', fc_outlined_yellow: 'கோடிட்டது: ஒவ்வொரு நிலத்திலும் அதிக மஞ்சள்', fc_outlined_leaf: 'கோடிட்டது: ஒவ்வொரு நிலத்திலும் அதிக அழுத்தம்',
