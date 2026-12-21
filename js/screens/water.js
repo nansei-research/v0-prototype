@@ -8,9 +8,11 @@ import { seriesFor, statsFor, fmtDate, upcoming } from '../core/data.js';
 import { logAction, getLocalLogs } from '../core/logger.js';
 import { icon, esc, toast, choiceGroup, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay, removeOverlay, addHatch, pixelsToGeoJSON, tapOnly, setSpot, raiseSpot, highlightZone, clearPlotLines } from '../lib/map.js';
-import { heatLayer, heatStops, heatColor as heatColorRGB, relativeOf, fmtIdx, toIndex, indexScale, HEAT, pixelAt, pixelRing, zoneAt, farmPolygons, inAnyPolygon } from '../lib/pixels.js';
+import { heatLayer, heatStops, heatColor as heatColorRGB, fmtIdx, toIndex, indexScale, pixelAt, pixelRing, zoneAt, farmPolygons, inAnyPolygon } from '../lib/pixels.js';
 import { timeSeriesChart } from '../lib/chart.js';
 import { plotPicture } from '../lib/plotpic.js';
+import { soilBand, SOIL_WORDS } from '../lib/fieldcards.js';
+import { SOIL_BANDS } from '../config.js';
 
 let liveMap = null;                       // one map at a time (WebGL context limit)
 
@@ -34,8 +36,6 @@ export function setMap(m) { if (liveMap && liveMap !== m) { try { liveMap.remove
 export function releaseMap() { setMap(null); }
 
 const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
-const REL_CHOICES = t => [
-  { value: 'drier', label: t('wc_drier'), icon: 'sun' }, { value: 'same', label: t('wc_same'), icon: 'check' }, { value: 'wetter', label: t('wc_wetter'), icon: 'drop' }];
 // Contrast sentence for the Water screen from buildMoistureHeat(): "Driest in the north-east corner, wettest in the west part."
 export function contrastText(heat, t) {
   if (!heat || !heat.stats || !heat.stats.count) return '';
@@ -46,14 +46,14 @@ export function contrastText(heat, t) {
   return t('wc_contrast_patchy');
 }
 
-// Card heading: the plot's name ("plot 1" -> "Plot 1"), or the farm's name when it has no plots.
+// Card heading: "Plot 1", "Plot 2"… in the order of the farm file, or the farm's name when it has no plots.
 export function plotTitle(farm, zoneId, t) {
   if (zoneId === 'FARM') {
     const f = farm.geojson && (farm.geojson.features || []).find(x => x.properties && x.properties.kind === 'farm');
     return (f && f.properties.name) || farm.info.name || t('whole_farm');
   }
-  const z = farm.zoneStats.zones.find(x => x.zone_id === zoneId), n = zoneLabel((z && z.zone_name) || zoneId);
-  return n.charAt(0).toUpperCase() + n.slice(1);
+  const i = farm.zoneStats.zones.findIndex(x => x.zone_id === zoneId);       // walkthrough 21 Dec: "Plot 1, 2, 3" in the farm file's order
+  return i >= 0 ? t('fc_plot_n', { n: i + 1 }) : zoneLabel(zoneId);
 }
 // Plots with their 0..1 value for this reading (the whole farm as one card when there are no plots). Shared with Home.
 export function waterCards(farm, date) {
@@ -72,7 +72,6 @@ export async function render(el, ctx) {
   const ovL = farm.overlays && farm.overlays.layers && farm.overlays.layers.SOIL_MOISTURE;
   const ovE = date && ovL && ovL.dates && ovL.dates[date];
   const mine = () => getLocalLogs().filter(r => r.user_id === user.user_id);
-  const ansWord = a => t('wc_ans_' + a);
   const title = id => plotTitle(farm, id, t);
 
   if (!date) {
@@ -97,14 +96,6 @@ export async function render(el, ctx) {
   const picColours = { grey: cssTok('--ns-stone-200', '#E6DED6'), line: cssTok('--ns-text', '#221F1B') };
   const picture = (zoneId, mean, label) => plotPicture({ farm, zoneId, layer: pix ? pix.layer : null, colorOf: heatColorCss, fill: heatColorCss(mean), label, ...picColours });
   const next = src.S1 && upcoming(src.S1.next_expected);
-  // plot vs the farm's pixels (or vs the other plots' averages when the pixel picture is unavailable)
-  function zoneRel(z) {
-    if (pix && pix.heat.stats.count) return relativeOf(z.mean, pix.heat.stats);
-    const ms = cards.filter(x => x.mean != null).map(x => x.mean).sort((a, b) => a - b);
-    const med = ms[Math.floor(ms.length / 2)];
-    return z.mean < med - HEAT.same ? 'drier' : z.mean > med + HEAT.same ? 'wetter' : 'same';
-  }
-
   el.innerHTML = `<div class="ns-body">
     <div><h1 class="ns-h1">${esc(t('wc_water_title'))}</h1></div>
     <p class="wc-readline">${icon('clock', 18)}<span>${esc(t('wc_reading', { date: fmtDate(date) }))}${next ? ' · ' + esc(t('wc_next', { date: fmtDate(next) })) : ''}</span></p>
@@ -171,25 +162,32 @@ export async function render(el, ctx) {
   const cHost = el.querySelector('#cards');
   const from = addDays(date, -30);
   const wlogs = mine().filter(r => r.action === 'watering_log' && r.answer === 'watered');
-  cHost.innerHTML = cards.map(z => `<div class="ns-card wc-zone" data-z="${esc(z.zone_id)}">
+  cHost.innerHTML = cards.map(z => { const band = soilBand(z.mean, SOIL_BANDS); return `<div class="ns-card wc-zone" data-z="${esc(z.zone_id)}">
       <h2 class="ns-h2">${esc(title(z.zone_id))}</h2>
       <div class="wc-plotrow">${picture(z.zone_id, z.mean, title(z.zone_id))}
-        <div class="wc-zone__info">${z.mean != null ? `<span class="wc-zone__val ns-num"><i class="wc-sw wc-sw--flush" style="background:${heatColorCss(z.mean)}"></i>${esc(fmtIdx(z.mean))}</span>
-          <p class="wc-rel">${esc(t('wc_rel_' + zoneRel(z)))}</p>` : `<p class="ns-caption">${esc(t('wc_zone_none'))}</p>`}</div></div>
-      ${z.mean != null ? `<b>${esc(t('wc_q_rel_zone'))}</b><div class="wc-za"></div><p class="wc-said"></p>` : ''}
+        <div class="wc-zone__info">${band ? `<span class="wc-zone__val"><i class="wc-sw wc-sw--flush" style="background:${heatColorCss(z.mean)}"></i>${esc(t('fc_soil_' + band))}</span>
+          <span class="ns-caption ns-num">${esc(fmtIdx(z.mean))}</span>` : `<p class="ns-caption">${esc(t('wc_zone_none'))}</p>`}</div></div>
+      ${band ? `<b>${esc(t('fc_soil_q', { band: t('fc_soil_' + band) }))}</b><div class="wc-yn"></div>
+      <div class="wc-pick" hidden><b>${esc(t('fc_soil_pick'))}</b><div class="wc-za"></div></div><p class="wc-said"></p>` : ''}
       <div class="fc-plotchart"></div>
-    </div>`).join('');
+    </div>`; }).join('');
   cards.forEach(z => {
-    const card = cHost.querySelector(`[data-z="${z.zone_id}"]`);
-    if (z.mean != null) {
-      const said = card.querySelector('.wc-said');
-      const show = a => { said.textContent = a ? t('wc_you_said', { answer: ansWord(a) }) : ''; };
-      const prev = lastAns(z.zone_id); show(prev && prev.answer);
-      choiceGroup(card.querySelector('.wc-za'), REL_CHOICES(t), { selected: prev ? prev.answer : null, onPick: v => {
-        logAction({ screen: 'water', action: 'moisture_answer', zone: z.zone_id, layer: 'SOIL_MOISTURE', reading_date: date,
-          value_shown: `rel=${zoneRel(z)}|idx=${z.mean.toFixed(3)}`, answer: v, note: JSON.stringify({ card: 'plot' }) });
-        show(v); toast(t('wc_thanks'));
-      } });
+    const card = cHost.querySelector(`[data-z="${z.zone_id}"]`), band = soilBand(z.mean, SOIL_BANDS);
+    if (band) {
+      // "Somewhat dry?" Yes / No; No opens the other four words to pick from. Logged answer: yes, or the word picked.
+      const said = card.querySelector('.wc-said'), pick = card.querySelector('.wc-pick');
+      const word = a => t('fc_soil_' + (a === 'yes' ? band : a)).toLowerCase();
+      const show = a => { said.textContent = a ? t('wc_you_said', { answer: word(a) }) : ''; };
+      const save = v => { logAction({ screen: 'water', action: 'moisture_answer', zone: z.zone_id, layer: 'SOIL_MOISTURE', reading_date: date,
+        value_shown: `band=${band}|idx=${z.mean.toFixed(3)}`, answer: v, note: JSON.stringify({ card: 'plot' }) }); show(v); toast(t('wc_thanks')); };
+      const prev = lastAns(z.zone_id), prevNo = !!prev && SOIL_WORDS.includes(prev.answer);
+      show(prev && (prev.answer === 'yes' || prevNo) ? prev.answer : null);
+      choiceGroup(card.querySelector('.wc-yn'), [{ value: 'yes', label: t('wc_yes'), icon: 'check' }, { value: 'no', label: t('wc_no'), icon: 'x' }],
+        { cols: 2, selected: prev && prev.answer === 'yes' ? 'yes' : prevNo ? 'no' : null,
+          onPick: v => { if (v === 'yes') { pick.hidden = true; save('yes'); } else { pick.hidden = false; said.textContent = ''; } } });
+      choiceGroup(card.querySelector('.wc-za'), SOIL_WORDS.filter(w => w !== band).map(w => ({ value: w, label: t('fc_soil_' + w) })),
+        { cols: 2, selected: prevNo ? prev.answer : null, onPick: save });
+      pick.hidden = !prevNo;
     }
     // this plot's 30-day line on the same 0..1 scale; a dot only where there is a reading; watering logs for this plot as marks
     const ser = seriesFor(farm.zoneStats, 'SOIL_MOISTURE', z.zone_id).filter(p => p.mean != null);

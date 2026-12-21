@@ -5,12 +5,13 @@ import { fmtDate } from '../core/data.js';
 import { icon, esc, zoneLabel } from '../core/ui.js';
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
+import { plotTitle } from './water.js';
 
 const SHOW = ['moisture_answer', 'watered_prompt_answer', 'claim_answer', 'watering_log', 'photo', 'patch_answer', 'emergence_answer', 'crop_check_answer'];
 
 export async function render(el, ctx) {
   const { farm, user, t, navigate } = ctx;
-  const zname = id => { const z = farm.zoneStats.zones.find(x => x.zone_id === id); return z ? zoneLabel(z.zone_name) : t('whole_farm'); };
+  const zname = id => (id && id !== 'FARM' && farm.zoneStats.zones.some(x => x.zone_id === id) ? plotTitle(farm, id, t) : t('whole_farm'));   // "Plot 1"…
   let rows = getLocalLogs();
   if (APPS_SCRIPT_URL) {
     try {
@@ -25,7 +26,11 @@ export async function render(el, ctx) {
   function describe(r) {
     const z = zname(r.zone);
     switch (r.action) {
-      case 'moisture_answer': return ['yes', 'no'].includes(r.answer) ? t('fc_upd_moist_yn', { zone: z, answer: t('wc_' + r.answer) }) : t('upd_moisture', { zone: z, answer: t('wc_ans_' + r.answer) });
+      case 'moisture_answer': {
+        const shownBand = (/^band=(\w+)/.exec(r.value_shown || '') || [])[1];
+        if (shownBand) return t('upd_moisture', { zone: z, answer: t('fc_soil_' + (r.answer === 'yes' ? shownBand : r.answer)).toLowerCase() });
+        return ['yes', 'no'].includes(r.answer) ? t('fc_upd_moist_yn', { zone: z, answer: t('wc_' + r.answer) }) : t('upd_moisture', { zone: z, answer: t('wc_ans_' + r.answer) });
+      }
       case 'watered_prompt_answer': return t('upd_watered_prompt', { zone: z, answer: t(['yes', 'no'].includes(r.answer) ? r.answer : 'ans_' + r.answer) });
       case 'claim_answer': return t('upd_claim', { answer: t(r.answer === 'true' ? 'claim_true' : 'claim_not_true') });
       case 'watering_log': {

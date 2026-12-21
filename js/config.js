@@ -6,7 +6,10 @@ export const REPLY_PROMISE = {
   en: 'Kamal will reply within 24 hours',
   ta: 'கமல் 24 மணி நேரத்துக்குள் பதில் சொல்வார்'   // machine-drafted, needs native review
 };
-export const MOISTURE_BANDS = { dry_below: 0.18, wet_above: 0.32 };   // PLACEHOLDER until Kamal sets them
+export const MOISTURE_BANDS = { dry_below: 0.18, wet_above: 0.32 };   // PLACEHOLDER until Kamal sets them (team view chart only)
+// Soil moisture words on the farmer app (21 Dec): cut-offs on the 0..1 wetness index between Dry | Somewhat dry | Moist | Wet |
+// Very wet. PLACEHOLDER equal fifths until the real range of Ragul's index is known; editable live in the team view Settings.
+export const SOIL_BANDS = { b1: 0.2, b2: 0.4, b3: 0.6, b4: 0.8 };
 export const CLAIMS = { cloud_max_farm: 0.5, compare_days: 21, greener_delta: 0.05,
   weaker_zone_margin: 0.08, water_short_ndmi_drop: 0.05, water_short_ndvi_band: 0.03,
   watered_jump: 0.05, watered_max_rain_mm: 2 };

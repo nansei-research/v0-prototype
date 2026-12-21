@@ -8,6 +8,9 @@ export function verdict(r) {
     // value_shown = "rel=<what the map showed>|idx=<0..1 wetness index>" (19 Dec rows before the index change: "|<m3/m3>"):
     // a match when the farmer's answer equals what the map showed.
     const m = /^rel=(drier|same|wetter)\b/.exec(String(r.value_shown || ''));
+    // 21 Dec (later): value_shown "band=<word>|idx=.."; answer yes (match) or the word the farmer picked instead (miss).
+    const bm = /^band=(\w+)/.exec(String(r.value_shown || ''));
+    if (bm) return r.answer === 'yes' || r.answer === bm[1] ? 'match' : ['dry', 'somewhat_dry', 'moist', 'wet', 'very_wet', 'no'].includes(r.answer) ? 'miss' : null;
     // 21 Dec: tapping a plot on the map asks "Does this look right?" -> yes = match, no = miss.
     if (m && (r.answer === 'yes' || r.answer === 'no')) return r.answer === 'yes' ? 'match' : 'miss';
     if (m) return ['drier', 'same', 'wetter'].includes(r.answer) ? (r.answer === m[1] ? 'match' : 'miss') : null;

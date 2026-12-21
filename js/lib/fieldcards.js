@@ -25,6 +25,15 @@ export function pickWaterPlots(zones) {
   return [{ ...z[0], pick: 'driest' }, { ...z[z.length - 1], pick: 'wettest' }];
 }
 
+// Soil moisture word for a 0..1 wetness value (21 Dec): cuts = {b1, b2, b3, b4}, sorted so a typo in Settings cannot break it.
+export const SOIL_WORDS = ['dry', 'somewhat_dry', 'moist', 'wet', 'very_wet'];
+export function soilBand(v, cuts) {
+  if (!Number.isFinite(v)) return null;
+  const c = [cuts.b1, cuts.b2, cuts.b3, cuts.b4].map(Number).sort((a, b) => a - b);
+  let i = 0; while (i < 4 && v >= c[i]) i++;
+  return SOIL_WORDS[i];
+}
+
 // ---------------------------------------------------------------- Crop: growth stage of one plot
 // series = [{date, mean}] plot-average greenness (NDVI) on clear dates, sorted or not. sown = 'YYYY-MM-DD' or ''.
 // Returns {stage, days, base, latest, rise, check_from}:

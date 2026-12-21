@@ -2,16 +2,20 @@
 // code change. Stored by the backend (Apps Script: Script Property APP_SETTINGS; demo mode: this browser). The farmer app
 // loads them before the first screen and keeps the last copy for offline use. Defaults stay in config.js / pixels.js;
 // a stored value only overrides them, and is clamped to the range below.
-import { APPS_SCRIPT_URL, CLAIMS, CROP_CHECKS, LOG_CFG } from './config.js';
+import { APPS_SCRIPT_URL, CLAIMS, CROP_CHECKS, LOG_CFG, SOIL_BANDS } from './config.js';
 import { HEAT } from './lib/pixels.js';
 
-const OBJ = { claims: CLAIMS, crop: CROP_CHECKS, log: LOG_CFG, heat: HEAT };
+const OBJ = { claims: CLAIMS, crop: CROP_CHECKS, log: LOG_CFG, heat: HEAT, soil: SOIL_BANDS };
 // [key, group, label, help, min, max, step]
 export const SCHEMA = [
-  ['heat.even', 'Water', 'Farm "about even"', 'The Water headline says the farm is about even when its wettest and driest parts differ by less than this (0–1 wetness index).', 0, 0.5, 0.01],
-  ['heat.same', 'Water', 'Plot "about the same"', 'A plot or spot counts as about the same as the rest of the farm when it is within this of the farm\'s middle value (0–1 wetness index; the app uses the larger of this and half the farm\'s spread).', 0, 0.5, 0.01],
-  ['claims.watered_jump', 'Water', '"Looks watered" rise', 'Ask "This plot looks watered between … Right?" when a plot\'s soil reading rises by at least this between two radar passes (raw satellite units, not the 0–1 index).', 0, 1, 0.005],
-  ['claims.watered_max_rain_mm', 'Water', '"Looks watered": rain limit (mm)', 'Do not ask if more rain than this fell between the two passes.', 0, 100, 0.5],
+  ['soil.b1', 'Soil moisture', 'Dry | Somewhat dry', 'Soil moisture word cut-off on the 0–1 wetness index: below this the plot reads "Dry".', 0, 1, 0.01],
+  ['soil.b2', 'Soil moisture', 'Somewhat dry | Moist', 'Below this (and above the previous cut-off): "Somewhat dry".', 0, 1, 0.01],
+  ['soil.b3', 'Soil moisture', 'Moist | Wet', 'Below this: "Moist".', 0, 1, 0.01],
+  ['soil.b4', 'Soil moisture', 'Wet | Very wet', 'Below this: "Wet"; at or above it: "Very wet".', 0, 1, 0.01],
+  ['heat.even', 'Soil moisture', 'Farm "about even"', 'The Water headline says the farm is about even when its wettest and driest parts differ by less than this (0–1 wetness index).', 0, 0.5, 0.01],
+  ['heat.same', 'Soil moisture', 'Plot "about the same"', 'A plot or spot counts as about the same as the rest of the farm when it is within this of the farm\'s middle value (0–1 wetness index; the app uses the larger of this and half the farm\'s spread).', 0, 0.5, 0.01],
+  ['claims.watered_jump', 'Soil moisture', '"Looks watered" rise', 'Ask "This plot looks watered between … Right?" when a plot\'s soil reading rises by at least this between two radar passes (raw satellite units, not the 0–1 index).', 0, 1, 0.005],
+  ['claims.watered_max_rain_mm', 'Soil moisture', '"Looks watered": rain limit (mm)', 'Do not ask if more rain than this fell between the two passes.', 0, 100, 0.5],
   ['crop.green_rise', 'Crop', 'Greened up: rise', 'A plot has greened up when its greenness (NDVI) is this much above its first clear reading after sowing.', 0, 0.6, 0.01],
   ['crop.not_up_days', 'Crop', '"Has the crop come up?" after (days)', 'Ask this many days after sowing if the plot has not greened up.', 5, 120, 1],
   ['crop.canopy_ndvi', 'Crop', 'Canopy covers the ground (NDVI)', 'Yellowing and leaf-water maps start for a plot once its greenness reaches this. Check against real full-grown crops once the pipeline review is done.', 0.1, 0.95, 0.01],

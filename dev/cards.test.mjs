@@ -121,4 +121,13 @@ ok('crop: each plot\'s lowest 10% of squares, scattered or not; an even plot get
   assert.equal(V.verdict({ action: 'crop_check_answer', answer: 'somewhat_wrong' }), 'miss');
 });
 
+ok('soil moisture words, Yes/No and pick scoring', () => {
+  const C = { b1: 0.2, b2: 0.4, b3: 0.6, b4: 0.8 };
+  assert.deepEqual([0, 0.19, 0.2, 0.45, 0.6, 0.99].map(v => F.soilBand(v, C)), ['dry', 'dry', 'somewhat_dry', 'moist', 'wet', 'very_wet']);
+  assert.equal(F.soilBand(null, C), null);
+  assert.equal(F.soilBand(0.5, { b1: 0.8, b2: 0.2, b3: 0.4, b4: 0.6 }), 'moist');          // cut-offs typed out of order still work
+  assert.equal(V.verdict({ action: 'moisture_answer', value_shown: 'band=moist|idx=0.5', answer: 'yes' }), 'match');
+  assert.equal(V.verdict({ action: 'moisture_answer', value_shown: 'band=moist|idx=0.5', answer: 'wet' }), 'miss');
+});
+
 console.log(`cards: ${n} groups passed`);
