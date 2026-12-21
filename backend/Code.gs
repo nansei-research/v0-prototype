@@ -43,17 +43,19 @@ var CACHE_MAX_IDS = 300;
 /** Run once from the editor: creates the sheets with headers if missing. */
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('This script is not attached to a spreadsheet. Open the Sheet, then Extensions > Apps Script, and paste the code there.');
+  Logger.log('Spreadsheet: ' + ss.getName() + ' (' + ss.getUrl() + ')');
   ensureSheet_(ss, 'Logs', LOG_COLUMNS);
   ensureSheet_(ss, 'Users', USER_COLUMNS);
   addMissingHeaders_(ss.getSheetByName('Logs'), LOG_COLUMNS);     // 21 Dec: Logs gains `reporter`, Users gains `password`
   addMissingHeaders_(ss.getSheetByName('Users'), USER_COLUMNS);
   // Store every Logs cell as plain text so dates like 2026-12-15 are not converted.
-  ss.getSheetByName('Logs').getRange('A:O').setNumberFormat('@');
-  // Keep phone numbers as text so leading digits/+ are not mangled.
+  ss.getSheetByName('Logs').getRange(1, 1, ss.getSheetByName('Logs').getMaxRows(), LOG_COLUMNS.length).setNumberFormat('@');
+  // Keep phone numbers and passwords as text so leading digits are not mangled and 1234 stays text.
   var users = ss.getSheetByName('Users');
-  users.getRange('A:A').setNumberFormat('@');
-  users.getRange('G:G').setNumberFormat('@');     // passwords stay text (no 1234 -> number)
-  Logger.log('Setup done. Add pilot users in the Users tab.');
+  users.getRange(1, 1, users.getMaxRows(), 1).setNumberFormat('@');
+  users.getRange(1, 7, users.getMaxRows(), 1).setNumberFormat('@');
+  Logger.log('Setup done. Add pilot users and their passwords in the Users tab.');
 }
 
 function ensureSheet_(ss, name, headers) {
@@ -66,10 +68,17 @@ function ensureSheet_(ss, name, headers) {
   return sh;
 }
 
-/** Writes any header in `headers` that is missing from row 1, in its column position. Existing data is untouched. */
+/** Writes any header in `headers` that is missing from row 1, in its column position. Existing data is untouched.
+ *  Adds columns first if the tab has been trimmed to fewer columns than needed. Logs what it found and did. */
 function addMissingHeaders_(sh, headers) {
-  var have = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0];
-  headers.forEach(function (h, i) { if (String(have[i] || '') === '') sh.getRange(1, i + 1).setValue(h).setFontWeight('bold'); });
+  if (sh.getMaxColumns() < headers.length) sh.insertColumnsAfter(sh.getMaxColumns(), headers.length - sh.getMaxColumns());
+  var have = sh.getRange(1, 1, 1, headers.length).getValues()[0];
+  headers.forEach(function (h, i) {
+    var cur = String(have[i] == null ? '' : have[i]).trim();
+    var col = String.fromCharCode(65 + i);
+    if (cur === '') { sh.getRange(1, i + 1).setValue(h).setFontWeight('bold'); Logger.log(sh.getName() + ' ' + col + '1: added "' + h + '"'); }
+    else if (cur !== h) Logger.log(sh.getName() + ' ' + col + '1: has "' + cur + '", expected "' + h + '" (left as is, please check)');
+  });
 }
 
 function json_(obj) {
