@@ -6,7 +6,7 @@ import '../i18n/fieldcards.js';
 import { wateredPrompts } from '../lib/claims.js';
 import { waterCards } from './water.js';
 import { cropState, openCropCards } from '../lib/cropmaps.js';
-import { latestDate, seriesFor, statsFor, rainBetween, fmtDate } from '../core/data.js';
+import { latestDate, seriesFor, statsFor, rainBetween, fmtDate, upcoming } from '../core/data.js';
 import { getLocalLogs } from '../core/logger.js';
 import { icon, esc, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay } from '../lib/map.js';
@@ -45,7 +45,7 @@ export async function render(el, ctx) {
   const { farm, user, t, navigate } = ctx;
   const m = farm.manifest;
   const s1 = latestDate(m, 'S1'), s2 = latestDate(m, 'S2');
-  const next = [m.sources.S1.next_expected, m.sources.S2.next_expected].filter(Boolean).sort()[0];
+  const next = [(m.sources.S1 || {}).next_expected, (m.sources.S2 || {}).next_expected].map(upcoming).filter(Boolean).sort()[0];   // a farm may have only optical or only radar files
   const mdate = moistureDate(farm);
 
   let pix = null, headText = null;

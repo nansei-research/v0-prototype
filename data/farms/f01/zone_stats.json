@@ -1,0 +1,27 @@
+{
+ "farm_id": "f01",
+ "zones": [],
+ "areas": [
+  "FARM"
+ ],
+ "stats": {
+  "2026-06-03": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.3879,
+     "min": 0.0854,
+     "max": 0.558,
+     "valid_fraction": 1.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    }
+   }
+  }
+ }
+}

@@ -6,7 +6,7 @@
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
 import { CLAIMS } from '../config.js';
-import { seriesFor, statsFor, fmtDate } from '../core/data.js';
+import { seriesFor, statsFor, fmtDate, upcoming } from '../core/data.js';
 import { logAction, getLocalLogs } from '../core/logger.js';
 import { icon, esc, toast, choiceGroup, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay, removeOverlay, addHatch, pixelsToGeoJSON, tapOnly, setSpot, raiseSpot, highlightZone, clearPlotLines } from '../lib/map.js';
@@ -98,7 +98,7 @@ export async function render(el, ctx) {
   heatColorCss = v => (Number.isFinite(v) ? 'rgb(' + heatColorRGB(v).join(',') + ')' : 'transparent');
   const picColours = { grey: cssTok('--ns-stone-200', '#E6DED6'), line: cssTok('--ns-text', '#221F1B') };
   const picture = (zoneId, mean, label) => plotPicture({ farm, zoneId, layer: pix ? pix.layer : null, colorOf: heatColorCss, fill: heatColorCss(mean), label, ...picColours });
-  const next = src.S1 && src.S1.next_expected;
+  const next = src.S1 && upcoming(src.S1.next_expected);
   // plot vs the farm's pixels (or vs the other plots' averages when the pixel picture is unavailable)
   function zoneRel(z) {
     if (pix && pix.heat.stats.count) return relativeOf(z.mean, pix.heat.stats);

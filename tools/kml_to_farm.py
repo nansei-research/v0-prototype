@@ -148,7 +148,12 @@ def main():
         else:
             plots.append((name, polys))
     if farm is None:
-        sys.exit('No shape named "farm" (the full farm outline) in ' + a.kml)
+        unnamed = [(n, p) for n, p in plots]
+        if len(unnamed) == 1:          # a file with a single shape (e.g. drawn before the naming rule): it is the outline
+            print(f'No shape named "farm": using the only shape ("{unnamed[0][0] or "no name"}") as the farm outline.')
+            farm, plots = unnamed[0][1], []
+        else:
+            sys.exit('No shape named "farm" (the full farm outline) in ' + a.kml)
 
     # ponds become holes in the farm and in any plot that contains them
     def cut(polys):

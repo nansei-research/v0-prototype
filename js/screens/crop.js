@@ -6,7 +6,7 @@
 // The whole-farm greenness line shows whether the crop is greening up (it should rise over the weeks after sowing).
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
-import { fmtDate, seriesFor } from '../core/data.js';
+import { fmtDate, seriesFor, upcoming } from '../core/data.js';
 import { logAction, getLocalLogs } from '../core/logger.js';
 import { icon, esc, toast, choiceGroup, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay, removeOverlay, tapOnly, setSpot, raiseSpot, setPatches, raisePatches, highlightZone, clearPlotLines } from '../lib/map.js';
@@ -27,7 +27,7 @@ export async function render(el, ctx) {
   const S2 = farm.manifest.sources.S2 || {};
   const latest = (S2.dates || []).slice(-1)[0];
   const st = await cropState(farm);
-  const date = st.date, nextS2 = S2.next_expected;
+  const date = st.date, nextS2 = upcoming(S2.next_expected);
   const zones = farm.zoneStats.zones;
   const zname = id => zoneLabel((zones.find(z => z.zone_id === id) || {}).zone_name || '');
   const mine = () => getLocalLogs().filter(r => r.user_id === user.user_id);

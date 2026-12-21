@@ -1,0 +1,37 @@
+{
+  "farm_id": "f01",
+  "crs": "EPSG:4326",
+  "bbox": [
+    79.71923031927534,
+    12.199010747141854,
+    79.72169777391332,
+    12.20083849131814
+  ],
+  "boundary": "farm_f01.geojson",
+  "weather": "weather_daily.csv",
+  "zone_stats": "zone_stats.json",
+  "overlays": "overlays/overlays.json",
+  "sources": {
+    "S2": {
+      "pixel_size_m": 10,
+      "cadence_days": 10,
+      "bands": [
+        "NDVI",
+        "CLOUD_MASK"
+      ],
+      "dates": [
+        {
+          "date": "2026-06-03",
+          "file": "rasters/S2_indices_2026-06-03.tif",
+          "cloud_fraction_farm": 0.0,
+          "cloud_fraction_grid": 0.4222
+        }
+      ],
+      "last_date": "2026-06-03",
+      "last_clear_date": "2026-06-03",
+      "next_expected": "2026-06-13"
+    }
+  },
+  "generated_at": "2026-12-21T10:29:15+00:00",
+  "is_sample_data": false
+}

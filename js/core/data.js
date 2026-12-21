@@ -56,8 +56,11 @@ export function latestDate(manifest, src) {
   if (!s) return null;
   return s.last_date || (s.dates && s.dates.length ? s.dates[s.dates.length - 1].date : null);
 }
+// A "next reading" date only while it is still ahead (old files give dates already past: show nothing then).
+export function upcoming(d) { return d && d >= new Date().toISOString().slice(0, 10) ? d : null; }
 export function lastClearS2(manifest) {
   const s = manifest.sources.S2;
+  if (!s) return null;
   if (s.last_clear_date) return s.last_clear_date;
   const clear = (s.dates || []).filter(d => d.cloud_fraction_farm <= CLAIMS.cloud_max_farm);
   return clear.length ? clear[clear.length - 1].date : null;
