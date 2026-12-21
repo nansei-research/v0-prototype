@@ -49,7 +49,6 @@ export async function render(el, ctx) {
             <button type="button" class="fc-chip fc-chip--unsure" data-v="not_sure" aria-pressed="${pick[d] === 'not_sure'}">${esc(t('fc_not_sure'))}</button></div>
           <div class="fc-hours">${HOURS.map(h => `<button type="button" class="fc-chip" data-v="${h}" aria-pressed="${pick[d] === h}" aria-label="${esc(t('fc_h_' + h + '_long'))}">${esc(t('fc_h_' + h))}</button>`).join('')}</div>
         </div>`).join('')}</div>
-      <p class="app-hint">${esc(t('fc_hours_hint'))}</p>
       <p class="app-err" id="err" role="alert"></p>
     </div>
     <div class="ns-action-bar app-actions">

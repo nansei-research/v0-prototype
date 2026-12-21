@@ -112,7 +112,8 @@
 .fc-day { display: flex; flex-direction: column; gap: var(--ns-space-2); padding-bottom: var(--ns-space-3); border-bottom: 1px solid var(--ns-line); }
 .fc-day__head { display: flex; align-items: center; justify-content: space-between; gap: var(--ns-space-2); }
 .fc-day__date { color: var(--ns-text-muted); }
-.fc-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--ns-space-1); }
+.fc-hours { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: var(--ns-space-1); }   /* first button holds a word (No / இல்லை) */
+.fc-hours .fc-chip { padding: 0 var(--ns-space-1); }
 .fc-chip { min-height: var(--ns-tap); min-width: 0; padding: 0 var(--ns-space-2); border: 2px solid var(--ns-line-strong); border-radius: var(--ns-radius-md);
   background: var(--ns-surface); color: var(--ns-text); font: inherit; font-weight: var(--ns-weight-bold); cursor: pointer; }
 .fc-chip[aria-pressed="true"] { border-color: var(--ns-primary); background: var(--ns-primary); color: var(--ns-surface); }
