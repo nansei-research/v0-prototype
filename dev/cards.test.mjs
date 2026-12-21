@@ -1,0 +1,102 @@
+// Run: node dev/cards.test.mjs  — 21 Dec question logic: Water plot picks, crop growth stage, weak patches, watering log,
+// "Not sure" share, and how the team view scores the new answers.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const load = f => import('data:text/javascript;base64,' + fs.readFileSync(new URL('../js/' + f, import.meta.url)).toString('base64'));
+const F = await load('lib/fieldcards.js');
+const V = await load('team/validate.js');
+const CFG = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_margin: 0.05 };
+let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
+
+ok('water: driest and wettest plot, skipping plots without a reading', () => {
+  const p = F.pickWaterPlots([{ zone_id: 'A', mean: 0.5 }, { zone_id: 'B', mean: 0.1 }, { zone_id: 'C', mean: null }, { zone_id: 'D', mean: 0.9 }]);
+  assert.deepEqual(p.map(x => [x.zone_id, x.pick]), [['B', 'driest'], ['D', 'wettest']]);
+  assert.deepEqual(F.pickWaterPlots([{ zone_id: 'A', mean: 0.4 }]).map(x => x.pick), ['only']);
+  assert.deepEqual(F.pickWaterPlots([]), []);
+});
+
+ok('crop stage: young, not up, growing, established, unknown', () => {
+  const s = (pts, today) => F.plotStage(pts, '2026-11-01', today, CFG);
+  const flat = [{ date: '2026-11-03', mean: 0.15 }, { date: '2026-11-13', mean: 0.16 }, { date: '2026-11-23', mean: 0.17 }];
+  assert.equal(s(flat.slice(0, 2), '2026-11-14').stage, 'young');                  // 13 days, not risen
+  assert.equal(s(flat, '2026-11-25').stage, 'not_up');                              // 24 days, still flat
+  assert.equal(s([...flat, { date: '2026-12-03', mean: 0.30 }], '2026-12-04').stage, 'growing');
+  assert.equal(s([...flat, { date: '2026-12-03', mean: 0.30 }, { date: '2026-12-20', mean: 0.5 }], '2026-12-20').stage, 'established');
+  // one hazy low reading after a rise does not undo it (latest of the last two)
+  assert.equal(s([...flat, { date: '2026-12-03', mean: 0.30 }, { date: '2026-12-13', mean: 0.12 }], '2026-12-14').stage, 'growing');
+  // readings before sowing are ignored (the old crop or bare soil)
+  assert.equal(s([{ date: '2026-10-20', mean: 0.6 }, ...flat], '2026-11-25').stage, 'not_up');
+  assert.equal(F.plotStage(flat, '', '2026-11-25', CFG).stage, 'unknown');
+  assert.equal(s(flat, '2026-11-25').check_from, '2026-11-22');
+});
+
+ok('crop stage: which maps may show patches', () => {
+  assert.equal(F.stageAllows('young', 'green'), false);
+  assert.equal(F.stageAllows('not_up', 'green'), false);
+  assert.equal(F.stageAllows('growing', 'green'), true);
+  assert.equal(F.stageAllows('growing', 'yellow'), false);
+  assert.equal(F.stageAllows('established', 'leaf'), true);
+  assert.equal(F.stageAllows('unknown', 'yellow'), true);
+});
+
+ok('sowing date: plot property, else the farm', () => {
+  const gj = { features: [{ properties: { kind: 'farm', sown_date: '2026-10-01' } }, { properties: { kind: 'zone', zone_id: 'p1', sown: '2026-11-20' } }, { properties: { kind: 'zone', zone_id: 'p2' } }] };
+  assert.equal(F.sownOf(gj, 'p1'), '2026-11-20');
+  assert.equal(F.sownOf(gj, 'p2'), '2026-10-01');
+  assert.equal(F.sownOf(gj, null), '2026-10-01');
+});
+
+ok('patches: neighbouring weak squares, at least 2, strongest first, not in blocked squares', () => {
+  const W = 6, H = 6, values = new Float32Array(W * H).fill(0.6);
+  [[1, 1], [1, 2], [2, 1]].forEach(([r, c]) => { values[r * W + c] = 0.3; });          // 3-square patch
+  values[4 * W + 4] = 0.2;                                                                 // single square: too small
+  [[0, 5], [1, 5]].forEach(([r, c]) => { values[r * W + c] = 0.45; });                    // weaker 2-square patch
+  values[5 * W + 0] = -9999;                                                               // nodata
+  const zoneOf = Array.from({ length: W * H }, (_, i) => (i % W < 3 ? 'west' : 'east'));
+  const res = F.findPatches({ width: W, height: H, values, nodata: -9999 }, null, zoneOf, CFG);
+  assert.equal(res.patches.length, 2);
+  assert.deepEqual(res.patches[0].squares, [7, 8, 13]);
+  assert.equal(res.patches[0].zone, 'west');
+  assert.equal(res.patches[1].size, 2);
+  assert.equal(F.patchKey(res.patches[0]), '7+3');
+  const allowed = new Uint8Array(W * H).fill(1); [7, 8, 13].forEach(i => { allowed[i] = 0; });   // young plot: blocked
+  assert.equal(F.findPatches({ width: W, height: H, values, nodata: -9999 }, allowed, zoneOf, CFG).patches.length, 1);
+  // an even field has no patches
+  assert.equal(F.findPatches({ width: W, height: H, values: new Float32Array(W * H).fill(0.5), nodata: -9999 }, null, null, CFG).patches.length, 0);
+});
+
+ok('watering log: latest row per plot and day wins; old rows still read', () => {
+  const rows = [
+    { action: 'watering_log', zone: 'p1', ts: '2026-12-20T05:00:00Z', answer: 'not_sure', note: '{"when":"2026-12-19"}', farm_id: 'f01' },
+    { action: 'watering_log', zone: 'p1', ts: '2026-12-21T05:00:00Z', answer: 'watered', note: '{"when":"2026-12-19","hours":"2"}', farm_id: 'f01' },
+    { action: 'watering_log', zone: 'FARM', ts: '2026-12-10T05:00:00Z', answer: 'watered', note: '{"when":"2026-12-10T04:00:00Z","duration":"1to3h"}', farm_id: 'f01' },
+    { action: 'view', ts: '2026-12-21T05:00:00Z' }];
+  const m = F.latestDayRows(rows);
+  assert.equal(m.size, 2);
+  assert.equal(m.get(F.dayKey('f01', 'p1', '2026-12-19')).hours, '2');
+  assert.equal(m.get(F.dayKey('f01', 'FARM', '2026-12-10')).day, '2026-12-10');
+});
+
+ok('team: share of "Not sure" plot-days per farm, flag above the limit', () => {
+  const r = (farm, zone, day, answer, ts = day + 'T08:00:00Z') => ({ action: 'watering_log', farm_id: farm, zone, ts, answer, note: JSON.stringify({ when: day }) });
+  const rows = [r('f01', 'p1', '2026-12-20', 'not_sure'), r('f01', 'p2', '2026-12-20', 'not_sure'), r('f01', 'p1', '2026-12-19', 'watered'),
+    r('f02', 'p1', '2026-12-20', 'watered'), r('f02', 'p1', '2026-12-19', 'not_sure'), r('f02', 'p1', '2026-12-19', 'not_watered', '2026-12-21T09:00:00Z'),
+    r('f03', 'p1', '2026-11-01', 'not_sure')];                                             // outside the window
+  const s = F.notSureByFarm(rows, '2026-12-21', 14, 0.5);
+  assert.deepEqual(s.map(x => [x.farm_id, x.days, x.not_sure, x.flag]), [['f01', 3, 2, true], ['f02', 2, 0, false]]);
+});
+
+ok('team scoring of the new answers', () => {
+  const m = (action, answer, value_shown = '') => V.verdict({ action, answer, value_shown });
+  assert.equal(m('moisture_answer', 'yes', 'rel=drier|idx=0.140'), 'match');
+  assert.equal(m('moisture_answer', 'no', 'rel=drier|idx=0.140'), 'miss');
+  assert.equal(m('moisture_answer', 'drier', 'rel=drier|idx=0.140'), 'match');
+  assert.equal(m('moisture_answer', 'same', 'rel=drier|idx=0.140'), 'miss');
+  assert.equal(m('patch_answer', 'weaker'), 'match'); assert.equal(m('patch_answer', 'yes'), 'match');
+  assert.equal(m('patch_answer', 'same'), 'miss'); assert.equal(m('patch_answer', 'no'), 'miss');
+  assert.equal(m('emergence_answer', 'not_yet'), 'match'); assert.equal(m('emergence_answer', 'patchy'), 'match');
+  assert.equal(m('emergence_answer', 'even'), 'miss');
+  assert.ok(V.ANSWER_ACTIONS.includes('patch_answer') && V.ANSWER_ACTIONS.includes('emergence_answer'));
+});
+
+console.log(`cards: ${n} groups passed`);

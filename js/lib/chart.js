@@ -74,8 +74,8 @@ export function timeSeriesChart(container, options) {
     const vals = [];
     opts.series.forEach((se) => se.points.forEach((p) => { if (p.value !== null && p.value !== undefined && !Number.isNaN(p.value)) vals.push(p.value); }));
     let vlo = vals.length ? Math.min(...vals) : 0, vhi = vals.length ? Math.max(...vals) : 1;
-    const pad = (vhi - vlo || 1) * 0.12;
-    vlo -= pad; vhi += pad;
+    if (opts.yDomain) { [vlo, vhi] = opts.yDomain; }          // fixed y range (e.g. the 0..1 wetness index)
+    else { const pad = (vhi - vlo || 1) * 0.12; vlo -= pad; vhi += pad; }
     const yt = niceTicks(vlo, vhi, Math.max(2, Math.floor(ph / 45)));
     const lineBottom = m.t + ph - rainH; // lines live above the rain strip
     const lineH = lineBottom - m.t;

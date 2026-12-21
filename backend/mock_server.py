@@ -3,7 +3,7 @@
 
 Usage: python3 backend/mock_server.py --port 8810
 App: set APPS_SCRIPT_URL = 'http://127.0.0.1:8810/exec'
-TEAM_KEY from env var (default 'dev-key'). Demo user: 9999999999 -> u_demo / demo01.
+TEAM_KEY from env var (default 'dev-key'). Demo user: 9999999999 / password demo1234 -> u_demo / demo01.
 Store: backend/.mock_store/logs.json and photos/ (add .mock_store/ to .gitignore).
 """
 import argparse, base64, json, os, re, threading
@@ -15,8 +15,9 @@ STORE = os.path.join(HERE, '.mock_store')
 PHOTOS = os.path.join(STORE, 'photos')
 LOGS = os.path.join(STORE, 'logs.json')
 COLS = ['event_id', 'ts', 'user_id', 'farm_id', 'screen', 'action', 'zone', 'layer',
-        'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version']
-USERS = [{'phone': '9999999999', 'user_id': 'u_demo', 'farm_id': 'demo01', 'name': 'Demo', 'active': True}]
+        'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version', 'reporter']
+USERS = [{'phone': '9999999999', 'user_id': 'u_demo', 'farm_id': 'demo01', 'name': 'Demo', 'active': True, 'password': 'demo1234'}]
+FAILS = {}   # phone -> wrong passwords (no expiry in the mock)
 MAX_PHOTO = 8 * 1024 * 1024
 LOCK = threading.Lock()
 TEAM_KEY = os.environ.get('TEAM_KEY', 'dev-key')
@@ -79,13 +80,6 @@ class H(BaseHTTPRequestHandler):
             return self._send({'ok': False, 'error': 'not found'}, 404)
         p = {k: v[0] for k, v in parse_qs(u.query).items()}
         t = p.get('type')
-        if t == 'login':
-            ph = re.sub(r'\D', '', p.get('phone', ''))[-10:]
-            for us in USERS:
-                if us['phone'] == ph and us['active']:
-                    return self._send({'ok': True, 'user_id': us['user_id'],
-                                       'farm_id': us['farm_id'], 'name': us['name']})
-            return self._send({'ok': False})
         if t == 'rows':
             if p.get('key') != TEAM_KEY:
                 return self._send({'ok': False, 'error': 'forbidden'})
@@ -109,6 +103,16 @@ class H(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(n).decode('utf-8'))
         except Exception:
             return self._send({'ok': False, 'error': 'bad json'})
+        if isinstance(body, dict) and body.get('type') == 'login':
+            ph = re.sub(r'\D', '', str(body.get('phone', '')))[-10:]
+            if FAILS.get(ph, 0) >= 10:
+                return self._send({'ok': False, 'error': 'locked'})
+            for us in USERS:
+                if us['phone'] == ph and us['active'] and us.get('password') and us['password'] == body.get('password'):
+                    FAILS.pop(ph, None)
+                    return self._send({'ok': True, 'user_id': us['user_id'], 'farm_id': us['farm_id'], 'name': us['name']})
+            FAILS[ph] = FAILS.get(ph, 0) + 1
+            return self._send({'ok': False, 'error': 'locked' if FAILS[ph] >= 10 else 'wrong'})
         if not isinstance(body, dict) or body.get('type') not in ('log', 'photo'):
             return self._send({'ok': False, 'error': 'unknown type'})
         row = body.get('row')

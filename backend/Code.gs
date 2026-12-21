@@ -15,16 +15,21 @@
  *  - A single execution may run ~6 minutes; this script finishes in seconds.
  *  - The web-app URL is public (access: Anyone). Anyone who knows it can POST
  *    rows. Only type=rows and the POST actions team_reply / field_check are protected (TEAM_KEY).
- *  - Login is only a light gate: it checks the phone number is in the Users tab.
- *    No OTP is sent; the app shows a demo OTP. Do not treat it as real security.
+ *  - Login (21 Dec): POST {type:'login', phone, password}. The password is kept in
+ *    plain text in the Users tab (column `password`) until the proper backend
+ *    replaces this script; agreed with Sindhu. 10 wrong passwords lock that number
+ *    for 15 minutes (CacheService). A blank password cell = cannot log in.
+ *    Log rows are not yet tied to a login (anyone with the URL can still POST rows).
  *  - type=updates trusts the user_id in the query string (anyone who knows an id
  *    can read that user's rows). Acceptable for a pilot, not for sensitive data.
  */
 
 var LOG_COLUMNS = ['event_id', 'ts', 'user_id', 'farm_id', 'screen', 'action', 'zone',
-  'layer', 'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version'];
+  'layer', 'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version', 'reporter'];
 var TEAM_ACTIONS = ['team_reply', 'field_check'];   // POST needs the team key
-var USER_COLUMNS = ['phone', 'user_id', 'farm_id', 'name', 'role', 'active'];
+var USER_COLUMNS = ['phone', 'user_id', 'farm_id', 'name', 'role', 'active', 'password'];
+var LOGIN_MAX_FAILS = 10;          // wrong passwords before the number is locked
+var LOGIN_LOCK_SECONDS = 900;      // 15 minutes
 var MAX_NOTE = 2000;               // characters
 var MAX_FIELD = 300;               // characters for other fields
 var MAX_PHOTO_BYTES = 8 * 1024 * 1024;
@@ -37,11 +42,14 @@ function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   ensureSheet_(ss, 'Logs', LOG_COLUMNS);
   ensureSheet_(ss, 'Users', USER_COLUMNS);
+  addMissingHeaders_(ss.getSheetByName('Logs'), LOG_COLUMNS);     // 21 Dec: Logs gains `reporter`, Users gains `password`
+  addMissingHeaders_(ss.getSheetByName('Users'), USER_COLUMNS);
   // Store every Logs cell as plain text so dates like 2026-12-15 are not converted.
-  ss.getSheetByName('Logs').getRange('A:N').setNumberFormat('@');
+  ss.getSheetByName('Logs').getRange('A:O').setNumberFormat('@');
   // Keep phone numbers as text so leading digits/+ are not mangled.
   var users = ss.getSheetByName('Users');
   users.getRange('A:A').setNumberFormat('@');
+  users.getRange('G:G').setNumberFormat('@');     // passwords stay text (no 1234 -> number)
   Logger.log('Setup done. Add pilot users in the Users tab.');
 }
 
@@ -53,6 +61,12 @@ function ensureSheet_(ss, name, headers) {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+/** Writes any header in `headers` that is missing from row 1, in its column position. Existing data is untouched. */
+function addMissingHeaders_(sh, headers) {
+  var have = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0];
+  headers.forEach(function (h, i) { if (String(have[i] || '') === '') sh.getRange(1, i + 1).setValue(h).setFontWeight('bold'); });
 }
 
 function json_(obj) {
@@ -132,6 +146,7 @@ function doPost(e) {
     } catch (err) {
       return json_({ ok: false, error: 'bad json' });
     }
+    if (body && body.type === 'login') return json_(login_(body));
     if (!body || (body.type !== 'log' && body.type !== 'photo')) {
       return json_({ ok: false, error: 'unknown type' });
     }
@@ -216,7 +231,6 @@ function savePhoto_(row, body) {
 function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
-    if (p.type === 'login') return json_(login_(p));
     if (p.type === 'rows') return json_(rows_(p));
     if (p.type === 'updates') return json_(updates_(p));
     return json_({ ok: false, error: 'unknown type' });
@@ -225,20 +239,28 @@ function doGet(e) {
   }
 }
 
+/** POST body {phone, password}. Returns {ok, user_id, farm_id, name} or {ok:false, error:'wrong'|'locked'}. */
 function login_(p) {
   var phone = last10_(p.phone);
-  if (phone.length !== 10) return { ok: false };
+  if (phone.length !== 10 || !p.password) return { ok: false, error: 'wrong' };
+  var cache = CacheService.getScriptCache(), key = 'fail_' + phone;
+  var fails = Number(cache.get(key) || 0);
+  if (fails >= LOGIN_MAX_FAILS) return { ok: false, error: 'locked' };
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Users');
-  if (!sh || sh.getLastRow() < 2) return { ok: false };
-  var vals = sh.getRange(2, 1, sh.getLastRow() - 1, USER_COLUMNS.length).getValues();
+  var vals = (!sh || sh.getLastRow() < 2) ? [] : sh.getRange(2, 1, sh.getLastRow() - 1, USER_COLUMNS.length).getValues();
   for (var i = 0; i < vals.length; i++) {
-    if (last10_(vals[i][0]) === phone) {
-      var active = String(vals[i][5]).toLowerCase();
-      if (active === 'false' || active === 'no' || active === '0' || active === 'n') return { ok: false };
+    if (last10_(vals[i][0]) !== phone) continue;
+    var active = String(vals[i][5]).toLowerCase();
+    var pw = String(vals[i][6] == null ? '' : vals[i][6]);
+    if (active === 'false' || active === 'no' || active === '0' || active === 'n') break;
+    if (pw !== '' && pw === String(p.password)) {
+      cache.remove(key);
       return { ok: true, user_id: String(vals[i][1]), farm_id: String(vals[i][2]), name: String(vals[i][3]) };
     }
+    break;
   }
-  return { ok: false };
+  cache.put(key, String(fails + 1), LOGIN_LOCK_SECONDS);   // unknown number, inactive or wrong password: same answer
+  return { ok: false, error: fails + 1 >= LOGIN_MAX_FAILS ? 'locked' : 'wrong' };
 }
 
 function allRows_() {

@@ -12,6 +12,7 @@ export const LAYERS = [
   { id: 'NDVI', label: 'NDVI', note: 'greenness', src: 'S2', ramp: 'ndvi', lo: 'Less green', hi: 'Greener', d: 2 },
   { id: 'NDMI_LSWI', label: 'NDMI (= LSWI)', note: 'leaf water', src: 'S2', ramp: 'ndvi', lo: 'Drier leaves', hi: 'Wetter leaves', d: 2 },
   { id: 'NDRE', label: 'NDRE', note: 'red edge', src: 'S2', ramp: 'ndvi', lo: 'Lower', hi: 'Higher', d: 2 },
+  { id: 'CI_RE', label: 'CI red-edge', note: 'chlorophyll / yellowing', src: 'S2', ramp: 'ndvi', lo: 'Yellower', hi: 'Deeper green', d: 2 },
   { id: 'EVI', label: 'EVI', note: 'enhanced vegetation', src: 'S2', ramp: 'ndvi', lo: 'Lower', hi: 'Higher', d: 2 },
   { id: 'SAVI', label: 'SAVI', note: 'soil-adjusted', src: 'S2', ramp: 'ndvi', lo: 'Lower', hi: 'Higher', d: 2 },
   { id: 'CLOUD_MASK', label: 'Cloud mask', src: 'S2', mask: 'mask_white', maskLabel: 'Cloud (pixel = 1)', d: 2 },
@@ -64,6 +65,12 @@ async function loadFarmData() {
   X.shown = new Set(X.farm.zoneStats.areas || ['FARM']);
   X.hl = null; X.date = '';
   if (X.map) { X.map.remove(); X.map = null; X.mapReady = null; }
+  // layers this farm's files do not carry (e.g. CI_RE before the pipeline delivers it) cannot be picked
+  $('layerSel').querySelectorAll('option').forEach(o => {
+    const L = LAYER[o.value], bands = ((X.farm.manifest.sources[L.src] || {}).bands) || [];
+    o.disabled = !bands.includes(o.value);
+  });
+  if (!(((X.farm.manifest.sources[LAYER[X.layer].src] || {}).bands) || []).includes(X.layer)) { X.layer = 'NDVI'; $('layerSel').value = X.layer; }
   fillDates();
 }
 function fillDates(keep) {
@@ -178,12 +185,12 @@ function renderClaim() {
 
 // ------------------------------------------------------------ chart
 function markerRows() {
-  return X.getRows().filter(r => r.farm_id === X.farmId && (r.action === 'watering_log' || r.action === 'field_check')).map(r => {
+  return X.getRows().filter(r => r.farm_id === X.farmId && ((r.action === 'watering_log' && r.answer === 'watered') || r.action === 'field_check')).map(r => {
     const n = parseNote(r.note) || {};
     const date = String(r.action === 'watering_log' ? (n.when || r.reading_date || r.ts) : (r.reading_date || r.ts)).slice(0, 10);
     const z = zoneName(r.farm_id, r.zone) || r.zone || 'farm';
     return r.action === 'watering_log'
-      ? { date, label: `${z} watered`, color: cssVar('--ns-text') }
+      ? { date, label: `${z} watered${n.hours ? ' ' + n.hours.replace('4plus', '4+').replace('lt1', '<1') + ' h' : ''}`, color: cssVar('--ns-text') }
       : { date, label: `${z} field check`, color: cssVar('--ns-dry-text') };
   }).filter(m => /^\d{4}-\d{2}-\d{2}$/.test(m.date));
 }

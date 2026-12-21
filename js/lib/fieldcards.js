@@ -1,0 +1,134 @@
+// fieldcards.js: which questions the farmer app asks (decided in the 19-21 Dec interview). Pure functions, no imports, so
+// Node can load it in dev/cards.test.mjs. Thresholds come in as `cfg` (CROP_CHECKS / LOG_CFG in config.js).
+//  - Water: two app-picked plots per reading (driest and wettest), answered Drier / About the same / Wetter.
+//  - Crop: one patch per map (greenness, yellowing, water in leaves). A patch = at least `patch_min` neighbouring squares
+//    that stand out as weaker than the rest of the farm. Young plots get no patches; a plot that has not greened up
+//    `not_up_days` after sowing gets one "Has the crop come up?" card instead.
+//  - Log: watering per plot per day; the latest row for a plot and day wins.
+
+const DAY = 864e5;
+const ms = d => Date.parse(String(d).slice(0, 10) + 'T00:00:00Z');
+export const addDays = (d, n) => new Date(ms(d) + n * DAY).toISOString().slice(0, 10);
+const valid = (v, nodata) => v !== null && v !== undefined && Number.isFinite(v) && v !== nodata && v !== -9999;
+function pct(sorted, p) {
+  if (!sorted.length) return null;
+  const k = (sorted.length - 1) * p, lo = Math.floor(k), hi = Math.ceil(k);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (k - lo);
+}
+
+// ---------------------------------------------------------------- Water: which two plots to ask about
+// zones = [{zone_id, mean}] with mean on the 0..1 index (null = no reading). Returns up to 2: driest first, then wettest.
+export function pickWaterPlots(zones) {
+  const z = (zones || []).filter(x => Number.isFinite(x.mean)).slice().sort((a, b) => a.mean - b.mean);
+  if (!z.length) return [];
+  if (z.length === 1) return [{ ...z[0], pick: 'only' }];
+  return [{ ...z[0], pick: 'driest' }, { ...z[z.length - 1], pick: 'wettest' }];
+}
+
+// ---------------------------------------------------------------- Crop: growth stage of one plot
+// series = [{date, mean}] plot-average greenness (NDVI) on clear dates, sorted or not. sown = 'YYYY-MM-DD' or ''.
+// Returns {stage, days, base, latest, rise, check_from}:
+//   'unknown'     no sowing date: treat as established (patches on), the team should fill the sheet
+//   'young'       greenness has not risen yet and it is less than not_up_days since sowing: no patches, a "too early" note
+//   'not_up'      not risen although not_up_days have passed: ask "Has the crop come up?"
+//   'growing'     risen; greenness patches on, yellowing and leaf-water not yet (until canopy_days)
+//   'established' risen and canopy_days passed: all three maps
+// "Risen" compares with the plot's own start (the first clear reading from sowing on), not a crop curve we do not have.
+// Clouds leave gaps and haze gives odd low readings, so the latest of the last two readings is used, not a strict rise.
+export function plotStage(series, sown, today, cfg) {
+  if (!sown) return { stage: 'unknown', days: null };
+  const days = Math.round((ms(today) - ms(sown)) / DAY);
+  const pts = (series || []).filter(p => Number.isFinite(p.mean) && p.date >= sown && p.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  const check_from = addDays(sown, cfg.not_up_days);
+  if (days < 0) return { stage: 'young', days, check_from };
+  const base = pts.length ? pts[0].mean : null;
+  const latest = pts.length > 1 ? Math.max(pts[pts.length - 1].mean, pts[pts.length - 2].mean) : null;
+  const rise = base != null && latest != null ? latest - base : null;
+  const risen = rise != null && rise >= cfg.green_rise;
+  if (!risen) return { stage: days >= cfg.not_up_days && pts.length > 1 ? 'not_up' : 'young', days, base, latest, rise, check_from };
+  return { stage: days >= cfg.canopy_days ? 'established' : 'growing', days, base, latest, rise, check_from };
+}
+// Which maps may show patches for a plot at this stage.
+export function stageAllows(stage, map) {
+  if (stage === 'young' || stage === 'not_up') return false;
+  if (map === 'green') return true;
+  return stage === 'established' || stage === 'unknown';
+}
+
+// Plot rows from the farm geojson + plot sheet: sowing date per zone (zone property `sown`, else the farm's `sown_date`).
+export function sownOf(geojson, zoneId) {
+  const fs = (geojson && geojson.features) || [];
+  const z = fs.find(f => f.properties && f.properties.kind === 'zone' && f.properties.zone_id === zoneId);
+  const farm = fs.find(f => f.properties && f.properties.kind === 'farm');
+  return (z && (z.properties.sown || z.properties.sown_date)) || (farm && farm.properties.sown_date) || '';
+}
+
+// ---------------------------------------------------------------- Crop: weak patches on one map
+// layer = {width, height, values, nodata}; allowed = Uint8Array (1 = this square may be part of a patch: inside the farm and
+// in a plot old enough for this map). zoneOf = Array of zone ids per square (or null).
+// A square is "weak" when it is below the median of the allowed squares by more than max(cfg.patch_margin, half the IQR).
+// Weak squares that touch (side by side) form a patch; patches smaller than cfg.patch_min squares are dropped.
+// Returns {stats:{count, median, p25, p75}, patches:[{squares:[i...], size, mean, depth, zone}]} strongest first.
+export function findPatches(layer, allowed, zoneOf, cfg) {
+  const { width: W, height: H, values, nodata } = layer;
+  const ok = i => (!allowed || allowed[i] === 1) && valid(values[i], nodata);
+  const vals = [];
+  for (let i = 0; i < W * H; i++) if (ok(i)) vals.push(values[i]);
+  vals.sort((a, b) => a - b);
+  const stats = { count: vals.length, median: pct(vals, 0.5), p25: pct(vals, 0.25), p75: pct(vals, 0.75) };
+  if (vals.length < Math.max(4, cfg.patch_min * 2)) return { stats, patches: [] };
+  const cut = stats.median - Math.max(cfg.patch_margin, (stats.p75 - stats.p25) / 2);
+  const weak = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) if (ok(i) && values[i] < cut) weak[i] = 1;
+  const seen = new Uint8Array(W * H), patches = [];
+  for (let i = 0; i < W * H; i++) {
+    if (!weak[i] || seen[i]) continue;
+    const stack = [i], sq = []; seen[i] = 1;
+    while (stack.length) {
+      const k = stack.pop(); sq.push(k);
+      const r = Math.floor(k / W), c = k % W;
+      [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].forEach(([rr, cc]) => {
+        if (rr < 0 || cc < 0 || rr >= H || cc >= W) return;
+        const j = rr * W + cc;
+        if (weak[j] && !seen[j]) { seen[j] = 1; stack.push(j); }
+      });
+    }
+    if (sq.length < cfg.patch_min) continue;
+    const mean = sq.reduce((s, k) => s + values[k], 0) / sq.length;
+    const count = {};
+    sq.forEach(k => { const z = zoneOf ? zoneOf[k] : null; if (z) count[z] = (count[z] || 0) + 1; });
+    const zone = Object.keys(count).sort((a, b) => count[b] - count[a])[0] || null;
+    patches.push({ squares: sq.sort((a, b) => a - b), size: sq.length, mean, depth: stats.median - mean, zone });
+  }
+  patches.sort((a, b) => b.size * b.depth - a.size * a.depth);
+  return { stats, patches };
+}
+// Short id for a patch, stable for the same squares on the same date: "<first square>+<size>".
+export const patchKey = p => p ? p.squares[0] + '+' + p.size : '';
+
+// ---------------------------------------------------------------- Log: watering per plot per day
+// rows = log rows. Returns Map dayKey(farm, zone, day) -> latest row (by ts) for action watering_log with a note.when date.
+export const dayKey = (farm, zone, day) => (farm || '') + '|' + (zone || 'FARM') + '|' + day;
+export function latestDayRows(rows) {
+  const out = new Map();
+  (rows || []).filter(r => r.action === 'watering_log').forEach(r => {
+    let n = {}; try { n = JSON.parse(r.note || '{}') || {}; } catch (e) { /* old row */ }
+    const day = String(n.when || r.ts || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+    const k = dayKey(r.farm_id, r.zone, day), prev = out.get(k);
+    if (!prev || String(r.ts) >= String(prev.ts)) out.set(k, { ...r, day, hours: n.hours || n.duration || '' });
+  });
+  return out;
+}
+// Team view: share of "Not sure" plot-days per farm over the last `days` days up to `today`.
+// Returns [{farm_id, days, not_sure, share, flag}] for farms with any plot-day rows in the window.
+export function notSureByFarm(rows, today, days, flagAbove) {
+  const from = addDays(today, -days), by = {};
+  latestDayRows(rows).forEach(r => {
+    if (r.day <= from || r.day > today) return;
+    const f = by[r.farm_id] || (by[r.farm_id] = { farm_id: r.farm_id, days: 0, not_sure: 0 });
+    f.days++; if (r.answer === 'not_sure') f.not_sure++;
+  });
+  return Object.values(by).map(f => ({ ...f, share: f.days ? f.not_sure / f.days : 0, flag: f.days > 0 && f.not_sure / f.days > flagAbove }))
+    .sort((a, b) => b.share - a.share);
+}

@@ -13,7 +13,8 @@ function makeRow(p) {
   return Object.assign({
     event_id: uuid(), ts: new Date().toISOString(), user_id: s.user_id || '', farm_id: s.farm_id || '',
     screen: '', action: '', zone: '', layer: '', reading_date: '', value_shown: '', answer: '', note: '',
-    photo_url: '', app_version: APP_VERSION
+    photo_url: '', app_version: APP_VERSION,
+    reporter: s.role ? s.role + ':' + (s.name || '') : ''          // who used the app: owner or caretaker + name (21 Dec)
   }, p || {});
 }
 function appendLocal(row) {

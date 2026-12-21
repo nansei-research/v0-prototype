@@ -2,10 +2,13 @@
 import { ANSWER_ACTIONS, TARGET, buildValidation, summarise, checkText, parseNote } from './validate.js';
 import { X, layerName, zoneName } from './explore.js';
 import { esc, chip, moistChip, icon } from './ui.js';
+import { notSureByFarm } from '../lib/fieldcards.js';
+import { LOG_CFG } from '../config.js';
 
 const $ = id => document.getElementById(id);
-const TYPE = { moisture_answer: 'Moisture', claim_answer: 'Crop claim', watered_prompt_answer: 'Watered?' };
-const ANSWER = { right: 'Right', wetter: 'Wetter', drier: 'Drier', same: 'About the same', true: 'True', not_true: 'Not true', yes: 'Yes', no: 'No', watered: 'I watered', rained: 'It rained', not_sure: 'Not sure' };
+const TYPE = { moisture_answer: 'Moisture', claim_answer: 'Crop claim (old)', watered_prompt_answer: 'Watered?', patch_answer: 'Crop patch', emergence_answer: 'Crop came up?' };
+const ANSWER = { right: 'Right', wetter: 'Wetter', drier: 'Drier', same: 'About the same', true: 'True', not_true: 'Not true', yes: 'Yes', no: 'No', watered: 'I watered', rained: 'It rained', not_sure: 'Not sure',
+  weaker: 'Weaker (agrees)', stronger: 'Stronger', even: 'Yes, evenly', patchy: 'Patchy', not_yet: 'Not yet' };
 const SMALL_N = 10, FIRST_LOOK_N = 30;
 let getRows = () => [];
 
@@ -57,11 +60,20 @@ export function render() {
       <div class="tv-rate__txt">${a.match} of ${a.n} answers match ${a.n ? status(a.n, a.match) : ''}</div></div>
     <div class="tv-bar" role="img" aria-label="Match rate ${a.n ? Math.round(rate * 100) : 0} percent, target ${target} percent">
       <i class="${rate !== null && rate < TARGET ? 'tv-bar--low' : ''}" style="width:${a.n ? Math.round(rate * 100) : 0}%"></i><b style="left:${target}%"></b></div>
-    <div class="ns-caption">Target ${target}% (7 of 10). Match: moisture "Right", claim "True", watered prompt "Yes / I watered / It rained". Miss: Wetter, Drier, Not true, No. "Not sure" is not scored.</div>
+    <div class="ns-caption">Target ${target}% (7 of 10). Match: moisture plot card = the same Drier / Same / Wetter the map showed, plot tap "Yes"; crop patch "Less green / More yellow / Drier" or tap "Yes"; crop came up? "Patchy / Not yet"; watered prompt "Yes / I watered / It rained". Everything else is a miss; "Not sure" is not scored.</div>
     ${cautions.map(c => `<div class="ns-notice" role="status">${icon('info', 22)}<span>${esc(c)}</span></div>`).join('')}
     <div class="tv-scroll"><table class="tv-table"><thead><tr><th scope="col">Layer</th><th scope="col" class="n">Answers</th><th scope="col" class="n">Matches</th><th scope="col" class="n">Rate</th><th scope="col">Against 7 of 10</th></tr></thead><tbody>
     ${sm.layers.map(t => `<tr><th scope="row">${esc(layerName(t.layer))}</th><td class="n ns-num">${t.n}</td><td class="n ns-num">${t.match}</td><td class="n ns-num">${Math.round(t.match / t.n * 100)}%</td><td>${status(t.n, t.match)}</td></tr>`).join('') || '<tr><td colspan="5">No scored answers yet.</td></tr>'}
     </tbody></table></div>`;
+
+  // "Not sure" watering days per farm (21 Dec): many = ask the caretaker to fill them in
+  const today = new Date().toISOString().slice(0, 10);
+  const ns = notSureByFarm(rows.filter(r => !farm || r.farm_id === farm), today, LOG_CFG.not_sure_window_days, LOG_CFG.not_sure_flag_above);
+  $('vUnsure').innerHTML = `<h2 class="ns-h2">Watering log: "Not sure" days, last ${LOG_CFG.not_sure_window_days} days</h2>
+    <div class="tv-scroll"><table class="tv-table"><thead><tr><th scope="col">Farm</th><th scope="col" class="n">Plot-days logged</th><th scope="col" class="n">Not sure</th><th scope="col" class="n">Share</th><th scope="col">Flag</th></tr></thead><tbody>
+    ${ns.map(f => `<tr><th scope="row">${esc(f.farm_id)}</th><td class="n ns-num">${f.days}</td><td class="n ns-num">${f.not_sure}</td><td class="n ns-num">${Math.round(f.share * 100)}%</td><td>${f.flag ? chip('miss', 'Ask the caretaker to fill in', 'x') : chip('ok', 'OK', 'check')}</td></tr>`).join('') || '<tr><td colspan="5">No watering logged in this window.</td></tr>'}
+    </tbody></table></div>
+    <p class="ns-caption">One row per plot and day (the latest answer wins). Flag above ${Math.round(LOG_CFG.not_sure_flag_above * 100)}% (placeholder).</p>`;
 
   const shownItems = items.filter(i => !res || i.verdict === res);
   const head = '<tr><th scope="col">Answered</th><th scope="col">Farm</th><th scope="col">Where</th><th scope="col">Type</th><th scope="col">Layer</th><th scope="col">Reading</th><th scope="col">We showed</th><th scope="col">Farmer said</th><th scope="col">Result</th><th scope="col" class="n">Running rate</th><th scope="col">Field check (±1 day)</th></tr>';

@@ -64,3 +64,10 @@ After editing the code: Deploy, **Manage deployments**, pencil (edit) icon on th
 - **Limits:** Apps Script has daily quotas (calls, Drive writes) and a ~6 minute run limit per call; photos over ~8 MB are refused. Fine for a few farmers.
 - **Photos:** private by default. Team members need access to the Drive folder to open `photo_url` links.
 - **Local testing without Google:** `python3 backend/mock_server.py --port 8810`, set `APPS_SCRIPT_URL` to `http://127.0.0.1:8810/exec`, demo login `9999999999`, team key `dev-key` (or env `TEAM_KEY`).
+
+
+## 21 Dec: password login (redeploy needed)
+1. Paste the new `Code.gs`, run `setup()` once: it adds the `password` header (Users, column G) and `reporter` (Logs, column O) without touching data.
+2. Type a password for each pilot user in Users column G. Blank = that number cannot log in.
+3. Deploy → Manage deployments → edit → New version (keeps the same URL).
+Until this is done the app shows "The server is being updated" at login.

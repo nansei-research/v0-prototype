@@ -115,6 +115,20 @@ export function pixelRing(grid, col, row) {
   return [[x0, y0], [x0 + g.dx, y0], [x0 + g.dx, y0 - g.dy], [x0, y0 - g.dy], [x0, y0]];
 }
 
+// Outer edge of a group of squares (a crop patch) as MultiLineString coordinates: only the sides that do not touch
+// another square of the group, so the outline goes round the patch instead of drawing every square.
+export function patchOutline(grid, squares) {
+  const set = new Set(squares), W = grid.width, g = gridGeo(grid), out = [];
+  squares.forEach(i => {
+    const r = Math.floor(i / W), c = i % W, x0 = g.west + c * g.dx, y0 = g.north - r * g.dy, x1 = x0 + g.dx, y1 = y0 - g.dy;
+    if (r === 0 || !set.has(i - W)) out.push([[x0, y0], [x1, y0]]);
+    if (!set.has(i + W)) out.push([[x0, y1], [x1, y1]]);
+    if (c === 0 || !set.has(i - 1)) out.push([[x0, y0], [x0, y1]]);
+    if (c === W - 1 || !set.has(i + 1)) out.push([[x1, y0], [x1, y1]]);
+  });
+  return out;
+}
+
 // ---------------------------------------------------------------- colours
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * f));
@@ -203,6 +217,32 @@ export function buildGreenness(layer, alpha = PIXEL_ALPHA) {
   layer.classOf = v => greenClass(v, stats);
   return { rgba, stats };
 }
+// Same as buildGreenness but for any of the three crop maps (21 Dec): colour stops (hex) low -> high, and an optional mask
+// (1 = paint; 0 = leave blank, e.g. plots too young for the yellowing and leaf-water maps). Scale = p5..p95 of painted squares.
+export function buildRelative(layer, stops, mask = null, alpha = PIXEL_ALPHA) {
+  const ok = i => (!layer.inside || layer.inside[i]) && (!mask || mask[i] === 1) && isValid(layer.values[i], layer.nodata);
+  const vals = [];
+  for (let i = 0; i < layer.width * layer.height; i++) if (ok(i)) vals.push(layer.values[i]);
+  vals.sort((a, b) => a - b);
+  const stats = { count: vals.length, p5: percentile(vals, 0.05), p25: percentile(vals, 0.25), median: percentile(vals, 0.5), p75: percentile(vals, 0.75), p95: percentile(vals, 0.95) };
+  const rgba = new Uint8ClampedArray(layer.width * layer.height * 4);
+  if (vals.length) {
+    const span = stats.p95 - stats.p5;
+    for (let i = 0; i < layer.width * layer.height; i++) {
+      if (!ok(i)) continue;
+      const c = ramp(stops, span > 1e-9 ? (layer.values[i] - stats.p5) / span : 0.5);
+      rgba[i * 4] = c[0]; rgba[i * 4 + 1] = c[1]; rgba[i * 4 + 2] = c[2]; rgba[i * 4 + 3] = alpha;
+    }
+  }
+  layer.classOf = v => greenClass(v, stats);
+  return { rgba, stats, ok };
+}
+// Colour of one value on the same p5..p95 scale (plot pictures).
+export function relativeColor(v, stats, stops) {
+  if (!stats || !stats.count || !Number.isFinite(v)) return null;
+  const span = stats.p95 - stats.p5;
+  return ramp(stops, span > 1e-9 ? (v - stats.p5) / span : 0.5);
+}
 // 'less' | 'avg' | 'more' relative to the farm's own pixels (bottom / middle half / top quarter-ish split on p25 and p75).
 export function greenClass(v, stats) {
   if (!stats || stats.count === 0 || !Number.isFinite(v)) return null;
@@ -245,16 +285,45 @@ export function summarise(res) {
 }
 
 // ---------------------------------------------------------------- moisture heat map (farmer app, decided 19 Dec)
-// Shows the real value in m3/m3 on a continuous drier -> wetter ramp. No Dry / OK / Wet classes.
-// The colour range is stretched to the farm's own spread (min..max) so differences inside a small farm show, but never
-// narrower than HEAT_MIN_SPAN so sensor noise is not blown up into fake contrast.
-export const HEAT_MIN_SPAN = 0.08;   // m3/m3: narrowest colour range
-export const HEAT_EVEN = 0.03;       // m3/m3: p95 - p5 below this = "about even across the farm" (placeholder, tune with Kamal)
-export const HEAT_SAME = 0.02;       // m3/m3: a spot within this of the farm median counts as "about the same" (at least)
+// The satellite output is a backscatter-based index, not calibrated soil moisture (no m3/m3 until it is calibrated
+// against field readings). The farmer app shows a unitless WETNESS INDEX 0..1 on a continuous drier -> wetter ramp:
+// 0 = the driest value on this farm in the last 30 days of readings, 1 = the wettest. The same scale is used for the map,
+// the plots and the 30-day line, so colours and numbers can be compared across dates. No Dry / OK / Wet classes.
+export const INDEX_DAYS = 30;        // window that fixes the 0..1 scale
+export const HEAT_EVEN = 0.10;       // index: p95 - p5 below this = "about even across the farm" (placeholder, tune with Kamal)
+export const HEAT_SAME = 0.07;       // index: a spot within this of the farm median counts as "about the same" (at least)
 const HEAT_FALLBACK = ['#9A6428', '#D8BDA2', '#EDE1D1', '#A8C9DB', '#3673A1'];
 const HEAT_TOKENS = ['--ns-data-dry-2', '--ns-data-dry-1', '--ns-data-green-1', '--ns-data-wet-1', '--ns-data-wet-2'];
 export function heatStops() { return HEAT_TOKENS.map((n, i) => token(n) || HEAT_FALLBACK[i]); }
 export function heatColor(f) { return ramp(heatStops(), f); }
+
+const addDaysIso = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+// Index scale {lo, hi} in raw units from the farm's readings in the INDEX_DAYS before `date` (plus the reading just before
+// that window, which the 30-day line also draws). zoneStats = farm.zoneStats; uses the FARM min / max of each reading.
+export function indexScale(zoneStats, date, layer = 'SOIL_MOISTURE', days = INDEX_DAYS) {
+  const st = (zoneStats && zoneStats.stats) || {}, from = addDaysIso(date, -days);
+  const dates = Object.keys(st).sort().filter(d => d <= date && st[d][layer] && st[d][layer].FARM && Number.isFinite(st[d][layer].FARM.min));
+  const i = dates.findIndex(d => d >= from);
+  const use = i < 0 ? dates.slice(-1) : dates.slice(Math.max(0, i - 1));
+  if (!use.length) return null;
+  let lo = Math.min(...use.map(d => st[d][layer].FARM.min)), hi = Math.max(...use.map(d => st[d][layer].FARM.max));
+  if (!(hi - lo > 1e-9)) { lo -= 0.5; hi += 0.5; }   // flat history: put it in the middle
+  return { lo, hi };
+}
+// Raw value -> index 0..1 (clamped). null for missing values.
+export function toIndex(v, scale) {
+  if (!scale || !Number.isFinite(v)) return null;
+  return Math.min(1, Math.max(0, (v - scale.lo) / (scale.hi - scale.lo)));
+}
+// Copy of a band layer with values turned into the index (nodata kept). raw values stay in .raw.
+export function indexLayer(layer, scale) {
+  const values = new Float32Array(layer.values.length);
+  for (let i = 0; i < values.length; i++) {
+    const v = layer.values[i];
+    values[i] = isValid(v, layer.nodata) ? toIndex(v, scale) : (layer.nodata != null ? layer.nodata : DEFAULT_NODATA);
+  }
+  return { ...layer, values, raw: layer.values, scale };
+}
 
 // Sorted valid values inside the farm -> {count, min, max, mean, p5, p25, median, p75, p95}.
 export function heatStats(layer) {
@@ -268,15 +337,6 @@ export function heatStats(layer) {
   return { count: vals.length, min: vals[0], max: vals[vals.length - 1], mean: vals.reduce((s, v) => s + v, 0) / vals.length,
     p5: percentile(vals, 0.05), p25: percentile(vals, 0.25), median: percentile(vals, 0.5), p75: percentile(vals, 0.75), p95: percentile(vals, 0.95) };
 }
-// Colour range {lo, hi} in m3/m3, rounded outwards to 0.01: the farm's own min..max (so the legend matches the
-// range sentence), widened to minSpan when the farm is nearly even.
-export function heatRange(stats, minSpan = HEAT_MIN_SPAN) {
-  if (!stats || !stats.count) return null;
-  let lo = stats.min, hi = stats.max;
-  if (hi - lo < minSpan) { const mid = (lo + hi) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
-  lo = Math.max(0, Math.floor(lo * 100 + 1e-9) / 100); hi = Math.ceil(hi * 100 - 1e-9) / 100;
-  return { lo, hi };
-}
 // A spot compared with the rest of the farm: 'drier' | 'same' | 'wetter'.
 export function relativeOf(v, stats) {
   if (!stats || !stats.count || !Number.isFinite(v)) return null;
@@ -285,13 +345,13 @@ export function relativeOf(v, stats) {
   if (v > stats.median + d) return 'wetter';
   return 'same';
 }
-// Paints the heat map. Returns {rgba, stats, range, even, dryDir, wetDir}; dryDir / wetDir = where the driest and
-// wettest quarter of the farm sit (n/ne/.../nw, or null when they sit in the middle).
+// Paints the heat map from an INDEX layer (values 0..1, see indexLayer). Returns {rgba, stats, even, dryDir, wetDir};
+// dryDir / wetDir = where the driest and wettest quarter of the farm sit (n/ne/.../nw, or null when in the middle).
 export function buildMoistureHeat(layer, alpha = PIXEL_ALPHA) {
-  const stats = heatStats(layer), range = heatRange(stats);
+  const stats = heatStats(layer);
   const n = layer.width * layer.height, rgba = new Uint8ClampedArray(n * 4);
   layer.classOf = v => relativeOf(v, stats);
-  if (!stats.count) return { rgba, stats, range: null, even: null, dryDir: null, wetDir: null };
+  if (!stats.count) return { rgba, stats, even: null, dryDir: null, wetDir: null };
   const acc = { dry: [0, 0, 0], wet: [0, 0, 0] };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   for (let r = 0; r < layer.height; r++) for (let c = 0; c < layer.width; c++) {
@@ -299,7 +359,7 @@ export function buildMoistureHeat(layer, alpha = PIXEL_ALPHA) {
     if (layer.inside && !layer.inside[i]) continue;
     const v = layer.values[i];
     if (!isValid(v, layer.nodata)) continue;
-    const col = heatColor((v - range.lo) / (range.hi - range.lo));
+    const col = heatColor(v);
     rgba[i * 4] = col[0]; rgba[i * 4 + 1] = col[1]; rgba[i * 4 + 2] = col[2]; rgba[i * 4 + 3] = alpha;
     const [x, y] = pixelCenter(layer, c, r);
     if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
@@ -309,12 +369,12 @@ export function buildMoistureHeat(layer, alpha = PIXEL_ALPHA) {
   const center = { lon: (x0 + x1) / 2, lat: (y0 + y1) / 2 }, half = { x: Math.max((x1 - x0) / 2, 1e-12), y: Math.max((y1 - y0) / 2, 1e-12) };
   const cen = a => (a[2] ? { lon: a[0] / a[2], lat: a[1] / a[2] } : null);
   const even = stats.p95 - stats.p5 < HEAT_EVEN;
-  return { rgba, stats, range, even,
+  return { rgba, stats, even,
     dryDir: even ? null : directionOf(cen(acc.dry), center, half),
     wetDir: even ? null : directionOf(cen(acc.wet), center, half) };
 }
-// m3/m3 with two decimals.
-export const fmtM3 = v => (Number.isFinite(v) ? v.toFixed(2) : '');
+// Index with two decimals.
+export const fmtIdx = v => (Number.isFinite(v) ? v.toFixed(2) : '');
 
 // ---------------------------------------------------------------- browser only
 // Paints the pixels as crisp squares. With clip = {grid, polys} the squares are scaled up (nearest-neighbour) and cut
@@ -403,11 +463,14 @@ export async function moistureLayer(farm, date, bands, alpha = PIXEL_ALPHA) {
   const res = buildMoisture(layer, bands, alpha);
   return { layer, res, url: toDataURL(res.rgba, layer.width, layer.height, { grid: layer, polys: farmPolygons(farm.geojson) }), summary: summarise(res) };
 }
-// Soil-moisture heat map for setPixelOverlay: {layer, heat, url}. heat = buildMoistureHeat() result.
+// Soil-moisture heat map for setPixelOverlay: {layer, heat, scale, url}. layer values are the 0..1 index (raw in layer.raw);
+// heat = buildMoistureHeat() result; scale = indexScale() for turning zone / farm means into the same index.
 export async function heatLayer(farm, date, alpha = PIXEL_ALPHA) {
-  const layer = await loadBand(farm, 'S1', date, 'SOIL_MOISTURE');
+  const scale = indexScale(farm.zoneStats, date);
+  if (!scale) throw new Error('no soil readings to scale the index');
+  const layer = indexLayer(await loadBand(farm, 'S1', date, 'SOIL_MOISTURE'), scale);
   const heat = buildMoistureHeat(layer, alpha);
-  return { layer, heat, url: toDataURL(heat.rgba, layer.width, layer.height, { grid: layer, polys: farmPolygons(farm.geojson) }) };
+  return { layer, heat, scale, url: toDataURL(heat.rgba, layer.width, layer.height, { grid: layer, polys: farmPolygons(farm.geojson) }) };
 }
 // Greenness (NDVI, relative inside the farm) for a clear S2 date: {layer, stats, url}.
 export async function greenLayer(farm, date, alpha = PIXEL_ALPHA) {

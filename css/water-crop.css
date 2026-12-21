@@ -9,7 +9,7 @@
 .wc-maperr { position: absolute; inset: auto var(--ns-space-3) var(--ns-space-3); }
 
 /* Bubble for a tapped square: sits inside the map, away from the tapped side */
-.wc-spot { position: absolute; left: var(--ns-space-2); right: var(--ns-space-2); bottom: var(--ns-space-2); z-index: 2;
+.wc-spot { position: absolute; left: var(--ns-space-2); right: var(--ns-space-2); bottom: var(--ns-space-2); z-index: 3;
   display: flex; flex-direction: column; gap: var(--ns-space-2); padding: var(--ns-space-3);
   background: var(--ns-surface); border-radius: var(--ns-radius-md); box-shadow: var(--ns-shadow); }
 .wc-spot.is-top { bottom: auto; top: var(--ns-space-2); }
@@ -77,18 +77,55 @@
 /* Narrow phones and Tamil: let the answer buttons shrink instead of overflowing */
 .wc-spot .ns-choice, .wc-zone .ns-choice, .wc-prompt .ns-choice, .wc-claim .ns-choice, .wc-why .ns-choice { min-width: 0; padding-inline: var(--ns-space-1); text-align: center; line-height: var(--ns-leading-tight); }
 .wc-spot .ns-choice span, .wc-zone .ns-choice span, .wc-prompt .ns-choice span, .wc-claim .ns-choice span, .wc-why .ns-choice span { overflow-wrap: anywhere; }
-/* Crop claim: True and Not true side by side, Send photo as a full-width row below */
-.wc-claim .ns-choice:nth-child(3) { grid-column: 1 / -1; flex-direction: row; min-height: var(--ns-tap); gap: var(--ns-space-2); }
-.wc-claim .ns-choice:nth-child(3) svg { width: 24px; height: 24px; }
 
-/* Moisture heat map (19 Dec): m3/m3 values on a drier -> wetter ramp */
-.wc-sumblock { display: flex; flex-direction: column; gap: var(--ns-space-1); }
-.wc-range { margin: 0; color: var(--ns-text-2); font-size: var(--ns-text-sm); }
+/* Wetness heat map (19 Dec): 0..1 index on a drier -> wetter ramp, no units */
 .wc-heatlegend { display: flex; flex-direction: column; gap: var(--ns-space-1); }
 .wc-heatlegend__bar { height: 14px; border-radius: var(--ns-radius-pill); border: 1px solid var(--ns-line-strong); }
-.wc-heatlegend__nums, .wc-heatlegend__words { display: flex; justify-content: space-between; gap: var(--ns-space-2); font-size: var(--ns-text-sm); }
-.wc-heatlegend__nums { font-weight: var(--ns-weight-bold); color: var(--ns-text); }
-.wc-heatlegend__words { color: var(--ns-text-muted); }
+.wc-heatlegend__words { display: flex; justify-content: space-between; gap: var(--ns-space-2); font-size: var(--ns-text-sm); color: var(--ns-text-muted); }
+.wc-heatlegend__words b { color: var(--ns-text); }
 .wc-heatlegend .wc-sw { width: 14px; height: 14px; margin: 0 4px 0 0; }
 .wc-rel { margin: 0; color: var(--ns-text-2); }
-.wc-zone__val { display: inline-flex; align-items: center; gap: var(--ns-space-2); font-weight: var(--ns-weight-bold); }
+.wc-zone__val { display: inline-flex; align-items: center; gap: var(--ns-space-2); font-weight: var(--ns-weight-bold); font-size: var(--ns-text-lg); }
+
+/* Plots are shown, not named: a picture of the farm with the plot highlighted, the rest grey */
+.wc-plotrow { display: flex; align-items: center; gap: var(--ns-space-3); }
+.wc-plotrow p { margin: 0; }
+.wc-plotpic { flex: none; width: 104px; height: auto; max-height: 120px; }
+.wc-zone__info { display: flex; flex-direction: column; gap: var(--ns-space-1); min-width: 0; }
+
+/* Scale bar on the maps (replaces "each square is 20 m" text) */
+.wc-map .maplibregl-ctrl-scale { font-size: var(--ns-text-xs); background: var(--ns-surface); border-color: var(--ns-text); }
+
+/* 21 Dec: watering log (plot pictures as tabs, 4 day rows with hour chips) */
+.fc-plottabs { display: flex; gap: var(--ns-space-2); overflow-x: auto; padding-bottom: var(--ns-space-1); }
+.fc-plottab { position: relative; flex: none; display: grid; place-items: center; min-width: var(--ns-tap); min-height: var(--ns-tap); padding: var(--ns-space-1);
+  background: var(--ns-surface); border: 2px solid var(--ns-line); border-radius: var(--ns-radius-md); cursor: pointer; }
+.fc-plottab[aria-selected="true"] { border-color: var(--ns-primary); background: var(--ns-surface-sage); }
+.fc-plottab__pic { width: 64px; max-height: 72px; }
+.fc-tick { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ns-primary); color: var(--ns-surface); }
+.fc-tick svg { width: 16px; height: 16px; }
+.fc-bigpic { display: flex; justify-content: center; }
+.fc-bigpic__svg { width: auto; max-width: 60%; max-height: 120px; }
+.fc-hourshead { margin: 0; font-weight: var(--ns-weight-bold); }
+.fc-days { display: flex; flex-direction: column; gap: var(--ns-space-3); }
+.fc-day { display: flex; flex-direction: column; gap: var(--ns-space-2); padding-bottom: var(--ns-space-3); border-bottom: 1px solid var(--ns-line); }
+.fc-day__head { display: flex; align-items: center; justify-content: space-between; gap: var(--ns-space-2); }
+.fc-day__date { color: var(--ns-text-muted); }
+.fc-hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--ns-space-1); }
+.fc-chip { min-height: var(--ns-tap); min-width: 0; padding: 0 var(--ns-space-2); border: 2px solid var(--ns-line-strong); border-radius: var(--ns-radius-md);
+  background: var(--ns-surface); color: var(--ns-text); font: inherit; font-weight: var(--ns-weight-bold); cursor: pointer; }
+.fc-chip[aria-pressed="true"] { border-color: var(--ns-primary); background: var(--ns-primary); color: var(--ns-surface); }
+.fc-chip--unsure { flex: none; font-weight: var(--ns-weight-medium); }
+.fc-chip--unsure[aria-pressed="true"] { border-color: var(--ns-notice-text); background: var(--ns-notice-bg); color: var(--ns-notice-text); }
+.fc-chip:focus-visible, .fc-plottab:focus-visible, .fc-tab:focus-visible { outline: 3px solid var(--ns-focus-ring); outline-offset: 2px; }
+
+/* 21 Dec: crop maps as tabs */
+.fc-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ns-space-1); padding: var(--ns-space-1);
+  background: var(--ns-surface-sunken); border-radius: var(--ns-radius-md); }
+.fc-tab { min-height: var(--ns-tap); padding: 0 var(--ns-space-1); border: 0; border-radius: var(--ns-radius-sm); background: transparent;
+  color: var(--ns-text-2); font: inherit; font-weight: var(--ns-weight-bold); line-height: var(--ns-leading-tight); cursor: pointer; overflow-wrap: anywhere; }
+.fc-tab[aria-selected="true"] { background: var(--ns-surface); color: var(--ns-text); box-shadow: var(--ns-shadow); }
+.fc-young { display: flex; flex-direction: column; gap: var(--ns-space-3); }
+.fc-young .wc-plotpic { width: 72px; }
+.wc-claim .wc-plotrow .wc-claim__text { flex: 1; }

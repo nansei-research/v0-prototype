@@ -66,6 +66,8 @@ export function createMap(container, { bbox, interactive = true } = {}) {
     let map;
     try { map = new maplibregl.Map(opts); } catch (e) { reject(e); return; }
     if (interactive) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    // scale bar on the map instead of "each square is 20 m" text (19 Dec)
+    if (interactive && maplibregl.ScaleControl) map.addControl(new maplibregl.ScaleControl({ maxWidth: 90, unit: 'metric' }), 'bottom-left');
     map._nanseiBbox = bbox || null;
     // start the credit collapsed to a small (i) button; tapping it shows the text
     const collapseAttrib = () => el.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact-show')
@@ -295,4 +297,25 @@ export function setSpot(map, ring) {
 // Re-add the spot layers on top after addFarm() rebuilt the stack.
 export function raiseSpot(map) {
   ['nf-spot-halo', 'nf-spot-line'].forEach(id => { if (map.getLayer(id)) map.moveLayer(id); });
+}
+// Highlight one plot after addFarm() (21 Dec: tapping a plot selects the whole plot). null clears it.
+export function highlightZone(map, zoneId) {
+  const f = ['all', ['==', ['get', 'kind'], 'zone'], ['==', ['get', 'zone_id'], zoneId || '__none__']];
+  ['nf-zone-hl-halo', 'nf-zone-hl'].forEach(id => { if (map.getLayer(id)) { map.setFilter(id, f); map.moveLayer(id); } });
+}
+// Outline crop patches. lines = array of MultiLineString coordinates (pixels.patchOutline); [] clears.
+export function setPatches(map, lines) {
+  const data = { type: 'FeatureCollection', features: (lines || []).map(l => ({ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: l } })) };
+  const src = map.getSource('nf-patch');
+  if (src) { src.setData(data); return; }
+  map.addSource('nf-patch', { type: 'geojson', data });
+  map.addLayer({ id: 'nf-patch-halo', type: 'line', source: 'nf-patch', paint: { 'line-color': HALO(), 'line-width': 4.5, 'line-opacity': 0.6 } });
+  map.addLayer({ id: 'nf-patch-line', type: 'line', source: 'nf-patch', paint: { 'line-color': HIGHLIGHT(), 'line-width': 2.5 } });
+}
+export function raisePatches(map) { ['nf-patch-halo', 'nf-patch-line'].forEach(id => { if (map.getLayer(id)) map.moveLayer(id); }); }
+// Make plot lines easy to see and tap (21 Dec: plots are tapped on Water and compared on Crop).
+export function clearPlotLines(map) {
+  if (!map.getLayer('nf-zone-line')) return;
+  map.setPaintProperty('nf-zone-line', 'line-opacity', 0.9);
+  map.setPaintProperty('nf-zone-line', 'line-width', 2);
 }

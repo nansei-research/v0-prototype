@@ -1,7 +1,7 @@
 // Prototype configuration. Empty APPS_SCRIPT_URL = demo mode (logs stay in this browser).
 export const APP_VERSION = '0.1.0';
 export const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVuico49uXW3wV5-O30LlVrjVd3waWHmEp-0CT6zyQqh5qVaOi4qD_YCbIAPkEr_4m/exec';   // live backend; '' = demo mode
-export const DEMO = { phone: '9999999999', otp: '1234', user_id: 'u_demo', farm_id: 'demo01' };
+export const DEMO = { phone: '9999999999', password: 'demo1234', user_id: 'u_demo', farm_id: 'demo01' };
 export const REPLY_PROMISE = {
   en: 'Kamal will reply within 24 hours',
   ta: 'கமல் 24 மணி நேரத்துக்குள் பதில் சொல்வார்'   // machine-drafted, needs native review
@@ -15,3 +15,10 @@ export const HEADLINE_DELTA = 0.04;
 // Weather: provider for daily rain where the farm has no weather_daily.csv rows. Open-Meteo free tier = non-commercial only
 // (check terms before any paid use). File rows always win over provider rows. pastDays max 92.
 export const WEATHER = { provider: 'open-meteo', pastDays: 92, forecastDays: 7, cacheMinutes: 180, timeoutMs: 8000, retries: 1, coordDecimals: 2 };
+// Crop checks (21 Dec interview). PLACEHOLDERS until Kamal sets them per crop. Greenness = NDVI plot average.
+//  green_rise: NDVI rise over the plot's own first reading after sowing that counts as "greened up";
+//  not_up_days: ask "Has the crop come up?" when not risen by then; canopy_days: yellowing and leaf-water maps start;
+//  patch_min: squares (10 m greenness, 20 m red-edge / leaf water) a patch needs; patch_margin: index units below the median.
+export const CROP_CHECKS = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_margin: 0.05 };
+// Watering log: days shown, and the team-view flag when more than this share of plot-days are "Not sure" (placeholder).
+export const LOG_CFG = { days_shown: 4, not_sure_window_days: 14, not_sure_flag_above: 0.5 };

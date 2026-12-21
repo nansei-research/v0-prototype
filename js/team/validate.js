@@ -1,15 +1,22 @@
 // Validation logic: farmer answers vs value shown, with field-check lookup. Pure functions.
 export const TARGET = 0.7;
-export const ANSWER_ACTIONS = ['moisture_answer', 'claim_answer', 'watered_prompt_answer'];
+export const ANSWER_ACTIONS = ['moisture_answer', 'claim_answer', 'watered_prompt_answer', 'patch_answer', 'emergence_answer'];
 
 export function verdict(r) {
   if (r.action === 'moisture_answer') {
     // since 19 Dec the farmer app asks "drier / about the same / wetter than the rest of your farm?" and logs
-    // value_shown = "rel=<what the map showed>|<m3/m3>": a match when the farmer's answer equals what the map showed.
+    // value_shown = "rel=<what the map showed>|idx=<0..1 wetness index>" (19 Dec rows before the index change: "|<m3/m3>"):
+    // a match when the farmer's answer equals what the map showed.
     const m = /^rel=(drier|same|wetter)\b/.exec(String(r.value_shown || ''));
+    // 21 Dec: tapping a plot on the map asks "Does this look right?" -> yes = match, no = miss.
+    if (m && (r.answer === 'yes' || r.answer === 'no')) return r.answer === 'yes' ? 'match' : 'miss';
     if (m) return ['drier', 'same', 'wetter'].includes(r.answer) ? (r.answer === m[1] ? 'match' : 'miss') : null;
     return r.answer === 'right' ? 'match' : (r.answer === 'wetter' || r.answer === 'drier') ? 'miss' : null;   // older rows
   }
+  // 21 Dec crop maps: we showed a weaker patch. Card answers weaker / same / stronger, map taps yes / no.
+  if (r.action === 'patch_answer') return ['weaker', 'yes'].includes(r.answer) ? 'match' : ['same', 'stronger', 'no'].includes(r.answer) ? 'miss' : null;
+  // We asked because greenness had not risen: "Patchy" or "Not yet" agrees, "Yes, evenly" does not.
+  if (r.action === 'emergence_answer') return ['patchy', 'not_yet'].includes(r.answer) ? 'match' : r.answer === 'even' ? 'miss' : null;
   if (r.action === 'claim_answer') return r.answer === 'true' ? 'match' : r.answer === 'not_true' ? 'miss' : null;
   // yes / watered / rained = the radar saw real wetting (match); no = it didn't happen (miss); not_sure = not scored.
   if (r.action === 'watered_prompt_answer') return ['yes', 'watered', 'rained'].includes(r.answer) ? 'match' : r.answer === 'no' ? 'miss' : null;

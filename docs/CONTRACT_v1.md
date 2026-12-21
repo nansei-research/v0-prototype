@@ -68,8 +68,8 @@ Do not edit files you don't own. If you need something from another owner's modu
 Demo farm id: `demo01`. `data/farms.json` = `[{"farm_id":"demo01","name":"Demo Farm 1","crop":"groundnut","path":"data/farms/demo01/"}]`.
 
 ### RAW (what Ragul's pipeline will deliver; `make_sample_data.py` fakes these)
-- `rasters/S2_indices_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands in order NDVI, NDMI_LSWI, NDRE, EVI, SAVI, CLOUD_MASK (band descriptions set). ~10 m pixels. Cloudy pixels: index bands = nodata, CLOUD_MASK = 1.
-- `rasters/S1_radar_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands SOIL_MOISTURE (m³/m³), VH_dB, STANDING_WATER (0/1). ~20 m pixels.
+- `rasters/S2_indices_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands in order NDVI, NDMI_LSWI, NDRE, EVI, SAVI, CLOUD_MASK (band descriptions set), optionally CI_RE (chlorophyll index red-edge, B7/B5 − 1) as a 7th band from 21 Dec; the app reads bands by description and uses NDRE for the yellowing map until CI_RE arrives. ~10 m pixels. Cloudy pixels: index bands = nodata, CLOUD_MASK = 1.
+- `rasters/S1_radar_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands SOIL_MOISTURE (backscatter-based index, uncalibrated; the farmer app shows it as a 0–1 wetness index, 19 Dec), VH_dB, STANDING_WATER (0/1). ~20 m pixels.
 - `farm_demo01.geojson`: FeatureCollection. Each feature has `properties.kind`:
   - `"farm"`: `farm_id, name, crop, sown_date, acres`
   - `"zone"`: `farm_id, zone_id` (`Z1`,`Z2`,`Z3`), `zone_name` (`North-East`, `South`, `West`)
@@ -187,3 +187,9 @@ S2 dates: every 10 days counting back from 2026-12-17 (8 dates, first 2026-10-08
 2. **Z3 West watered 2026-12-01 with no rain 2026-11-25..2026-12-03** → S1 2026-12-03 moisture jump ≥ 0.08 in Z3 only → "Looks like West was watered" prompt.
 3. **Paddy neighbour flooded through October**: LSWI > NDVI, VH < −22 dB, STANDING_WATER = 1 on Oct S1 dates.
 4. **Clouds**: 2026-11-17 fully cloudy; 2026-10-28 partly cloudy (<50% over farm); 2026-12-17 (latest) partly cloudy with >50% over the farm → "No clear image this week. Last clear view: 7 Dec."
+
+
+## 21 Dec additions
+- **Farm GeoJSON from KML:** `tools/kml_to_farm.py`. Zone features may carry `crop`, `sown` (YYYY-MM-DD), `water`, `sheet_from` from the plot sheet (`farm_id, plot, crop, sown, water, from`; the row in force = latest `from`). Ponds are holes in the farm and plots. `zone_id` = the plot name in lower case with dashes (`plot 1` → `plot-1`).
+- **Logs:** new column `reporter` (`owner:<name>` / `caretaker:<name>`) at the end. New actions: `patch_answer` (layer = band, value_shown `map=<green|yellow|leaf>|rel=weaker|idx=..|median=..|n=<squares>`, answer `weaker|same|stronger|yes|no`, note `{kind: card|tap, patch}`), `emergence_answer` (answer `even|patchy|not_yet`), `map_tab`. `moisture_answer` may now be `yes|no` (plot tap, note `{"tap":true}`) or drier/same/wetter on a plot card (note `{"card":"driest|wettest|only"}`). `watering_log`: one row per plot and day, `reading_date` = the day, answer `watered|not_watered|not_sure`, note `{when, hours: lt1|1|2|3|4plus}`; the latest row for a farm, plot and day wins.
+- **Login:** POST `{type:'login', phone, password}` → `{ok, user_id, farm_id, name}` or `{ok:false, error:'wrong'|'locked'}`. Users tab gains a `password` column (plain text until the proper backend). The GET `type=login` route is removed.
