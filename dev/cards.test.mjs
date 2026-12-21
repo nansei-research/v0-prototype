@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const load = f => import('data:text/javascript;base64,' + fs.readFileSync(new URL('../js/' + f, import.meta.url)).toString('base64'));
 const F = await load('lib/fieldcards.js');
 const V = await load('team/validate.js');
-const CFG = { green_rise: 0.08, not_up_days: 21, canopy_days: 45, patch_min: 2, patch_share: 0.10 };
+const CFG = { green_rise: 0.08, not_up_days: 21, canopy_ndvi: 0.4, patch_min: 2, patch_share: 0.10 };
 let n = 0; const ok = (name, fn) => { fn(); n++; console.log('ok', name); };
 
 ok('water: driest and wettest plot, skipping plots without a reading', () => {
@@ -22,6 +22,9 @@ ok('crop stage: young, not up, growing, established, unknown', () => {
   assert.equal(s(flat, '2026-11-25').stage, 'not_up');                              // 24 days, still flat
   assert.equal(s([...flat, { date: '2026-12-03', mean: 0.30 }], '2026-12-04').stage, 'growing');
   assert.equal(s([...flat, { date: '2026-12-03', mean: 0.30 }, { date: '2026-12-20', mean: 0.5 }], '2026-12-20').stage, 'established');
+  // canopy, not days: a fast crop that covers the ground in 3 weeks is established, a slow one at 60 days is not
+  assert.equal(s([...flat.slice(0, 2), { date: '2026-11-22', mean: 0.45 }], '2026-11-22').stage, 'established');
+  assert.equal(s([...flat, { date: '2026-12-31', mean: 0.30 }], '2026-12-31').stage, 'growing');
   // one hazy low reading after a rise does not undo it (latest of the last two)
   assert.equal(s([...flat, { date: '2026-12-03', mean: 0.30 }, { date: '2026-12-13', mean: 0.12 }], '2026-12-14').stage, 'growing');
   // readings before sowing are ignored (the old crop or bare soil)
@@ -31,12 +34,14 @@ ok('crop stage: young, not up, growing, established, unknown', () => {
 });
 
 ok('crop stage: which maps may show patches', () => {
-  assert.equal(F.stageAllows('young', 'green'), false);
-  assert.equal(F.stageAllows('not_up', 'green'), false);
-  assert.equal(F.stageAllows('growing', 'green'), true);
-  assert.equal(F.stageAllows('growing', 'yellow'), false);
-  assert.equal(F.stageAllows('established', 'leaf'), true);
-  assert.equal(F.stageAllows('unknown', 'yellow'), true);
+  assert.equal(F.stageAllows({ stage: 'young' }, 'green'), false);
+  assert.equal(F.stageAllows({ stage: 'not_up' }, 'green'), false);
+  assert.equal(F.stageAllows({ stage: 'growing', canopy: false }, 'green'), true);
+  assert.equal(F.stageAllows({ stage: 'growing', canopy: false }, 'yellow'), false);
+  assert.equal(F.stageAllows({ stage: 'established', canopy: true }, 'leaf'), true);
+  assert.equal(F.stageAllows({ stage: 'unknown', canopy: true }, 'yellow'), true);
+  assert.equal(F.stageAllows({ stage: 'unknown', canopy: false }, 'leaf'), false);
+  assert.equal(F.plotStage([{ date: '2026-12-01', mean: 0.55 }], '', '2026-12-02', CFG).canopy, true);
 });
 
 ok('sowing date: plot property, else the farm', () => {

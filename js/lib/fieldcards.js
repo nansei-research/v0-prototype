@@ -28,31 +28,35 @@ export function pickWaterPlots(zones) {
 // ---------------------------------------------------------------- Crop: growth stage of one plot
 // series = [{date, mean}] plot-average greenness (NDVI) on clear dates, sorted or not. sown = 'YYYY-MM-DD' or ''.
 // Returns {stage, days, base, latest, rise, check_from}:
-//   'unknown'     no sowing date: treat as established (patches on), the team should fill the sheet
+//   'unknown'     no sowing date: greenness patches on; the other maps follow the canopy rule below. Fill the sheet.
 //   'young'       greenness has not risen yet and it is less than not_up_days since sowing: no patches, a "too early" note
 //   'not_up'      not risen although not_up_days have passed: ask "Has the crop come up?"
-//   'growing'     risen; greenness patches on, yellowing and leaf-water not yet (until canopy_days)
-//   'established' risen and canopy_days passed: all three maps
+//   'growing'     risen; greenness patches on, yellowing and leaf-water not yet (canopy still open)
+//   'established' risen and the plot's greenness has reached cfg.canopy_ndvi: all three maps
+// canopy = true when the plot's recent greenness is at or above cfg.canopy_ndvi (21 Dec: the crop covers most of the
+// ground, so leaf-water and yellowing read leaves rather than the soil between plants). Days since sowing do not matter.
 // "Risen" compares with the plot's own start (the first clear reading from sowing on), not a crop curve we do not have.
 // Clouds leave gaps and haze gives odd low readings, so the latest of the last two readings is used, not a strict rise.
 export function plotStage(series, sown, today, cfg) {
-  if (!sown) return { stage: 'unknown', days: null };
+  const recent = (series || []).filter(p => Number.isFinite(p.mean) && p.date <= today).sort((a, b) => a.date.localeCompare(b.date)).slice(-2);
+  const canopy = recent.length > 0 && Math.max(...recent.map(p => p.mean)) >= cfg.canopy_ndvi;
+  if (!sown) return { stage: 'unknown', days: null, canopy };
   const days = Math.round((ms(today) - ms(sown)) / DAY);
   const pts = (series || []).filter(p => Number.isFinite(p.mean) && p.date >= sown && p.date <= today).sort((a, b) => a.date.localeCompare(b.date));
   const check_from = addDays(sown, cfg.not_up_days);
-  if (days < 0) return { stage: 'young', days, check_from };
+  if (days < 0) return { stage: 'young', days, check_from, canopy: false };
   const base = pts.length ? pts[0].mean : null;
   const latest = pts.length > 1 ? Math.max(pts[pts.length - 1].mean, pts[pts.length - 2].mean) : null;
   const rise = base != null && latest != null ? latest - base : null;
   const risen = rise != null && rise >= cfg.green_rise;
-  if (!risen) return { stage: days >= cfg.not_up_days && pts.length > 1 ? 'not_up' : 'young', days, base, latest, rise, check_from };
-  return { stage: days >= cfg.canopy_days ? 'established' : 'growing', days, base, latest, rise, check_from };
+  if (!risen) return { stage: days >= cfg.not_up_days && pts.length > 1 ? 'not_up' : 'young', days, base, latest, rise, check_from, canopy: false };
+  return { stage: canopy ? 'established' : 'growing', days, base, latest, rise, check_from, canopy };
 }
-// Which maps may show patches for a plot at this stage.
-export function stageAllows(stage, map) {
-  if (stage === 'young' || stage === 'not_up') return false;
-  if (map === 'green') return true;
-  return stage === 'established' || stage === 'unknown';
+// Which maps may show patches for a plot: st = plotStage() result. Greenness once it has greened up; yellowing and
+// leaf water only once the canopy covers the ground.
+export function stageAllows(st, map) {
+  if (st.stage === 'young' || st.stage === 'not_up') return false;
+  return map === 'green' || !!st.canopy;
 }
 
 // Plot rows from the farm geojson + plot sheet: sowing date per zone (zone property `sown`, else the farm's `sown_date`).

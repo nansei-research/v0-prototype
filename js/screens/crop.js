@@ -13,7 +13,6 @@ import { createMap, addFarm, setPixelOverlay, removeOverlay, tapOnly, setSpot, r
 import { pixelAt, pixelRing, patchOutline, relativeColor, greenClass } from '../lib/pixels.js';
 import { cropState, MAPS, mapStops } from '../lib/cropmaps.js';
 import { addDays } from '../lib/fieldcards.js';
-import { CROP_CHECKS } from '../config.js';
 import { plotPicture } from '../lib/plotpic.js';
 import { timeSeriesChart } from '../lib/chart.js';
 import { ensureCss, farmBbox, setMap, releaseMap, cssTok } from './water.js';
@@ -95,11 +94,11 @@ export async function render(el, ctx) {
       raisePatches(map); raiseSpot(map);
     }
     // young plots: a short note instead of patches (greenness) or an empty map (yellowing, leaf water)
-    const young = zones.filter(z => { const s = st.stages[z.zone_id].stage; return s === 'young' || s === 'not_up' || (m !== 'green' && s === 'growing'); });
+    const young = zones.filter(z => { const s = st.stages[z.zone_id]; return s.stage === 'young' || s.stage === 'not_up' || (m !== 'green' && !s.canopy); });
     el.querySelector('#young').innerHTML = young.length ? `<div class="ns-card fc-young">${young.map(z => {
-      const s = st.stages[z.zone_id], from = m === 'green' || s.stage !== 'growing' ? s.check_from : addDays(String(s.check_from), CROP_CHECKS.canopy_days - CROP_CHECKS.not_up_days);
+      const s = st.stages[z.zone_id], from = s.check_from || addDays(date, 10);
       return `<div class="wc-plotrow">${plotPicture({ farm, zoneId: z.zone_id, fill: grey, grey, line, label: zoneLabel(z.zone_name) })}
-        <p>${esc(t(m === 'green' ? 'fc_young_green' : 'fc_young_other', { date: fmtDate(from > date ? from : addDays(date, 10)) }))}</p></div>`; }).join('')}</div>` : '';
+        <p>${esc(m !== 'green' && (s.stage === 'growing' || s.stage === 'unknown') ? t('fc_young_other') : t('fc_young_green', { date: fmtDate(from > date ? from : addDays(date, 10)) }))}</p></div>`; }).join('')}</div>` : '';
     // the patch card: one per map
     const pHost = el.querySelector('#patch');
     if (!x.patch) { pHost.innerHTML = x.layer ? `<p class="ns-caption">${esc(t('fc_no_patch'))}</p>` : ''; }

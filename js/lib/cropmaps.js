@@ -56,8 +56,7 @@ async function build(farm, date) {
       if (!layer.inside[i]) continue;
       const [x, y] = pixelCenter(layer, i % layer.width, Math.floor(i / layer.width));
       const z = zoneAt(farm.geojson, x, y); zoneOf[i] = z;
-      const s = st[z || 'FARM'].stage;
-      allowed[i] = stageAllows(s, m) ? 1 : 0;
+      allowed[i] = stageAllows(st[z || 'FARM'], m) ? 1 : 0;
       paint[i] = m === 'green' || allowed[i] ? 1 : 0;           // greenness shows every plot; the other two hide young ones
     }
     const rel = buildRelative(layer, mapStops(m), paint);
