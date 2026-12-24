@@ -1,0 +1,24 @@
+{
+ "farm_id": "f02",
+ "zones": [
+  {
+   "zone_id": "plot-1",
+   "zone_name": "plot 1"
+  },
+  {
+   "zone_id": "plot-2",
+   "zone_name": "plot 2"
+  },
+  {
+   "zone_id": "plot-3",
+   "zone_name": "plot 3"
+  }
+ ],
+ "areas": [
+  "FARM",
+  "plot-1",
+  "plot-2",
+  "plot-3"
+ ],
+ "stats": {}
+}

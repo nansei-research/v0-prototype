@@ -210,6 +210,7 @@ export function renderChart() {
   const markers = markerRows();
   if (!series.length) { host.innerHTML = noticeHTML('info', 'Tick at least one area.'); return; }
   const dates = series.flatMap(s => s.points.map(p => p.date)).sort();
+  if (!dates.length) { host.innerHTML = noticeHTML('info', 'No satellite data for this farm yet.'); $('chartNote').textContent = ''; return; }
   const lo = dates[0], hi = dates[dates.length - 1];
   const addDays = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
   const rain = (X.farm.weather || []).filter(w => w.date >= addDays(lo, -3) && w.date <= addDays(hi, 3) && w.rain_mm != null).map(w => ({ date: w.date, rain_mm: w.rain_mm }));

@@ -1,0 +1,17 @@
+{
+  "farm_id": "f04",
+  "crs": "EPSG:4326",
+  "bbox": [
+    79.7277655,
+    11.911725299999999,
+    79.7303254,
+    11.914245900000001
+  ],
+  "boundary": "farm_f04.geojson",
+  "weather": "weather_daily.csv",
+  "zone_stats": "zone_stats.json",
+  "overlays": "overlays/overlays.json",
+  "sources": {},
+  "generated_at": "2026-12-24T09:43:22+00:00",
+  "is_sample_data": false
+}
