@@ -55,7 +55,7 @@ English and Tamil, toggled in the header and remembered. **The Tamil strings are
 
 ## Deploy (GitHub Pages)
 
-1. Push the repo to GitHub. **GitHub Pages on the free plan requires a public repository**, so keep real names, phone numbers, farm locations and the team key out of the repo.
+1. Push the repo to GitHub. **GitHub Pages on the free plan requires a public repository**,
 2. Settings, Pages, deploy from the `main` branch root. The app is then at `https://<user>.github.io/<repo>/`.
 3. To log to a Google Sheet, follow `backend/SETUP.md` and put the web-app URL in `APPS_SCRIPT_URL` (`js/config.js`). Pilot phone numbers live only in the private Sheet tab. The team key is typed in at the team login and is never stored in the repo.
 4. To use real satellite files instead of the sample data, replace the files in `data/farms/<farm_id>/` with the same names and formats (see `docs/CONTRACT_v1.md` section 3) and run `tools/build_derived.py`.
