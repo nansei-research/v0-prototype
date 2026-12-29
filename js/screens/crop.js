@@ -29,7 +29,7 @@ export async function render(el, ctx) {
   const st = await cropState(farm);
   const date = st.date, nextS2 = upcoming(S2.next_expected);
   const title = z => plotTitle(farm, z, t);
-  const mine = () => getLocalLogs().filter(r => r.user_id === user.user_id);
+  const mine = () => getLocalLogs().filter(r => r.user_id === user.user_id && r.farm_id === user.farm_id);
   const grey = cssTok('--ns-stone-200', '#E6DED6'), line = cssTok('--ns-text', '#221F1B');
   const cloudy = latest && date && latest.date !== date;
   const dateLine = (date ? t('wc_c_image', { date: fmtDate(date) }) : t('wc_c_no_image')) + (nextS2 ? ' · ' + t('wc_c_next', { date: fmtDate(nextS2) }) : '');

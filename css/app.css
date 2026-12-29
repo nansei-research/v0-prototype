@@ -7,6 +7,9 @@ html, body { height: 100%; margin: 0; }
 .app-center { align-items: center; justify-content: center; }
 .app-header--login .ns-logo { visibility: hidden; }
 .ns-header .ns-btn--quiet { min-width: var(--ns-tap); padding: 0 var(--ns-space-3); }
+.app-farmbar { flex: none; display: flex; align-items: center; gap: var(--ns-space-3); padding: var(--ns-space-2) var(--ns-space-4); background: var(--ns-surface-sunken); }
+.app-farmbar[hidden] { display: none; }
+.app-farmbar .ns-input { flex: 1; min-width: 0; }
 .app-lang { font-size: var(--ns-text-md); }
 .app-logout { color: var(--ns-text-2); }
 .ns-nav { flex: none; }

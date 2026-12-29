@@ -77,7 +77,7 @@ export async function render(el, ctx) {
   const date = farmSeries.length ? farmSeries[farmSeries.length - 1].date : null;
   const ovL = farm.overlays && farm.overlays.layers && farm.overlays.layers.SOIL_MOISTURE;
   const ovE = date && ovL && ovL.dates && ovL.dates[date];
-  const mine = () => getLocalLogs().filter(r => r.user_id === user.user_id);
+  const mine = () => getLocalLogs().filter(r => r.user_id === user.user_id && r.farm_id === user.farm_id);
   const title = id => plotTitle(farm, id, t);
 
   if (!date) {

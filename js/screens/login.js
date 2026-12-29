@@ -6,6 +6,7 @@ import { APPS_SCRIPT_URL, DEMO } from '../config.js';
 import { setSession, getItem, setItem } from '../core/store.js';
 import { logAction } from '../core/logger.js';
 import { esc, choiceGroup } from '../core/ui.js';
+import { farmList, isMulti, pickFarms } from '../core/farms.js';
 
 const WHO = 'nansei_who';   // {user_id: {role, name}} on this device
 
@@ -21,7 +22,7 @@ export async function render(el, ctx) {
     return r.json();
   }
   function finish(who) {
-    setSession({ user_id: found.user_id, farm_id: found.farm_id, name: who.name, role: who.role, consent: true });
+    setSession({ user_id: found.user_id, farm_id: found.farm_id, farms: found.farms, name: who.name, role: who.role, consent: true });
     logAction({ screen: 'login', action: 'login', answer: who.role });
     logAction({ screen: 'login', action: 'consent', answer: 'yes' });
     navigate('home');
@@ -65,6 +66,11 @@ export async function render(el, ctx) {
           if (!r.ok) {
             go.disabled = false;
             return err(t(r.error === 'locked' ? 'fc_locked' : r.error === 'unknown type' ? 'fc_server_old' : 'fc_wrong'));
+          }
+          if (isMulti(r.farm_id)) {                       // tester login: several farms, start on the first
+            r.farms = pickFarms(r.farm_id, await farmList());
+            if (!r.farms.length) throw new Error('no known farm in ' + r.farm_id);
+            r.farm_id = r.farms[0];
           }
           found = r;
           const who = (getItem(WHO, {}) || {})[found.user_id];

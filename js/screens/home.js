@@ -64,7 +64,7 @@ export async function render(el, ctx) {
     if (have === 7) rain7 = rainBetween(farm.weather, from, wlast);
   }
 
-  const mine = getLocalLogs().filter(r => r.user_id === user.user_id);
+  const mine = getLocalLogs().filter(r => r.user_id === user.user_id && r.farm_id === user.farm_id);
   // Soil moisture badge: plot cards not yet answered for this reading (walkthrough 21 Dec: one card per plot)
   const cardDone = z => mine.some(r => r.action === 'moisture_answer' && r.reading_date === mdate && r.zone === z && !/"tap"|"spot"/.test(r.note || ''));
   const open = mdate ? waterCards(farm, mdate).filter(z => z.mean != null && !cardDone(z.zone_id)).length : 0;

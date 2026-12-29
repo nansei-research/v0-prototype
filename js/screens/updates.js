@@ -12,7 +12,7 @@ const SHOW = ['moisture_answer', 'watered_prompt_answer', 'claim_answer', 'water
 export async function render(el, ctx) {
   const { farm, user, t, navigate } = ctx;
   const zname = id => (id && id !== 'FARM' && farm.zoneStats.zones.some(x => x.zone_id === id) ? plotTitle(farm, id, t) : t('whole_farm'));   // "Plot 1"…
-  let rows = getLocalLogs();
+  let rows = getLocalLogs().filter(r => r.farm_id === user.farm_id);        // a tester login has several farms
   if (APPS_SCRIPT_URL) {
     try {
       const r = await fetch(`${APPS_SCRIPT_URL}?type=updates&user_id=${encodeURIComponent(user.user_id)}&farm_id=${encodeURIComponent(user.farm_id)}`).then(x => x.json());

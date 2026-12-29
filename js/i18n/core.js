@@ -6,7 +6,7 @@ register({
   en: {
     loading: 'Loading', err_title: 'Something went wrong', err_body: 'Please check your connection and try again.', retry: 'Try again',
     thanks: 'Thank you, noted', back_home: 'Back to Home', save: 'Save', cancel: 'Cancel', send: 'Send', sending: 'Sending...',
-    yes: 'Yes', no: 'No', whole_farm: 'Whole farm', not_sure: 'Not sure', logout: 'Log out', lang_switch: 'Change language',
+    yes: 'Yes', no: 'No', whole_farm: 'Whole farm', not_sure: 'Not sure', farm_pick: 'Farm', logout: 'Log out', lang_switch: 'Change language',
     nav_label: 'Main menu', note_label: 'Note (optional)', mm: '{n} mm', dash: '–',
     nav_home: 'Home', nav_water: 'Soil', nav_crop: 'Crop', nav_log: 'Log', nav_updates: 'Updates', nav_photo: 'Send a photo',
     chip_dry: 'Dry', chip_ok: 'OK', chip_wet: 'Wet', chip_none: 'No reading',
@@ -51,7 +51,7 @@ register({
   ta: {
     loading: 'ஏற்றுகிறது', err_title: 'ஏதோ தவறு நடந்தது', err_body: 'இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய்யுங்கள்.', retry: 'மீண்டும் முயற்சி',
     thanks: 'நன்றி, பதிவு செய்தோம்', back_home: 'முகப்புக்குத் திரும்பு', save: 'சேமி', cancel: 'ரத்து', send: 'அனுப்பு', sending: 'அனுப்புகிறது...',
-    yes: 'ஆம்', no: 'இல்லை', whole_farm: 'முழு பண்ணை', not_sure: 'தெரியவில்லை', logout: 'வெளியேறு', lang_switch: 'மொழியை மாற்று',
+    yes: 'ஆம்', no: 'இல்லை', whole_farm: 'முழு பண்ணை', not_sure: 'தெரியவில்லை', farm_pick: 'பண்ணை', logout: 'வெளியேறு', lang_switch: 'மொழியை மாற்று',
     nav_label: 'முதன்மை மெனு', note_label: 'குறிப்பு (விருப்பம்)', mm: '{n} மி.மீ', dash: '–',
     nav_home: 'முகப்பு', nav_water: 'மண்', nav_crop: 'பயிர்', nav_log: 'பதிவு', nav_updates: 'செய்தி', nav_photo: 'படம் அனுப்பு',
     chip_dry: 'வறண்டது', chip_ok: 'சரி', chip_wet: 'ஈரம்', chip_none: 'அளவீடு இல்லை',

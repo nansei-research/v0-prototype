@@ -22,7 +22,7 @@ LAYER_META = {  # layer: (source, units, palette)
     "SOIL_MOISTURE": ("S1", "index", "moisture"),  # backscatter index, not calibrated soil moisture (19 Dec): no m³/m³ "VH_dB": ("S1", "dB", "vh"), "STANDING_WATER": ("S1", "", "mask_blue"),
     "NDVI": ("S2", "index", "ndvi"), "NDMI_LSWI": ("S2", "index", "ndvi"), "NDRE": ("S2", "index", "ndvi"),
     "EVI": ("S2", "index", "ndvi"), "SAVI": ("S2", "index", "ndvi"), "CLOUD_MASK": ("S2", "", "mask_white"),
-    "CI_RE": ("S2", "index", "ndvi"),  # chlorophyll index red-edge (B7/B5 - 1), optional band from 21 Dec
+    "CI_RE": ("S2", "index", "ndvi"),  # chlorophyll index red-edge (B8A/B05 - 1), optional band from 21 Dec
 }
 MASKS = {"mask_white": (255, 255, 255), "mask_blue": (0x1E, 0x6F, 0xD9)}
 FALLBACK_RANGE = {"SOIL_MOISTURE": (0.10, 0.40), "VH_dB": (-24, -12), "NDVI": (0.1, 0.8), "NDMI_LSWI": (-0.2, 0.3),

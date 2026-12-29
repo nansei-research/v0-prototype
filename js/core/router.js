@@ -1,7 +1,8 @@
 // Hash router. Routes: #/login #/home #/water #/crop #/log #/photo #/updates.
 // Each screen module exports `async function render(el, ctx)`, ctx = {farm, user, t, navigate}. The router logs the `view` action.
 import { t, getLang, setLang } from '../i18n/index.js';
-import { getSession, clearSession } from './store.js';
+import { getSession, clearSession, patchSession } from './store.js';
+import { farmList } from './farms.js';
 import { loadFarm } from './data.js';
 import { logAction } from './logger.js';
 import { icon, esc } from './ui.js';
@@ -16,7 +17,7 @@ const ROUTES = {
   updates: () => import('../screens/updates.js')
 };
 const NAV = [['home', 'home'], ['water', 'drop'], ['crop', 'leaf'], ['log', 'book'], ['updates', 'bell']];
-let farmCache = null, token = 0, view, navEl, headEl, langBtn, outBtn;
+let farmCache = null, token = 0, view, navEl, headEl, langBtn, outBtn, farmBar;
 
 export function currentRoute() { const r = (location.hash || '').replace(/^#\/?/, '').split('?')[0]; return ROUTES[r] ? r : null; }
 export function navigate(route) { if (currentRoute() === route) render(); else location.hash = '#/' + route; }
@@ -35,7 +36,24 @@ function labels() {
   langBtn.textContent = getLang() === 'en' ? 'தமிழ்' : 'EN';
   langBtn.setAttribute('aria-label', t('lang_switch'));
 }
+// Farm list for tester logins (session.farms has more than one farm). Farmers never see it.
+async function drawFarmBar(user) {
+  const ids = (user && user.farms) || [];
+  farmBar.hidden = ids.length < 2;
+  if (farmBar.hidden) { farmBar.innerHTML = ''; return; }
+  let names = [];
+  try { names = await farmList(); } catch (e) { /* ids are shown instead */ }
+  const now = getSession(); if (!now) return;
+  farmBar.innerHTML = `<label class="ns-label" for="farmPick">${esc(t('farm_pick'))}</label>
+    <select class="ns-input" id="farmPick">${ids.map(id => `<option value="${esc(id)}"${id === now.farm_id ? ' selected' : ''}>${esc((names.find(f => f.farm_id === id) || { name: id }).name)}</option>`).join('')}</select>`;
+  farmBar.querySelector('select').onchange = e => {
+    patchSession({ farm_id: e.target.value });
+    logAction({ screen: currentRoute() || '', action: 'farm_switch', answer: e.target.value });
+    render();
+  };
+}
 function chrome(route, user) {
+  drawFarmBar(route === 'login' ? null : user);
   const showNav = route !== 'login' && !!user;
   navEl.hidden = !showNav;
   outBtn.hidden = !user;
@@ -72,6 +90,7 @@ export async function render() {
 export function initRouter() {
   view = document.getElementById('view'); navEl = document.getElementById('nav'); headEl = document.getElementById('app-header');
   langBtn = document.getElementById('langBtn'); outBtn = document.getElementById('logoutBtn');
+  farmBar = document.createElement('div'); farmBar.className = 'app-farmbar'; farmBar.hidden = true; headEl.after(farmBar);
   outBtn.innerHTML = icon('logout', 22);
   labels();
   outBtn.onclick = () => { clearSession(); farmCache = null; if (currentRoute() === 'login') render(); else location.hash = '#/login'; };

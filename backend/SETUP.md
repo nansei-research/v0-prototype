@@ -27,6 +27,7 @@ One-time, about 20 minutes. Everything is done in your own Google account. Nothi
 
 ## 5. Add pilot users
 In the `Users` tab, one row per farmer: `phone` (10 digits, no +91), `user_id` (for example `u_01`), `farm_id` (for example `demo01`), `name`, `role` (`farmer`), `active` (`true`). Real phone numbers live only here, never in the repo.
+Tester logins: put `all` (every farm except the demo farm) or a list such as `f01,f03` in `farm_id`, and give each tester their own `user_id` such as `u_test1`. The app then shows a farm list at the top. No redeploy needed.
 
 ## 6. Test with curl
 Replace `URL` with your `/exec` URL and `KEY` with your TEAM_KEY. Use `-L` so curl follows Google's redirect.
