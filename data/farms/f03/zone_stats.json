@@ -20,5 +20,1596 @@
   "plot-2",
   "plot-3"
  ],
- "stats": {}
+ "stats": {
+  "2026-11-03": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-05": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-08": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6434,
+     "min": 0.5706,
+     "max": 0.6953,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.6601,
+     "min": 0.6538,
+     "max": 0.6676,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.6147,
+     "min": 0.5865,
+     "max": 0.649,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.656,
+     "min": 0.6186,
+     "max": 0.6953,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.3184,
+     "min": 0.1776,
+     "max": 0.4177,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.3873,
+     "min": 0.345,
+     "max": 0.4177,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.248,
+     "min": 0.2474,
+     "max": 0.2488,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.2923,
+     "min": 0.1776,
+     "max": 0.3697,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.8179,
+     "min": 1.2818,
+     "max": 2.0653,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.9422,
+     "min": 1.6732,
+     "max": 2.043,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.7473,
+     "min": 1.7088,
+     "max": 1.805,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.7855,
+     "min": 1.2818,
+     "max": 2.0653,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-13": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6791,
+     "min": 0.5925,
+     "max": 0.749,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.6864,
+     "min": 0.6662,
+     "max": 0.7075,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.6484,
+     "min": 0.5925,
+     "max": 0.7069,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.6963,
+     "min": 0.631,
+     "max": 0.749,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.2955,
+     "min": 0.1644,
+     "max": 0.3697,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.3341,
+     "min": 0.2645,
+     "max": 0.3697,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.2135,
+     "min": 0.2129,
+     "max": 0.2144,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.3054,
+     "min": 0.1644,
+     "max": 0.3511,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.3976,
+     "min": 1.0436,
+     "max": 1.5083,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.4375,
+     "min": 1.3079,
+     "max": 1.5083,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.4169,
+     "min": 1.3449,
+     "max": 1.465,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.3696,
+     "min": 1.0436,
+     "max": 1.5079,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-18": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.5649,
+     "min": 0.4297,
+     "max": 0.66,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.5459,
+     "min": 0.4297,
+     "max": 0.6041,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.5448,
+     "min": 0.4751,
+     "max": 0.5952,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.6031,
+     "min": 0.563,
+     "max": 0.66,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.1887,
+     "min": 0.1075,
+     "max": 0.2784,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.1743,
+     "min": 0.1075,
+     "max": 0.2216,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.1469,
+     "min": 0.1459,
+     "max": 0.1475,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.2529,
+     "min": 0.1396,
+     "max": 0.2784,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.2229,
+     "min": 0.8869,
+     "max": 1.5226,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.1723,
+     "min": 0.8869,
+     "max": 1.261,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.2565,
+     "min": 1.2381,
+     "max": 1.2842,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.3454,
+     "min": 1.1302,
+     "max": 1.5226,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-23": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.3653,
+     "min": 0.2659,
+     "max": 0.5411,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.3198,
+     "min": 0.2659,
+     "max": 0.4578,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.4279,
+     "min": 0.3642,
+     "max": 0.5411,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.3638,
+     "min": 0.2956,
+     "max": 0.4164,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.0191,
+     "min": -0.0236,
+     "max": 0.0692,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0231,
+     "min": -0.002,
+     "max": 0.0321,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0533,
+     "min": 0.0295,
+     "max": 0.0692,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": -0.0034,
+     "min": -0.0236,
+     "max": 0.0383,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.6791,
+     "min": 0.5271,
+     "max": 0.9871,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.5991,
+     "min": 0.5271,
+     "max": 0.7344,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.9212,
+     "min": 0.8224,
+     "max": 0.9871,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.6294,
+     "min": 0.6083,
+     "max": 0.7147,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-25": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-11-28": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-03": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-08": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.345,
+     "min": 0.2365,
+     "max": 0.6164,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.2846,
+     "min": 0.2365,
+     "max": 0.3545,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.4307,
+     "min": 0.3096,
+     "max": 0.6164,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.3183,
+     "min": 0.2459,
+     "max": 0.3804,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": -0.0114,
+     "min": -0.046,
+     "max": 0.0326,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": -0.034,
+     "min": -0.046,
+     "max": -0.0124,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0207,
+     "min": 0.0027,
+     "max": 0.0326,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": -0.0067,
+     "min": -0.0195,
+     "max": 0.0226,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.663,
+     "min": 0.4374,
+     "max": 1.0154,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.538,
+     "min": 0.4374,
+     "max": 0.744,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.9396,
+     "min": 0.8259,
+     "max": 1.0154,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.6288,
+     "min": 0.5962,
+     "max": 0.7415,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-13": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.3593,
+     "min": 0.2575,
+     "max": 0.502,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.3262,
+     "min": 0.2734,
+     "max": 0.4672,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.4292,
+     "min": 0.3802,
+     "max": 0.502,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.3337,
+     "min": 0.2575,
+     "max": 0.3995,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.0397,
+     "min": -0.0349,
+     "max": 0.077,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0526,
+     "min": 0.0376,
+     "max": 0.0766,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0556,
+     "min": 0.0235,
+     "max": 0.077,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0081,
+     "min": -0.0349,
+     "max": 0.0508,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.6412,
+     "min": 0.4847,
+     "max": 0.8729,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.5803,
+     "min": 0.4985,
+     "max": 0.7457,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.8359,
+     "min": 0.7803,
+     "max": 0.8729,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.5814,
+     "min": 0.4847,
+     "max": 0.6566,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-15": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-18": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-23": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-1": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-2": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    },
+    "plot-3": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.875
+    }
+   }
+  },
+  "2026-12-28": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.278,
+     "min": 0.1921,
+     "max": 0.3961,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.2586,
+     "min": 0.2227,
+     "max": 0.3142,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.3398,
+     "min": 0.2921,
+     "max": 0.3961,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.2525,
+     "min": 0.1921,
+     "max": 0.3249,
+     "valid_fraction": 0.875
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": -0.0166,
+     "min": -0.0354,
+     "max": 0.0216,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": -0.0268,
+     "min": -0.0325,
+     "max": -0.014,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": -0.0103,
+     "min": -0.0354,
+     "max": 0.0065,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": -0.0065,
+     "min": -0.013,
+     "max": 0.0216,
+     "valid_fraction": 0.875
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.4587,
+     "min": 0.2681,
+     "max": 0.7338,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.3978,
+     "min": 0.2681,
+     "max": 0.438,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.6577,
+     "min": 0.5435,
+     "max": 0.7338,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.4319,
+     "min": 0.3875,
+     "max": 0.6246,
+     "valid_fraction": 0.875
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 1.0
+    },
+    "plot-3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.875
+    }
+   }
+  }
+ }
 }

@@ -29,6 +29,7 @@
 .wc-sw--ok { background: linear-gradient(135deg, var(--ns-data-ok-1), var(--ns-data-ok-3)); }
 .wc-sw--wet { background: linear-gradient(135deg, var(--ns-data-wet-1), var(--ns-data-wet-3)); }
 .wc-sw--hatch { background: repeating-linear-gradient(135deg, var(--ns-wet) 0 2px, var(--ns-surface) 2px 5px); }
+.wc-sw--cloud { background: repeating-linear-gradient(135deg, var(--ns-text-muted) 0 1px, var(--ns-surface) 1px 4px); }
 .wc-sw--outline { background: transparent; border: 3px solid var(--ns-map-highlight); }
 .wc-sw--dryband { background: var(--ns-dry); opacity: .35; }
 .wc-sw--okband { background: var(--ns-ok); opacity: .35; }

@@ -84,6 +84,7 @@ export async function render(el, ctx) {
     const anyLow = x.low && Object.keys(x.low).length;
     el.querySelector('#legend').innerHTML = x.layer ? `<div class="wc-heatlegend__bar" style="background:linear-gradient(to right,${legendStops(m).join(',')})"></div>
       <div class="wc-heatlegend__words"><span>${esc(t('fc_' + m + '_low'))}</span><span>${esc(t('fc_' + m + '_high'))}</span></div>
+      ${x.cloud.FARM > 0 ? `<p class="ns-caption wc-tight"><i class="wc-sw wc-sw--cloud"></i>${esc(t('fc_cloud'))}</p>` : ''}
       ${anyLow ? `<p class="ns-caption wc-tight"><i class="wc-sw wc-sw--outline"></i>${esc(t('fc_outlined_' + m))}</p>` : ''}` : `<p class="ns-caption">${esc(t('fc_map_missing'))}</p>`;
     if (map) {
       removeOverlay(map, 'cp');
@@ -98,10 +99,11 @@ export async function render(el, ctx) {
     const colorOf = v => { const c = relativeColor(v, x.stats, stops); return c ? 'rgb(' + c.join(',') + ')' : 'transparent'; };
     const shownLayer = { ...x.layer, values: x.layer.values.map((v, i) => x.paint[i] ? v : x.layer.nodata) };
     host.innerHTML = st.plots.map(p => {
-      const r = x.low[p.zone_id];
+      const r = x.low[p.zone_id], cl = x.cloud[p.zone_id] || 0;
       const pic = plotPicture({ farm, zoneId: p.zone_id, layer: shownLayer, colorOf, grey, line, label: title(p.zone_id), marked: r ? new Set(r.squares) : null, mark: line });
       return `<div class="ns-card wc-zone" data-z="${esc(p.zone_id)}"><h2 class="ns-h2">${esc(title(p.zone_id))}</h2>
-        <div class="wc-plotrow">${pic}<p class="wc-claim__text">${esc(r ? t('fc_phrase_' + m) : st.rules ? t('fc_young_plot') : t('fc_no_low'))}</p></div>
+        <div class="wc-plotrow">${pic}<p class="wc-claim__text">${esc(r ? t('fc_phrase_' + m) : cl > 0 ? t('fc_cloud') : st.rules ? t('fc_young_plot') : t('fc_no_low'))}</p></div>
+        ${r && cl > 0 ? `<p class="ns-caption wc-tight">${esc(t('fc_cloud_part'))}</p>` : ''}
         ${r ? `<b>${esc(t('fc_look_right'))}</b><div class="wc-za"></div><p class="wc-said"></p>` : ''}
         ${m === 'green' ? `<div class="fc-plotchart"></div>` : ''}</div>`;
     }).join('');
@@ -131,6 +133,14 @@ export async function render(el, ctx) {
     const x = st.maps[tab];
     if (!x || !x.layer) return;
     const h = pixelAt(x.layer, e.lngLat);
+    if (h && x.layer.cloud && x.layer.cloud[h.row * x.layer.width + h.col]) {
+      spot.classList.toggle('is-top', e.point.y > mapEl.clientHeight / 2);
+      spot.innerHTML = `<div class="wc-spot__head"><span class="wc-spot__title">${esc(t('fc_cloud'))}</span>
+        <button type="button" class="wc-spot__x" aria-label="${esc(t('wc_close'))}">${icon('x', 24)}</button></div>`;
+      spot.hidden = false; spot.querySelector('.wc-spot__x').onclick = hide;
+      setSpot(map, pixelRing(x.layer, h.col, h.row)); raiseSpot(map);
+      return;
+    }
     if (!h || !h.valid || !x.paint[h.row * x.layer.width + h.col]) { hide(); return; }
     const i = h.row * x.layer.width + h.col, z = x.zoneOf[i], r = z && x.low[z], inLow = r && r.squares.includes(i);
     const cls = greenClass(h.value, x.stats) || 'avg';

@@ -70,7 +70,10 @@ async function build(farm, date) {
       paint[i] = m === 'green' || asks(z || 'FARM', m) ? 1 : 0;           // with the rules on, young plots stay blank on yellowing / stress
     }
     const rel = buildRelative(layer, mapStops(m), paint);
-    const low = {};
+    const low = {}, cloud = {};                    // cloud: share of each plot's squares hidden by cloud (and FARM)
+    const share = f => { let a = 0, c = 0; for (let i = 0; i < n; i++) if (layer.inside[i] && f(i)) { if (layer.cloud && layer.cloud[i]) { a++; c++; } else if (layer.values[i] !== layer.nodata) a++; } return a ? c / a : 0; };
+    cloud.FARM = share(() => true);
+    plots.forEach(p => { if (p.zone_id !== 'FARM') cloud[p.zone_id] = share(i => zoneOf[i] === p.zone_id); });
     plots.forEach(p => {
       if (!asks(p.zone_id, m)) return;
       const inPlot = new Uint8Array(n);
@@ -78,7 +81,7 @@ async function build(farm, date) {
       const r = lowestSquares(layer, inPlot, CROP_CHECKS.patch_share);
       if (r.squares.length) low[p.zone_id] = r;
     });
-    maps[m] = { band, layer, stats: rel.stats, url: toDataURL(rel.rgba, layer.width, layer.height, { grid: layer, polys }), paint, zoneOf, low };
+    maps[m] = { band, layer, stats: rel.stats, url: toDataURL(rel.rgba, layer.width, layer.height, { grid: layer, polys, cloud: layer.cloud }), paint, zoneOf, low, cloud };
   }
   return { date, stages: st, rules, emergence, plots, maps };
 }

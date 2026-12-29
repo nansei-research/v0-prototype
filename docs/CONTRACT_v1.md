@@ -68,7 +68,7 @@ Do not edit files you don't own. If you need something from another owner's modu
 Demo farm id: `demo01`. `data/farms.json` = `[{"farm_id":"demo01","name":"Demo Farm 1","crop":"groundnut","path":"data/farms/demo01/"}]`.
 
 ### RAW (what Ragul's pipeline will deliver; `make_sample_data.py` fakes these)
-- `rasters/S2_indices_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands in order NDVI, NDMI_LSWI, NDRE, EVI, SAVI, CLOUD_MASK (band descriptions set), optionally CI_RE (chlorophyll index red-edge, B7/B5 − 1) as a 7th band from 21 Dec; the app reads bands by description and uses NDRE for the yellowing map until CI_RE arrives. ~10 m pixels. Cloudy pixels: index bands = nodata, CLOUD_MASK = 1.
+- `rasters/S2_indices_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands in order NDVI, NDMI_LSWI, NDRE, EVI, SAVI, CLOUD_MASK (band descriptions set), optionally CI_RE (chlorophyll index red-edge, B7/B5 − 1) as a 7th band from 21 Dec; the app reads bands by description and uses NDRE for the yellowing map until CI_RE arrives. ~10 m pixels. Cloudy pixels: index bands = nodata, CLOUD_MASK = 1. Squares outside the farm: every band nodata, CLOUD_MASK included, because the app draws CLOUD_MASK = 1 as "Cloud cover" (29 Dec). The files of Oct–Dec 2026 calculate CI_RE as B8A/B5 − 1, not B7/B5 − 1.
 - `rasters/S1_radar_<YYYY-MM-DD>.tif`: float32, nodata −9999, EPSG:4326, bands SOIL_MOISTURE (backscatter-based index, uncalibrated; the farmer app shows it as a 0–1 wetness index, 19 Dec), VH_dB, STANDING_WATER (0/1). ~20 m pixels.
 - `farm_demo01.geojson`: FeatureCollection. Each feature has `properties.kind`:
   - `"farm"`: `farm_id, name, crop, sown_date, acres`

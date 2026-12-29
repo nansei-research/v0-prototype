@@ -386,12 +386,25 @@ export function toDataURL(rgba, width, height, clip) {
   c.width = width; c.height = height;
   c.getContext('2d').putImageData(new ImageData(rgba, width, height), 0, 0);
   if (!clip || !clip.polys || !clip.polys.length) return c.toDataURL('image/png');
-  const k = Math.max(1, Math.min(16, Math.floor(2048 / Math.max(width, height))));
+  let k = Math.max(1, Math.min(16, Math.floor(2048 / Math.max(width, height))));
+  // MapLibre 4.7.1 draws a square power-of-two image (e.g. 256 x 256, farm f04) as solid black: use one step smaller.
+  const side = width * k;
+  if (width === height && k > 1 && (side & (side - 1)) === 0) k -= 1;
   const big = document.createElement('canvas');
   big.width = width * k; big.height = height * k;
   const g = big.getContext('2d');
   g.imageSmoothingEnabled = false;
   g.drawImage(c, 0, 0, big.width, big.height);
+  if (clip.cloud) {                               // squares hidden by cloud: striped, so they never look like bare ground
+    g.save(); g.beginPath();
+    clip.cloud.forEach((v, i) => { if (v) g.rect((i % width) * k, Math.floor(i / width) * k, k, k); });
+    g.clip();
+    g.fillStyle = token('--ns-surface'); g.fillRect(0, 0, big.width, big.height);
+    g.strokeStyle = token('--ns-text-muted'); g.lineWidth = Math.max(1, k / 8);
+    g.beginPath();
+    for (let x = -big.height; x < big.width; x += Math.max(3, k / 2)) { g.moveTo(x, big.height); g.lineTo(x + big.height, 0); }
+    g.stroke(); g.restore();
+  }
   const geo = gridGeo(clip.grid);
   g.globalCompositeOperation = 'destination-in';
   g.beginPath();
@@ -447,13 +460,16 @@ export async function loadBand(farm, src, date, band) {
   const f = await cache.get(url);
   const values = f.bands[band];
   if (!values) throw new Error(`band ${band} not in ${url}`);
-  let vals = values;
+  let vals = values, cloud = null;
   if (src === 'S2' && band !== 'CLOUD_MASK' && f.bands.CLOUD_MASK) {   // belt and braces: cloudy pixels are nodata
     vals = Float32Array.from(values); const cm = f.bands.CLOUD_MASK;
     for (let i = 0; i < vals.length; i++) if (cm[i] === 1) vals[i] = f.nodata;
+    cloud = Uint8Array.from(cm, v => (v === 1 ? 1 : 0));
   }
   const grid = { width: f.width, height: f.height, bounds: f.bounds };
-  return { ...grid, values: vals, nodata: f.nodata, inside: insideMask(grid, farmPolygons(farm.geojson)), date, band, src,
+  const inside = insideMask(grid, farmPolygons(farm.geojson));
+  if (cloud) for (let i = 0; i < cloud.length; i++) if (!inside[i]) cloud[i] = 0;      // cloud = 1: a farm square hidden by cloud
+  return { ...grid, values: vals, nodata: f.nodata, inside, cloud, date, band, src,
     pixelSizeM: s.pixel_size_m || null };
 }
 
