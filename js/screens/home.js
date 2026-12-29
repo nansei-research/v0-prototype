@@ -125,7 +125,7 @@ export async function render(el, ctx) {
   if (mini) {
     try {
       if (liveMap) { try { liveMap.remove(); } catch (e) {} liveMap = null; }
-      const map = liveMap = await createMap(mini, { bbox: farmBbox(farm, 0.18), interactive: false });
+      const map = liveMap = await createMap(mini, { bbox: farmBbox(farm, 0), interactive: false });
       if (pix) setPixelOverlay(map, 'sm', { url: pix.url, bounds: pix.layer.bounds, opacity: 1 });
       else if (ovE) setPixelOverlay(map, 'sm', { url: farm.basePath + ovE.file, bounds: farm.overlays.S1.bounds, opacity: 0.7 });
       addFarm(map, farm.geojson, { showNeighbours: false, quiet: true, labels: false });

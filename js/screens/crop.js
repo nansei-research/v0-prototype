@@ -15,7 +15,7 @@ import { addDays } from '../lib/fieldcards.js';
 import { CLAIMS } from '../config.js';
 import { plotPicture } from '../lib/plotpic.js';
 import { timeSeriesChart } from '../lib/chart.js';
-import { ensureCss, farmBbox, setMap, releaseMap, cssTok, plotTitle } from './water.js';
+import { ensureCss, farmBbox, shapeMap, setMap, releaseMap, cssTok, plotTitle } from './water.js';
 
 let tab = 'green';
 const ANSWERS = ['about_right', 'somewhat_wrong', 'very_wrong'];
@@ -69,7 +69,8 @@ export async function render(el, ctx) {
   const mapEl = el.querySelector('#cmap'), spot = el.querySelector('#cspot');
   let map = null;
   try {
-    map = await createMap(mapEl, { bbox: farmBbox(farm, 0.1) });
+    shapeMap(mapEl, farm);
+    map = await createMap(mapEl, { bbox: farmBbox(farm, 0), pad: 20 });
     setMap(map);
     tapOnly(map, { zoom: true });
   } catch (e) { console.error(e); mapEl.insertAdjacentHTML('beforeend', `<div class="ns-notice ns-notice--error wc-maperr" role="alert">${esc(t('wc_map_error'))}</div>`); }

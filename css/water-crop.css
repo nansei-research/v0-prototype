@@ -4,7 +4,7 @@
 .wc-readline svg { flex: none; width: 18px; height: 18px; }
 
 /* Map hero: about 55% of the viewport */
-.ns-map.wc-map { height: 55vh; min-height: 300px; touch-action: pan-y; }
+.ns-map.wc-map { height: auto; aspect-ratio: var(--wc-map-shape, 1); min-height: 240px; max-height: 70vh; touch-action: pan-y; }
 .wc-map .maplibregl-ctrl-attrib { font-size: var(--ns-text-xs); }
 .wc-maperr { position: absolute; inset: auto var(--ns-space-3) var(--ns-space-3); }
 

@@ -24,6 +24,12 @@ export function ensureCss() {
   document.head.appendChild(l);
 }
 export const cssTok = (name, fb) => { try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb; } catch (e) { return fb; } };
+// The map box takes the farm's own shape (width / height), so the farm fills it instead of leaving empty land around.
+export function shapeMap(mapEl, farm) {
+  const [w, s, e, n] = farmBbox(farm, 0);
+  const r = ((e - w) * Math.cos(((n + s) / 2) * Math.PI / 180)) / (n - s);
+  if (Number.isFinite(r) && r > 0) mapEl.style.setProperty('--wc-map-shape', r.toFixed(3));
+}
 export function farmBbox(farm, margin = 0.12) {
   const polys = farmPolygons(farm.geojson);
   const pts = polys.flatMap(p => p[0] || []);
@@ -132,7 +138,8 @@ export async function render(el, ctx) {
     highlightZone(map, null); setSpot(map, pixelRing(pix.layer, h.col, h.row)); raiseSpot(map);
   }
   try {
-    map = await createMap(mapEl, { bbox: farmBbox(farm, 0.1) });
+    shapeMap(mapEl, farm);
+    map = await createMap(mapEl, { bbox: farmBbox(farm, 0), pad: 20 });
     setMap(map);
     tapOnly(map, { zoom: true });
     if (hasSW) {

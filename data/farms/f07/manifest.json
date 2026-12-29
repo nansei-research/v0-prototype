@@ -1,0 +1,129 @@
+{
+  "farm_id": "f07",
+  "crs": "EPSG:4326",
+  "bbox": [
+    78.59079264449447,
+    11.797957429207624,
+    78.6024614057598,
+    11.807711784327859
+  ],
+  "boundary": "farm_f07.geojson",
+  "weather": "weather_daily.csv",
+  "zone_stats": "zone_stats.json",
+  "overlays": "overlays/overlays.json",
+  "sources": {
+    "S2": {
+      "pixel_size_m": 10,
+      "cadence_days": 5,
+      "bands": [
+        "NDVI",
+        "NDMI_LSWI",
+        "CI_RE",
+        "CLOUD_MASK"
+      ],
+      "dates": [
+        {
+          "date": "2026-10-29",
+          "file": "rasters/S2_indices_2026-10-29.tif",
+          "cloud_fraction_farm": 0.0083,
+          "cloud_fraction_grid": 0.6036
+        },
+        {
+          "date": "2026-11-03",
+          "file": "rasters/S2_indices_2026-11-03.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-11-05",
+          "file": "rasters/S2_indices_2026-11-05.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-11-08",
+          "file": "rasters/S2_indices_2026-11-08.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-11-13",
+          "file": "rasters/S2_indices_2026-11-13.tif",
+          "cloud_fraction_farm": 0.6079,
+          "cloud_fraction_grid": 0.8436
+        },
+        {
+          "date": "2026-11-18",
+          "file": "rasters/S2_indices_2026-11-18.tif",
+          "cloud_fraction_farm": 0.0083,
+          "cloud_fraction_grid": 0.6036
+        },
+        {
+          "date": "2026-11-23",
+          "file": "rasters/S2_indices_2026-11-23.tif",
+          "cloud_fraction_farm": 0.0772,
+          "cloud_fraction_grid": 0.6311
+        },
+        {
+          "date": "2026-11-25",
+          "file": "rasters/S2_indices_2026-11-25.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-11-28",
+          "file": "rasters/S2_indices_2026-11-28.tif",
+          "cloud_fraction_farm": 0.9499,
+          "cloud_fraction_grid": 0.9801
+        },
+        {
+          "date": "2026-12-03",
+          "file": "rasters/S2_indices_2026-12-03.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-12-08",
+          "file": "rasters/S2_indices_2026-12-08.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-12-13",
+          "file": "rasters/S2_indices_2026-12-13.tif",
+          "cloud_fraction_farm": 0.8245,
+          "cloud_fraction_grid": 0.9299
+        },
+        {
+          "date": "2026-12-15",
+          "file": "rasters/S2_indices_2026-12-15.tif",
+          "cloud_fraction_farm": 0.9838,
+          "cloud_fraction_grid": 0.9935
+        },
+        {
+          "date": "2026-12-18",
+          "file": "rasters/S2_indices_2026-12-18.tif",
+          "cloud_fraction_farm": 1.0,
+          "cloud_fraction_grid": 1.0
+        },
+        {
+          "date": "2026-12-23",
+          "file": "rasters/S2_indices_2026-12-23.tif",
+          "cloud_fraction_farm": 0.7257,
+          "cloud_fraction_grid": 0.8908
+        },
+        {
+          "date": "2026-12-28",
+          "file": "rasters/S2_indices_2026-12-28.tif",
+          "cloud_fraction_farm": 0.3646,
+          "cloud_fraction_grid": 0.7459
+        }
+      ],
+      "last_date": "2026-12-28",
+      "last_clear_date": "2026-12-28",
+      "next_expected": "2027-01-02"
+    }
+  },
+  "generated_at": "2026-12-29T12:04:31+00:00",
+  "is_sample_data": false
+}

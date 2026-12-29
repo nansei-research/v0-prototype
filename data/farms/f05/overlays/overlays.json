@@ -1,0 +1,334 @@
+{
+ "S2": {
+  "bounds": [
+   [
+    76.84968113927931,
+    10.98524441008246
+   ],
+   [
+    76.85230882664806,
+    10.98524441008246
+   ],
+   [
+    76.85230882664806,
+    10.981801233530305
+   ],
+   [
+    76.84968113927931,
+    10.981801233530305
+   ]
+  ],
+  "width": 29,
+  "height": 38
+ },
+ "layers": {
+  "NDVI": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-11-03": {
+     "file": "overlays/S2_NDVI_2026-11-03.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-11-05": {
+     "file": "overlays/S2_NDVI_2026-11-05.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-11-08": {
+     "file": "overlays/S2_NDVI_2026-11-08.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-11-13": {
+     "file": "overlays/S2_NDVI_2026-11-13.png",
+     "vmin": 0.4435,
+     "vmax": 0.7062
+    },
+    "2026-11-18": {
+     "file": "overlays/S2_NDVI_2026-11-18.png",
+     "vmin": 0.4313,
+     "vmax": 0.7014
+    },
+    "2026-11-23": {
+     "file": "overlays/S2_NDVI_2026-11-23.png",
+     "vmin": 0.2022,
+     "vmax": 0.7859
+    },
+    "2026-11-25": {
+     "file": "overlays/S2_NDVI_2026-11-25.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-11-28": {
+     "file": "overlays/S2_NDVI_2026-11-28.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-12-03": {
+     "file": "overlays/S2_NDVI_2026-12-03.png",
+     "vmin": 0.1783,
+     "vmax": 0.844
+    },
+    "2026-12-08": {
+     "file": "overlays/S2_NDVI_2026-12-08.png",
+     "vmin": 0.239,
+     "vmax": 0.8095
+    },
+    "2026-12-13": {
+     "file": "overlays/S2_NDVI_2026-12-13.png",
+     "vmin": 0.2202,
+     "vmax": 0.8337
+    },
+    "2026-12-18": {
+     "file": "overlays/S2_NDVI_2026-12-18.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-12-23": {
+     "file": "overlays/S2_NDVI_2026-12-23.png",
+     "vmin": 0.1,
+     "vmax": 0.8
+    },
+    "2026-12-28": {
+     "file": "overlays/S2_NDVI_2026-12-28.png",
+     "vmin": 0.1683,
+     "vmax": 0.8007
+    }
+   }
+  },
+  "NDMI_LSWI": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-11-03": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-03.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-11-05": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-05.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-11-08": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-08.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-11-13": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-13.png",
+     "vmin": 0.1212,
+     "vmax": 0.412
+    },
+    "2026-11-18": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-18.png",
+     "vmin": 0.1112,
+     "vmax": 0.4103
+    },
+    "2026-11-23": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-23.png",
+     "vmin": -0.1255,
+     "vmax": 0.4197
+    },
+    "2026-11-25": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-25.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-11-28": {
+     "file": "overlays/S2_NDMI_LSWI_2026-11-28.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-12-03": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-03.png",
+     "vmin": -0.0435,
+     "vmax": 0.4703
+    },
+    "2026-12-08": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-08.png",
+     "vmin": -0.1232,
+     "vmax": 0.425
+    },
+    "2026-12-13": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-13.png",
+     "vmin": -0.1028,
+     "vmax": 0.4382
+    },
+    "2026-12-18": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-18.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-12-23": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-23.png",
+     "vmin": -0.2,
+     "vmax": 0.3
+    },
+    "2026-12-28": {
+     "file": "overlays/S2_NDMI_LSWI_2026-12-28.png",
+     "vmin": -0.1416,
+     "vmax": 0.417
+    }
+   }
+  },
+  "CLOUD_MASK": {
+   "source": "S2",
+   "units": "",
+   "palette": "mask_white",
+   "dates": {
+    "2026-11-03": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-03.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-05": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-05.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-08": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-08.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-13": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-13.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-18": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-18.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-23": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-23.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-25": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-25.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-11-28": {
+     "file": "overlays/S2_CLOUD_MASK_2026-11-28.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-03": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-03.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-08": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-08.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-13": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-13.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-18": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-18.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-23": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-23.png",
+     "vmin": 0,
+     "vmax": 1
+    },
+    "2026-12-28": {
+     "file": "overlays/S2_CLOUD_MASK_2026-12-28.png",
+     "vmin": 0,
+     "vmax": 1
+    }
+   }
+  },
+  "CI_RE": {
+   "source": "S2",
+   "units": "index",
+   "palette": "ndvi",
+   "dates": {
+    "2026-11-03": {
+     "file": "overlays/S2_CI_RE_2026-11-03.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-11-05": {
+     "file": "overlays/S2_CI_RE_2026-11-05.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-11-08": {
+     "file": "overlays/S2_CI_RE_2026-11-08.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-11-13": {
+     "file": "overlays/S2_CI_RE_2026-11-13.png",
+     "vmin": 0.9671,
+     "vmax": 2.0995
+    },
+    "2026-11-18": {
+     "file": "overlays/S2_CI_RE_2026-11-18.png",
+     "vmin": 0.9291,
+     "vmax": 2.3287
+    },
+    "2026-11-23": {
+     "file": "overlays/S2_CI_RE_2026-11-23.png",
+     "vmin": 0.3716,
+     "vmax": 2.4519
+    },
+    "2026-11-25": {
+     "file": "overlays/S2_CI_RE_2026-11-25.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-11-28": {
+     "file": "overlays/S2_CI_RE_2026-11-28.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-12-03": {
+     "file": "overlays/S2_CI_RE_2026-12-03.png",
+     "vmin": 0.4319,
+     "vmax": 2.8268
+    },
+    "2026-12-08": {
+     "file": "overlays/S2_CI_RE_2026-12-08.png",
+     "vmin": 0.4304,
+     "vmax": 3.1486
+    },
+    "2026-12-13": {
+     "file": "overlays/S2_CI_RE_2026-12-13.png",
+     "vmin": 0.4133,
+     "vmax": 2.6404
+    },
+    "2026-12-18": {
+     "file": "overlays/S2_CI_RE_2026-12-18.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-12-23": {
+     "file": "overlays/S2_CI_RE_2026-12-23.png",
+     "vmin": 0.2,
+     "vmax": 3.0
+    },
+    "2026-12-28": {
+     "file": "overlays/S2_CI_RE_2026-12-28.png",
+     "vmin": 0.2641,
+     "vmax": 2.9595
+    }
+   }
+  }
+ }
+}

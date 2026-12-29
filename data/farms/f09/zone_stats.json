@@ -1,0 +1,553 @@
+{
+ "farm_id": "f09",
+ "zones": [],
+ "areas": [
+  "FARM"
+ ],
+ "stats": {
+  "2026-10-29": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.4335,
+     "min": 0.1971,
+     "max": 0.8041,
+     "valid_fraction": 0.99
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": -0.0054,
+     "min": -0.1662,
+     "max": 0.2515,
+     "valid_fraction": 0.99
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.8234,
+     "min": 0.229,
+     "max": 2.6569,
+     "valid_fraction": 0.99
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-03": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.3116,
+     "min": 0.1823,
+     "max": 0.5249,
+     "valid_fraction": 0.5007
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.0234,
+     "min": -0.0935,
+     "max": 0.2565,
+     "valid_fraction": 0.5007
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.5446,
+     "min": 0.293,
+     "max": 1.1872,
+     "valid_fraction": 0.5007
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.4942,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-05": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-08": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-13": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-18": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6171,
+     "min": 0.4244,
+     "max": 0.7915,
+     "valid_fraction": 0.99
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.1997,
+     "min": 0.0169,
+     "max": 0.3789,
+     "valid_fraction": 0.99
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.615,
+     "min": 0.7492,
+     "max": 3.117,
+     "valid_fraction": 0.99
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-23": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.6344,
+     "min": 0.3909,
+     "max": 0.8313,
+     "valid_fraction": 0.99
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.1824,
+     "min": 0.0064,
+     "max": 0.3963,
+     "valid_fraction": 0.99
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.4797,
+     "min": 0.6264,
+     "max": 3.1218,
+     "valid_fraction": 0.99
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-25": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-11-28": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.4661,
+     "min": 0.273,
+     "max": 0.636,
+     "valid_fraction": 0.1787
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.2407,
+     "min": 0.0686,
+     "max": 0.4263,
+     "valid_fraction": 0.1787
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.1612,
+     "min": 0.6705,
+     "max": 2.03,
+     "valid_fraction": 0.1787
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.8195,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-03": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.654,
+     "min": 0.2744,
+     "max": 0.9043,
+     "valid_fraction": 0.9568
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.1676,
+     "min": -0.0017,
+     "max": 0.372,
+     "valid_fraction": 0.9568
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.5827,
+     "min": 0.5568,
+     "max": 3.9698,
+     "valid_fraction": 0.9568
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0336,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-08": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-13": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.4775,
+     "min": 0.2732,
+     "max": 0.7208,
+     "valid_fraction": 0.8167
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.1167,
+     "min": -0.0272,
+     "max": 0.313,
+     "valid_fraction": 0.8167
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.9487,
+     "min": 0.4815,
+     "max": 2.1668,
+     "valid_fraction": 0.8167
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.1751,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-15": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-18": {
+   "NDVI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": null,
+     "min": null,
+     "max": null,
+     "valid_fraction": 0.0
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-23": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.2106,
+     "min": 0.1392,
+     "max": 0.2734,
+     "valid_fraction": 0.1576
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.2438,
+     "min": 0.164,
+     "max": 0.2935,
+     "valid_fraction": 0.1576
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 0.3638,
+     "min": 0.2414,
+     "max": 0.4879,
+     "valid_fraction": 0.1576
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.8408,
+     "min": 0.0,
+     "max": 1.0,
+     "valid_fraction": 0.99
+    }
+   }
+  },
+  "2026-12-28": {
+   "NDVI": {
+    "FARM": {
+     "mean": 0.4913,
+     "min": 0.269,
+     "max": 0.7846,
+     "valid_fraction": 0.99
+    }
+   },
+   "NDMI_LSWI": {
+    "FARM": {
+     "mean": 0.0413,
+     "min": -0.0921,
+     "max": 0.2319,
+     "valid_fraction": 0.99
+    }
+   },
+   "CI_RE": {
+    "FARM": {
+     "mean": 1.0885,
+     "min": 0.3816,
+     "max": 2.6941,
+     "valid_fraction": 0.99
+    }
+   },
+   "CLOUD_MASK": {
+    "FARM": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "valid_fraction": 0.99
+    }
+   }
+  }
+ }
+}

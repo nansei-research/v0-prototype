@@ -43,7 +43,8 @@ function hasLayer(map, id) { return !!map.getLayer(id); }
 function overlayBefore(map) { return hasLayer(map, FIRST_FARM_LAYER) ? FIRST_FARM_LAYER : undefined; }
 
 // ---------------------------------------------------------------- createMap
-export function createMap(container, { bbox, interactive = true } = {}) {
+// pad = pixels kept free around bbox when the map opens.
+export function createMap(container, { bbox, interactive = true, pad = interactive ? 36 : 12 } = {}) {
   return new Promise((resolve, reject) => {
     if (typeof maplibregl === 'undefined') { reject(new Error('maplibregl not loaded')); return; }
     const el = typeof container === 'string' ? document.getElementById(container) : container;
@@ -52,7 +53,8 @@ export function createMap(container, { bbox, interactive = true } = {}) {
       style: {
         version: 8,
         glyphs: GLYPHS,
-        sources: { sat: { type: 'raster', tiles: [ESRI], tileSize: 256, maxzoom: 19, attribution: ATTRIB } },
+        // Esri has no level-19 photo at most farms (grey "Map data not yet available" tiles): stretch level 18 instead
+        sources: { sat: { type: 'raster', tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: ATTRIB } },
         layers: [{ id: 'sat', type: 'raster', source: 'sat' }],
       },
       maxZoom: 19,
@@ -61,7 +63,7 @@ export function createMap(container, { bbox, interactive = true } = {}) {
     };
     if (bbox) {
       opts.bounds = [[bbox[0], bbox[1]], [bbox[2], bbox[3]]];
-      opts.fitBoundsOptions = { padding: interactive ? 36 : 12, maxZoom: 19 };
+      opts.fitBoundsOptions = { padding: pad, maxZoom: 19 };
     }
     let map;
     try { map = new maplibregl.Map(opts); } catch (e) { reject(e); return; }
@@ -82,7 +84,7 @@ export function createMap(container, { bbox, interactive = true } = {}) {
         map.resize();
         if (first && bbox) { // was laid out at 0x0: fit again now that it has a size
           first = false;
-          map.fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: interactive ? 36 : 12, maxZoom: 19, duration: 0 });
+          map.fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: pad, maxZoom: 19, duration: 0 });
         }
       });
       ro.observe(el);
