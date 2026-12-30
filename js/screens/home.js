@@ -10,6 +10,7 @@ import { getLocalLogs } from '../core/logger.js';
 import { icon, esc, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay } from '../lib/map.js';
 import { heatLayer, indexScale, toIndex, HEAT } from '../lib/pixels.js';
+import { farmAcres, fmtAcres } from '../lib/area.js';
 
 let liveMap = null;
 const addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -73,6 +74,7 @@ export async function render(el, ctx) {
   const cropOpen = cropSt ? openCropCards(cropSt, mine) : 0;
   const lastW = mine.filter(r => r.action === 'watering_log' && r.answer === 'watered').sort((a, b) => String(a.reading_date || a.ts).localeCompare(String(b.reading_date || b.ts))).pop();
   const props = ((farm.geojson && farm.geojson.features.find(f => f.properties.kind === 'farm')) || { properties: {} }).properties;
+  const acres = fmtAcres(farmAcres(farm.geojson));
   const farmName = props.name || farm.info.name || '';
   const crop = props.crop || farm.info.crop || '';
   const cropTxt = crop ? (t('crop_' + crop) !== 'crop_' + crop ? t('crop_' + crop) : crop) : '';
@@ -91,7 +93,7 @@ export async function render(el, ctx) {
     <div class="ns-body">
       <div class="app-hl">
         <p class="app-greet">${esc(user.name ? t('greet', { name: user.name }) : t('greet_noname'))}</p>
-        <p class="app-farmline">${icon('pin', 20)}<span>${esc(farmName)}${cropTxt ? ' · ' + esc(cropTxt) : ''}</span></p>
+        <p class="app-farmline">${icon('pin', 20)}<span>${esc(farmName)}${cropTxt ? ' · ' + esc(cropTxt) : ''}${acres ? ' · ' + esc(t('acres', { n: acres })) : ''}</span></p>
         <h1 class="ns-headline">${esc(headText)}</h1>
         ${mdate ? `<p class="app-range ns-num">${icon('clock', 18)}<span>${esc(t('hl_reading', { date: fmtDate(mdate) }))}</span></p>` : ''}
       </div>

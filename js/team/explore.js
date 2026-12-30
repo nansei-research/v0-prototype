@@ -7,6 +7,7 @@ import { weeklyClaim, explain } from '../lib/claims.js';
 import { parseNote } from './validate.js';
 import { RAMPS, MASKS, recolor } from './recolor.js';
 import { esc, icon, cssVar } from './ui.js';
+import { farmAcres, fmtAcres } from '../lib/area.js';
 
 export const LAYERS = [
   { id: 'NDVI', label: 'NDVI', note: 'greenness', src: 'S2', ramp: 'ndvi', lo: 'Less green', hi: 'Greener', d: 2 },
@@ -229,7 +230,8 @@ export function renderChart() {
 export function render() {
   const L = LAYER[X.layer], dt = layerDates(X.layer).find(d => d.date === X.date);
   $('mapTitle').textContent = `${L.label}, ${fmtDate(X.date)}`;
-  $('mapSub').textContent = (L.src === 'S2' ? 'Sentinel-2 optical, 10 m pixels' : 'Sentinel-1 radar, 20 m pixels');
+  const acres = fmtAcres(farmAcres(X.farm.geojson));
+  $('mapSub').textContent = (L.src === 'S2' ? 'Sentinel-2 optical, 10 m pixels' : 'Sentinel-1 radar, 20 m pixels') + (acres ? ` · Farm area ${acres} acres` : '');
   const cf = dt && dt.cloud_fraction_farm;
   const b = $('cloudBadge'); b.hidden = cf === undefined;
   if (cf !== undefined) b.textContent = `Cloud over farm ${Math.round(cf * 100)}%`;

@@ -15,7 +15,7 @@ import { addDays } from '../lib/fieldcards.js';
 import { CLAIMS } from '../config.js';
 import { plotPicture } from '../lib/plotpic.js';
 import { timeSeriesChart } from '../lib/chart.js';
-import { ensureCss, farmBbox, shapeMap, setMap, releaseMap, cssTok, plotTitle } from './water.js';
+import { ensureCss, farmBbox, shapeMap, areaLine, setMap, releaseMap, cssTok, plotTitle } from './water.js';
 
 let tab = 'green';
 const ANSWERS = ['about_right', 'somewhat_wrong', 'very_wrong'];
@@ -41,6 +41,7 @@ export async function render(el, ctx) {
     <div id="emerge" class="wc-contents"></div>
     ${date ? `<div class="fc-tabs" role="tablist" aria-label="${esc(t('fc_maps'))}">${MAPS.map(m => `<button type="button" role="tab" class="fc-tab" data-m="${m}" aria-selected="${m === tab}">${esc(t('fc_map_' + m))}</button>`).join('')}</div>
     <div class="ns-map wc-map" id="cmap"><div class="wc-spot" id="cspot" hidden></div></div>
+    ${areaLine(farm, t)}
     <div class="wc-heatlegend" id="legend"></div>
     <div class="wc-zones" id="plots"></div>
     <button type="button" class="ns-btn ns-btn--secondary" id="cphoto">${icon('camera', 22)}${esc(t('wc_add_photo'))}</button>` : ''}

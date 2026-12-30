@@ -71,6 +71,7 @@
 .wc-tail { height: var(--ns-space-2); }
 
 .wc-tight { margin: 0; }
+.wc-area { margin: 0; font-weight: var(--ns-weight-bold); color: var(--ns-text); }
 .wc-contents { display: contents; }
 .wc-sw--flush { margin: 0; flex: none; }
 .wc-nowrap { white-space: nowrap; }

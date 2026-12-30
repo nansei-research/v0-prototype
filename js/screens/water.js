@@ -13,6 +13,7 @@ import { timeSeriesChart } from '../lib/chart.js';
 import { plotPicture } from '../lib/plotpic.js';
 import { soilBand, SOIL_WORDS } from '../lib/fieldcards.js';
 import { SOIL_BANDS } from '../config.js';
+import { farmAcres, fmtAcres } from '../lib/area.js';
 
 let liveMap = null;                       // one map at a time (WebGL context limit)
 
@@ -37,6 +38,11 @@ export function farmBbox(farm, margin = 0.12) {
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const [a, b, c, d] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], dx = (c - a) * margin, dy = (d - b) * margin;
   return [a - dx, b - dy, c + dx, d + dy];
+}
+// "Farm area: 4.4 acres", shown with the farm map; empty when the farm has no outline.
+export function areaLine(farm, t) {
+  const n = fmtAcres(farmAcres(farm.geojson));
+  return n ? `<p class="wc-area">${esc(t('farm_area', { n }))}</p>` : '';
 }
 export function setMap(m) { if (liveMap && liveMap !== m) { try { liveMap.remove(); } catch (e) { /* already gone */ } } liveMap = m; }
 export function releaseMap() { setMap(null); }
@@ -81,7 +87,7 @@ export async function render(el, ctx) {
   const title = id => plotTitle(farm, id, t);
 
   if (!date) {
-    el.innerHTML = `<div class="ns-body"><h1 class="ns-h1">${esc(t('wc_water_title'))}</h1><div class="ns-card"><p>${esc(t('wc_no_reading'))}</p></div></div>`;
+    el.innerHTML = `<div class="ns-body"><h1 class="ns-h1">${esc(t('wc_water_title'))}</h1>${areaLine(farm, t)}<div class="ns-card"><p>${esc(t('wc_no_reading'))}</p></div></div>`;
     return;
   }
   const scale = indexScale(farm.zoneStats, date);          // raw -> 0..1 index, same scale as the map and the lines
@@ -106,6 +112,7 @@ export async function render(el, ctx) {
     <div><h1 class="ns-h1">${esc(t('wc_water_title'))}</h1></div>
     <p class="wc-readline">${icon('clock', 18)}<span>${esc(t('wc_reading', { date: fmtDate(date) }))}${next ? ' · ' + esc(t('wc_next', { date: fmtDate(next) })) : ''}</span></p>
     <div class="ns-map wc-map" id="wmap"><div class="wc-spot" id="spot" hidden></div></div>
+    ${areaLine(farm, t)}
     ${pix ? `<p class="wc-summary" id="sum">${esc(contrastText(pix.heat, t))}</p>`
       : (ovE ? `<div class="ns-notice" role="status">${icon('info', 22)}<span>${esc(t('wc_fallback'))}</span></div>` : '')}
     ${pix ? `<div class="wc-heatlegend" id="legend">
