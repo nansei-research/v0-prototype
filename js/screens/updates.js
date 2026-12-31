@@ -6,6 +6,7 @@ import { icon, esc, zoneLabel } from '../core/ui.js';
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
 import { plotTitle } from './water.js';
+import { ANSWER_ACTIONS, latestAnswers } from '../team/validate.js';
 
 const SHOW = ['moisture_answer', 'watered_prompt_answer', 'claim_answer', 'watering_log', 'photo', 'patch_answer', 'emergence_answer', 'crop_check_answer'];
 
@@ -21,7 +22,9 @@ export async function render(el, ctx) {
   }
   rows = rows.slice().sort((a, b) => (a.ts < b.ts ? 1 : -1));
   const replies = rows.filter(r => r.action === 'team_reply' && r.user_id === user.user_id);
-  const mine = rows.filter(r => r.user_id === user.user_id && SHOW.includes(r.action));
+  const own = rows.filter(r => r.user_id === user.user_id && SHOW.includes(r.action));
+  const standing = new Set(latestAnswers(own.filter(r => ANSWER_ACTIONS.includes(r.action))));      // a changed answer shows once
+  const mine = own.filter(r => !ANSWER_ACTIONS.includes(r.action) || standing.has(r));
 
   function describe(r) {
     const z = zname(r.zone);

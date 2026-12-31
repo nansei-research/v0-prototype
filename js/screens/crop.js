@@ -6,7 +6,7 @@
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
 import { fmtDate, seriesFor, upcoming } from '../core/data.js';
-import { logAction, getLocalLogs } from '../core/logger.js';
+import { logAction, logAnswer, getLocalLogs } from '../core/logger.js';
 import { icon, esc, toast, choiceGroup, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay, removeOverlay, tapOnly, setSpot, raiseSpot, setPatches, raisePatches, clearPlotLines } from '../lib/map.js';
 import { pixelAt, pixelRing, patchOutline, relativeColor, greenClass } from '../lib/pixels.js';
@@ -60,7 +60,7 @@ export async function render(el, ctx) {
     const show = a => { said.textContent = a ? t('wc_you_said', { answer: t('fc_emerge_' + a).toLowerCase() }) : ''; };
     show(prev && prev.answer);
     choiceGroup(card.querySelector('.wc-pa'), ['even', 'patchy', 'not_yet'].map(v => ({ value: v, label: t('fc_emerge_' + v) })), { cols: 3, selected: prev ? prev.answer : null, onPick: v => {
-      logAction({ screen: 'crop', action: 'emergence_answer', zone: z, layer: 'NDVI', reading_date: date,
+      logAnswer({ screen: 'crop', action: 'emergence_answer', zone: z, layer: 'NDVI', reading_date: date,
         value_shown: `not_up|days=${s.days}|base=${(s.base ?? 0).toFixed(3)}|now=${(s.latest ?? 0).toFixed(3)}`, answer: v });
       show(v); toast(t('wc_thanks'));
     } });
@@ -115,7 +115,7 @@ export async function render(el, ctx) {
         const said = card.querySelector('.wc-said'), showSaid = a => { said.textContent = a ? t('wc_you_said', { answer: ansLabel(a).toLowerCase() }) : ''; };
         const prev = prevAns(x.band, p.zone_id); showSaid(prev && prev.answer);
         choiceGroup(card.querySelector('.wc-za'), ANSWERS.map(a => ({ value: a, label: ansLabel(a) })), { cols: 3, selected: prev ? prev.answer : null, onPick: v => {
-          logAction({ screen: 'crop', action: 'crop_check_answer', zone: p.zone_id, layer: x.band, reading_date: date,
+          logAnswer({ screen: 'crop', action: 'crop_check_answer', zone: p.zone_id, layer: x.band, reading_date: date,
             value_shown: `map=${m}|lowest=${Math.round(100 * (r.squares.length / r.count))}%|cut=${r.cut.toFixed(3)}|median=${r.median.toFixed(3)}|n=${r.squares.length}/${r.count}`, answer: v });
           showSaid(v); toast(t('wc_thanks'));
         } });

@@ -130,4 +130,31 @@ ok('soil moisture words, Yes/No and pick scoring', () => {
   assert.equal(V.verdict({ action: 'moisture_answer', value_shown: 'band=moist|idx=0.5', answer: 'wet' }), 'miss');
 });
 
+ok('team: a changed answer counts once, the latest wins; other questions stay separate', () => {
+  const r = (answer, ts, more = {}) => ({ user_id: 'u1', farm_id: 'f01', action: 'crop_check_answer', zone: 'p1', layer: 'NDVI', reading_date: '2026-12-17', answer, ts, note: '', ...more });
+  const rows = [r('very_wrong', '2026-12-20T05:02:00Z'), r('about_right', '2026-12-20T05:00:00Z'), r('somewhat_wrong', '2026-12-20T05:01:00Z')];   // Sheet order is not time order
+  const items = V.buildValidation(rows);
+  assert.deepEqual(items.map(i => i.row.answer), ['very_wrong']);
+  assert.deepEqual(V.summarise(items).all, { n: 1, match: 0 });
+  const t = '2026-12-20T06:00:00Z';
+  const others = [{ zone: 'p2' }, { layer: 'NDMI_LSWI' }, { reading_date: '2026-12-07' }, { user_id: 'u2' }, { farm_id: 'f02' }].map(m => r('about_right', t, m));
+  assert.equal(V.latestAnswers([...rows, ...others]).length, 6);
+  const spot = px => r('drier', t, { action: 'moisture_answer', note: JSON.stringify({ spot: true, px }) });
+  assert.equal(V.latestAnswers([spot([1, 2]), spot([3, 4]), spot([1, 2])]).length, 2);     // older rows about single squares
+  assert.deepEqual(V.latestAnswers([]), []);
+});
+
+// logger.js imports config and store: swap those two lines for in-memory stand-ins.
+const mem = globalThis.__logMem = {};
+const loggerSrc = fs.readFileSync(new URL('../js/core/logger.js', import.meta.url), 'utf8').replace(/^import .*$/gm, '');
+const L = await import('data:text/javascript;base64,' + Buffer.from(`const APP_VERSION = 't', APPS_SCRIPT_URL = '', mem = globalThis.__logMem;
+const getSession = () => ({ user_id: 'u1', farm_id: 'f01' }), getItem = (k, d) => mem[k] ?? d, setItem = (k, v) => { mem[k] = v; };
+${loggerSrc}`).toString('base64'));
+ok('app: tapping the standing answer again logs nothing, changing it (and changing back) does', () => {
+  const tap = (answer, zone = 'p1') => L.logAnswer({ action: 'crop_check_answer', zone, layer: 'NDVI', reading_date: '2026-12-17', value_shown: 'map=green', answer });
+  tap('about_right'); assert.equal(tap('about_right'), null);
+  tap('very_wrong'); tap('about_right'); tap('about_right', 'p2');
+  assert.deepEqual(L.getLocalLogs().map(r => r.zone + ':' + r.answer), ['p1:about_right', 'p1:very_wrong', 'p1:about_right', 'p2:about_right']);
+});
+
 console.log(`cards: ${n} groups passed`);

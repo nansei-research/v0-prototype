@@ -30,6 +30,9 @@
 var LOG_COLUMNS = ['event_id', 'ts', 'user_id', 'farm_id', 'screen', 'action', 'zone',
   'layer', 'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version', 'reporter'];
 var TEAM_ACTIONS = ['team_reply', 'field_check'];   // POST needs the team key
+// A changed answer to the same question (same ANSWER_KEY values) overwrites the earlier row (31 Dec).
+var ANSWER_ACTIONS = ['crop_check_answer', 'moisture_answer', 'emergence_answer'];
+var ANSWER_KEY = ['user_id', 'farm_id', 'action', 'zone', 'layer', 'reading_date', 'note'];
 var USER_COLUMNS = ['phone', 'user_id', 'farm_id', 'name', 'role', 'active', 'password'];
 var LOGIN_MAX_FAILS = 10;          // wrong passwords before the number is locked
 var LOGIN_LOCK_SECONDS = 900;      // 15 minutes
@@ -149,6 +152,35 @@ function isDuplicate_(sheet, id) {
   return false;
 }
 
+// ---------- changed answers ----------
+function cellText_(v, col) {
+  if (v instanceof Date) {     // cells that Sheets turned into dates before the tab was set to plain text
+    return col === 'ts' ? v.toISOString()
+      : Utilities.formatDate(v, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyy-MM-dd');
+  }
+  return (v == null) ? '' : String(v);
+}
+
+/** Called inside the lock. The latest row answering the same question: {rowNumber, ts}, or null.
+ *  note is part of the match, so older kinds of question (one square, a plot tap) are never overwritten. */
+function findAnswerRow_(sheet, row) {
+  if (ANSWER_ACTIONS.indexOf(String(row.action)) === -1 || !row.reading_date) return null;
+  var last = sheet.getLastRow();
+  if (last < 2) return null;
+  var want = rowToArray_(row, null), tsCol = LOG_COLUMNS.indexOf('ts'), found = null;
+  var vals = sheet.getRange(2, 1, last - 1, LOG_COLUMNS.length).getValues();
+  vals.forEach(function (v, i) {
+    var same = ANSWER_KEY.every(function (c) {
+      var k = LOG_COLUMNS.indexOf(c);
+      return cellText_(v[k], c) === want[k];
+    });
+    if (!same) return;
+    var ts = new Date(cellText_(v[tsCol], 'ts')).getTime() || 0;
+    if (!found || ts >= found.ts) found = { rowNumber: i + 2, ts: ts };
+  });
+  return found;
+}
+
 // ---------- POST ----------
 function doPost(e) {
   try {
@@ -192,7 +224,12 @@ function doPost(e) {
       if (isDuplicate_(sheet, row.event_id)) {
         return json_({ ok: true, duplicate: true, photo_url: photoUrl || String(row.photo_url || '') });
       }
-      sheet.appendRow(rowToArray_(row, photoUrl));
+      var prev = body.type === 'log' ? findAnswerRow_(sheet, row) : null;
+      if (!prev) {
+        sheet.appendRow(rowToArray_(row, photoUrl));
+      } else if (new Date(row.ts).getTime() >= prev.ts) {      // an older answer arriving late never undoes a newer one
+        sheet.getRange(prev.rowNumber, 1, 1, LOG_COLUMNS.length).setNumberFormat('@').setValues([rowToArray_(row, photoUrl)]);
+      }
       rememberId_(row.event_id);
     } finally {
       lock.releaseLock();

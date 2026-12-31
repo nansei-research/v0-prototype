@@ -16,6 +16,8 @@ PHOTOS = os.path.join(STORE, 'photos')
 LOGS = os.path.join(STORE, 'logs.json')
 COLS = ['event_id', 'ts', 'user_id', 'farm_id', 'screen', 'action', 'zone', 'layer',
         'reading_date', 'value_shown', 'answer', 'note', 'photo_url', 'app_version', 'reporter']
+ANSWER_ACTIONS = ('crop_check_answer', 'moisture_answer', 'emergence_answer')
+ANSWER_KEY = ('user_id', 'farm_id', 'action', 'zone', 'layer', 'reading_date', 'note')
 USERS = [{'phone': '9999999999', 'user_id': 'u_demo', 'farm_id': 'demo01', 'name': 'Demo', 'active': True, 'password': 'demo1234'}]
 FAILS = {}   # phone -> wrong passwords (no expiry in the mock)
 SETTINGS = {'settings': {}, 'updated': ''}
@@ -163,7 +165,15 @@ class H(BaseHTTPRequestHandler):
             out = {c: clean(row.get(c), 2000 if c == 'note' else 300) for c in COLS}
             if photo_url:
                 out['photo_url'] = photo_url
-            rows.append(out)
+            # a changed answer overwrites the earlier row, unless it arrives late (same rule as Code.gs)
+            prev = [i for i, r in enumerate(rows) if all(r.get(c, '') == out[c] for c in ANSWER_KEY)] \
+                if body['type'] == 'log' and out['action'] in ANSWER_ACTIONS and out['reading_date'] else []
+            if not prev:
+                rows.append(out)
+            else:
+                i = max(prev, key=lambda j: (rows[j]['ts'], j))
+                if out['ts'] >= rows[i]['ts']:
+                    rows[i] = out
             save(rows)
         return self._send({'ok': True, 'photo_url': photo_url})
 

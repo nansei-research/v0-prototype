@@ -5,7 +5,7 @@
 import '../i18n/water-crop.js';
 import '../i18n/fieldcards.js';
 import { seriesFor, statsFor, fmtDate, upcoming } from '../core/data.js';
-import { logAction, getLocalLogs } from '../core/logger.js';
+import { logAction, logAnswer, getLocalLogs } from '../core/logger.js';
 import { icon, esc, toast, choiceGroup, zoneLabel } from '../core/ui.js';
 import { createMap, addFarm, setPixelOverlay, removeOverlay, addHatch, pixelsToGeoJSON, tapOnly, setSpot, raiseSpot, highlightZone, clearPlotLines } from '../lib/map.js';
 import { heatLayer, heatStops, heatColor as heatColorRGB, fmtIdx, toIndex, indexScale, pixelAt, pixelRing, zoneAt, farmPolygons, inAnyPolygon } from '../lib/pixels.js';
@@ -192,7 +192,7 @@ export async function render(el, ctx) {
       const said = card.querySelector('.wc-said'), pick = card.querySelector('.wc-pick');
       const word = a => t('fc_soil_' + (a === 'yes' ? band : a)).toLowerCase();
       const show = a => { said.textContent = a ? t('wc_you_said', { answer: word(a) }) : ''; };
-      const save = v => { logAction({ screen: 'water', action: 'moisture_answer', zone: z.zone_id, layer: 'SOIL_MOISTURE', reading_date: date,
+      const save = v => { logAnswer({ screen: 'water', action: 'moisture_answer', zone: z.zone_id, layer: 'SOIL_MOISTURE', reading_date: date,
         value_shown: `band=${band}|idx=${z.mean.toFixed(3)}`, answer: v, note: JSON.stringify({ card: 'plot' }) }); show(v); toast(t('wc_thanks')); };
       const prev = lastAns(z.zone_id), prevNo = !!prev && SOIL_WORDS.includes(prev.answer);
       show(prev && (prev.answer === 'yes' || prevNo) ? prev.answer : null);

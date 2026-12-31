@@ -49,6 +49,14 @@ export function logAction(partial) {
   if (APPS_SCRIPT_URL && row.user_id) { enqueue({ type: 'log', row }); flushQueue(); }
   return row;
 }
+// Answer to a question on a card. A changed answer is a new row (the latest one counts, see team/validate.js latestAnswers);
+// tapping the answer that already stands adds nothing. Returns the row, or null when nothing was logged.
+export function logAnswer(partial) {
+  const row = makeRow(partial);
+  const prev = getItem(LOCAL, []).filter(r => ['user_id', 'farm_id', 'action', 'zone', 'layer', 'reading_date'].every(k => r[k] === row[k])).pop();
+  if (prev && ['answer', 'value_shown', 'note'].every(k => prev[k] === row[k])) return null;
+  return logAction(partial);
+}
 export async function flushQueue() {
   if (!APPS_SCRIPT_URL || flushing) return;
   flushing = true;

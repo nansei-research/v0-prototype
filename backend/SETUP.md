@@ -73,6 +73,11 @@ After editing the code: Deploy, **Manage deployments**, pencil (edit) icon on th
 3. Deploy → Manage deployments → edit → New version (keeps the same URL).
 Until this is done the app shows "The server is being updated" at login.
 
+## 31 Dec: changed answers overwrite the old row (redeploy needed)
+1. Paste the new `Code.gs` over the old code and Save. No need to run `setup()`.
+2. Deploy → Manage deployments → edit → New version (keeps the same URL).
+Until this is done a changed answer still adds a row. Extra rows already in the Sheet are left alone.
+
 ## 21 Dec: live thresholds
 The same redeploy adds `type=settings`. Team view → Settings tab changes the thresholds for every farmer (team key needed).
 They are stored in the Script Property `APP_SETTINGS` (no new sheet column); each save also adds a `settings_change` row to Logs with the old and new values.

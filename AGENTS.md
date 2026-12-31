@@ -9,7 +9,7 @@ Nansei farmer app, V0 prototype: a static phone web app where farm owners see so
 - Farm from KML + plot sheet: `python3 tools/kml_to_farm.py --kml <file> --plots <sheet.csv> --farm-id f01` (then `tools/build_derived.py`)
 - Run: `python3 -m http.server 8000` → http://localhost:8000/ (farmer) and /team.html (team)
 - Demo login (when `APPS_SCRIPT_URL` in `js/config.js` is empty): phone `9999999999`, password `demo1234`
-- Tests: `node dev/claims.test.mjs && node dev/watered.test.mjs && node dev/pixels.test.mjs && node dev/weather.test.mjs && node dev/heat.test.mjs && node dev/cards.test.mjs && node dev/farms.test.mjs && node dev/area.test.mjs`
+- Tests: `node dev/claims.test.mjs && node dev/watered.test.mjs && node dev/pixels.test.mjs && node dev/weather.test.mjs && node dev/heat.test.mjs && node dev/cards.test.mjs && node dev/farms.test.mjs && node dev/area.test.mjs && node dev/backend.test.mjs`
 - Sample-data check (once: `python3 -m venv tools/.venv && tools/.venv/bin/pip install -r tools/requirements.txt`): `tools/.venv/bin/python tools/check_sample_data.py`
 - No linter or type-checker is set up.
 

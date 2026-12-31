@@ -43,10 +43,24 @@ export function checkText(c) {
   return [m, n.reading, n.checked_by ? '(' + n.checked_by + ')' : ''].filter(Boolean).join(' ') || String(c.note || '');
 }
 
-// Builds validation rows (chronological, with running rate per layer) and summary stats.
+// A farmer who changes an answer leaves one row per tap; only the latest (by ts) counts. Same question = same user, farm,
+// action, plot, layer and reading. Older rows could also ask about one square, a plot tap or a patch: those stay separate.
+export function latestAnswers(rows) {
+  const out = new Map();
+  rows.forEach(r => {
+    const n = parseNote(r.note) || {};
+    const k = JSON.stringify([r.user_id, r.farm_id, r.action, r.zone, r.layer, r.reading_date || String(r.ts || '').slice(0, 10),
+      n.spot ? n.px || 'spot' : '', !!n.tap, n.patch || ''].map(x => x ?? ''));
+    const prev = out.get(k);
+    if (!prev || String(r.ts) >= String(prev.ts)) out.set(k, r);
+  });
+  return [...out.values()];
+}
+
+// Builds validation rows (latest answer per question, chronological, with running rate per layer) and summary stats.
 export function buildValidation(rows, allRows) {
   const checks = (allRows || rows).filter(r => r.action === 'field_check');
-  const ans = rows.filter(r => ANSWER_ACTIONS.includes(r.action)).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  const ans = latestAnswers(rows.filter(r => ANSWER_ACTIONS.includes(r.action))).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   const tally = {};
   const out = ans.map(r => {
     const v = verdict(r), L = r.layer || '(none)';

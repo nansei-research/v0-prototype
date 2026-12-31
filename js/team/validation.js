@@ -85,6 +85,6 @@ export function render() {
       `<td class="n ns-num">${i.running === null ? '–' : Math.round(i.running * 100) + '% (n=' + i.runN + ')'}</td>` +
       `<td>${i.checks.length ? i.checks.map(c => `${esc(checkText(c))} <span class="ns-caption ns-num">${esc(String(c.reading_date || c.ts).slice(0, 10))}</span>`).join('<br>') : '<span class="ns-caption">none</span>'}</td></tr>`;
   }).join('');
-  $('vCount').textContent = `${shownItems.length} answer${shownItems.length === 1 ? '' : 's'} shown, newest first`;
+  $('vCount').textContent = `${shownItems.length} answer${shownItems.length === 1 ? '' : 's'} shown, newest first (if an answer was changed, only the latest counts)`;
   $('vTbl').innerHTML = `<thead>${head}</thead><tbody>${body || '<tr><td colspan="11">No answers for this filter.</td></tr>'}</tbody>`;
 }
